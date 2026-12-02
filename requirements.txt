@@ -1,0 +1,6 @@
+numpy>=1.26
+# Dashboard (app.py) only:
+streamlit>=1.36
+pandas>=2.0
+# Optional, for real-session estimates in pitwall.data_loader:
+# fastf1>=3.3
