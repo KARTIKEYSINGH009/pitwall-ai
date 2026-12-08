@@ -1,0 +1,6 @@
+{
+  "name": "PitWall Live",
+  "description": "Live Formula 1 race strategy dashboard combining OpenF1 telemetry, the PitWall M2 Monte Carlo strategist, and a grounded Gemini text and voice race engineer.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
