@@ -51,9 +51,7 @@ export default function Page() {
         <div className="brand">
           <h1>CURSIRA</h1>
           <span className="desc">
-            Your personal race strategist, powered by PitWall AI. Open-source
-            22-car causal Monte Carlo engine with an empirical-Bayes Kalman
-            tyre filter.
+            Your personal F1 race strategist, powered by PitWall AI.
           </span>
         </div>
         <div className="meta">
@@ -66,6 +64,57 @@ export default function Page() {
           </nav>
         </div>
       </header>
+
+      <div className="hero">
+        <p className="kicker">What is Cursira?</p>
+        <h2>Know who can win, and when to pit, before it happens.</h2>
+        <p className="lede">
+          In Formula 1, races are won on the pit wall as much as on track:
+          pit one lap too early or too late and the win is gone.{" "}
+          <strong>Cursira is a personal race strategist</strong> that watches
+          a live race and answers the two questions every team asks each lap:{" "}
+          <strong>who can still win, and should we pit now or stay out?</strong>{" "}
+          It is open source, and every number below is measured on real 2026
+          races, with the misses published too.
+        </p>
+        <div className="steps">
+          <div>
+            <span className="n">STEP 1 · WATCH</span>
+            <strong>Reads the race live</strong>
+            <p>
+              Gaps, tyre ages and lap times for all 22 cars. A learning
+              filter estimates how fast each tyre is wearing out, lap by lap,
+              from timing data alone.
+            </p>
+          </div>
+          <div>
+            <span className="n">STEP 2 · SIMULATE</span>
+            <strong>Plays out thousands of futures</strong>
+            <p>
+              The rest of the race is simulated thousands of times, with
+              traffic, overtakes and safety cars. Win chances come from how
+              often each driver wins those futures, not from a guess.
+            </p>
+          </div>
+          <div>
+            <span className="n">STEP 3 · CALL</span>
+            <strong>Gives you the call</strong>
+            <p>
+              Box now or stay out, the points difference between the two, and
+              where the car rejoins. The same call a strategist makes on the
+              pit wall, explained in numbers.
+            </p>
+          </div>
+        </div>
+        <div className="cta-row">
+          <a className="cta" href="#replay">See it call Abu Dhabi 2026</a>
+          <span className="who-for">
+            Built for fans who want the strategy explained, sim racers, junior
+            teams, and anyone hiring for automotive AI. First live test:
+            Bahrain GP, 14 Mar 2027.
+          </span>
+        </div>
+      </div>
 
       <div className="kpis">
         {KPIS.map((k) => (
