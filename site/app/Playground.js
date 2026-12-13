@@ -380,20 +380,54 @@ export default function Playground() {
           <div className="pg-grid">
             <div className="panel pg-map">
               <svg viewBox="0 0 520 310" width="100%" role="img" aria-label="Live circuit map">
-                <path d={circuitPath} fill="none" stroke="#232a34" strokeWidth="14" strokeLinejoin="round" />
-                <path ref={pathRef} d={circuitPath} fill="none" stroke="#3a4452" strokeWidth="2" strokeDasharray="6 5" />
-                {classification.map((car) => {
+                {/* kerbs */}
+                <path d={circuitPath} fill="none" stroke="#e6eaf0" strokeWidth="17" strokeLinejoin="round" strokeDasharray="10 10" opacity="0.55" />
+                <path d={circuitPath} fill="none" stroke="#c8102e" strokeWidth="17" strokeLinejoin="round" strokeDasharray="10 10" strokeDashoffset="10" opacity="0.75" />
+                {/* asphalt */}
+                <path d={circuitPath} fill="none" stroke="#1a2029" strokeWidth="13" strokeLinejoin="round" />
+                <path d={circuitPath} fill="none" stroke="#12161c" strokeWidth="11" strokeLinejoin="round" />
+                {/* racing line */}
+                <path ref={pathRef} d={circuitPath} fill="none" stroke="#46536a" strokeWidth="1.6" strokeDasharray="7 6" />
+                {/* start/finish */}
+                {(() => { const p = pointAt(0); const q = pointAt(0.004);
+                  const dx = q.x - p.x, dy = q.y - p.y; const m = Math.hypot(dx, dy) || 1;
+                  const nx = -dy / m, ny = dx / m;
+                  return <line x1={p.x - nx * 9} y1={p.y - ny * 9} x2={p.x + nx * 9} y2={p.y + ny * 9}
+                    stroke="#ffffff" strokeWidth="3" />; })()}
+                <text x="14" y="24" fontSize="13" fontWeight="800" fill="#e6eaf0">
+                  {circuit.location}
+                </text>
+                <text x="14" y="41" fontSize="10.5" fill="#7d8a99">
+                  {circuit.name} · {circuit.laps} laps
+                </text>
+                {classification.map((car, i) => {
                   const p = pointAt(car.dist);
+                  const q = pointAt(car.dist + 0.004);
+                  const angle = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI;
                   const isFocus = car.isUser || car.isAI;
+                  const color = car.isUser ? "#2ee06f" : car.isAI ? "#ff8000" : "#c6d0dc";
+                  // label offset outward from circuit centre, alternating depth
+                  const cx = 260, cy = 155;
+                  let ox = p.x - cx, oy = p.y - cy;
+                  const om = Math.hypot(ox, oy) || 1;
+                  const depth = isFocus ? 17 : 13 + (i % 3) * 7;
+                  const lx = p.x + (ox / om) * depth;
+                  const ly = p.y + (oy / om) * depth;
                   return (
                     <g key={car.code}>
-                      <circle cx={p.x} cy={p.y} r={isFocus ? 8 : 4.5}
-                        fill={car.isUser ? "#2ee06f" : car.isAI ? "#ff8000" : "#9aa7b5"}
-                        stroke="#0b0d10" strokeWidth="1.5" />
-                      {isFocus && (
-                        <text x={p.x + 11} y={p.y + 4} fontSize="12" fontWeight="800"
-                          fill={car.isUser ? "#2ee06f" : "#ff8000"}>{car.code}</text>
-                      )}
+                      <line x1={p.x} y1={p.y} x2={lx} y2={ly}
+                        stroke={color} strokeWidth="0.7" opacity="0.45" />
+                      <g transform={`translate(${p.x},${p.y}) rotate(${angle})`}>
+                        <rect x="-7" y="-3" width="14" height="6" rx="2.5"
+                          fill={color} stroke="#0b0d10" strokeWidth="1.2" />
+                        <rect x="-2" y="-4.6" width="3.4" height="9.2" rx="1"
+                          fill={color} stroke="#0b0d10" strokeWidth="0.8" opacity="0.9" />
+                      </g>
+                      <text x={lx} y={ly + 3} fontSize={isFocus ? 11.5 : 9.5}
+                        fontWeight="800" textAnchor="middle"
+                        fill={color} stroke="#0b0d10" strokeWidth="2.6" paintOrder="stroke">
+                        {car.code}
+                      </text>
                     </g>
                   );
                 })}
@@ -415,7 +449,7 @@ export default function Playground() {
                 <div className="label">Your call · {userDriver}</div>
                 {me && (
                   <p className="note" style={{ margin: "6px 0 10px" }}>
-                    P{myPos} · {me.compound} tyre, {me.tyreAge} laps old ·{" "}
+                    P{myPos} · {me.compound} tyre, {me.tyreAge} lap{me.tyreAge === 1 ? "" : "s"} old ·{" "}
                     {me.stops} stop{me.stops === 1 ? "" : "s"} · pace {PACE[me.paceMode].label}
                     {me.pitTimer > 0 ? " · IN PIT LANE" : ""}
                   </p>
