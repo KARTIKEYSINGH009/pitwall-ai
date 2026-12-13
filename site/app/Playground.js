@@ -480,10 +480,10 @@ export default function Playground() {
                   const nx = -dy / m, ny = dx / m;
                   return <line x1={p.x - nx * 9} y1={p.y - ny * 9} x2={p.x + nx * 9} y2={p.y + ny * 9}
                     stroke="#ffffff" strokeWidth="3" />; })()}
-                <text x="14" y="24" fontSize="13" fontWeight="800" fill="#e6eaf0">
+                <text x={Number(circuit.viewBox.split(" ")[0]) + 8} y={Number(circuit.viewBox.split(" ")[1]) + 20} fontSize="13" fontWeight="800" fill="#e6eaf0">
                   {circuit.location}
                 </text>
-                <text x="14" y="41" fontSize="10.5" fill="#7d8a99">
+                <text x={Number(circuit.viewBox.split(" ")[0]) + 8} y={Number(circuit.viewBox.split(" ")[1]) + 37} fontSize="10.5" fill="#7d8a99">
                   {circuit.name} · {circuit.laps} laps
                 </text>
                 {(() => {
