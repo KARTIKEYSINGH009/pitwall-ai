@@ -75,6 +75,7 @@ export default function Page() {
           </p>
           <p className="verbs"><b>WATCH</b> · <b>SIMULATE</b> · <b>CALL</b></p>
           <a className="cta" href="#replay">See it call Abu Dhabi 2026</a>
+          <a className="cta pg-cta-alt" href="/playground">Play strategist vs Cursira</a>
         </div>
         <div className="livecard" aria-label="Example live call, Abu Dhabi 2026 lap 35">
           <div className="lc-top"><span>Abu Dhabi 2026 · Lap 35/58</span><span className="live">Win chance</span></div>
