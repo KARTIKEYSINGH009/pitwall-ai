@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { CIRCUITS } from "./circuits";
 
 // Cursira Playground: you are the race strategist. Pick a driver, call the
 // pit stops and pace mode, and race the full 58 laps against the Cursira
@@ -36,9 +37,7 @@ const TYRE = {
   M: { offset: -0.45, deg: 0.055, cliff: 24, cliffLoss: 0.45 },
   H: { offset: 0.0, deg: 0.035, cliff: 34, cliffLoss: 0.35 },
 };
-const RACE_LAPS = 58;
-const BASE_LAP = 86.0;
-const PIT_LOSS = 22.0;
+// Race parameters come from the selected circuit.
 const POINTS = [25, 18, 15, 12, 10, 8, 6, 4, 2, 1];
 const PACE = {
   push: { delta: -0.38, degMult: 1.65, label: "PUSH" },
@@ -84,6 +83,11 @@ function freshCars(userDriver, aiDriver, userCompound) {
 
 export default function Playground() {
   const [userDriver, setUserDriver] = useState("VER");
+  const [circuitId, setCircuitId] = useState("ae-2009");
+  const circuit = CIRCUITS.find((c) => c.id === circuitId) || CIRCUITS[0];
+  const RACE_LAPS = circuit.laps;
+  const BASE_LAP = circuit.baseLap;
+  const PIT_LOSS = circuit.pitLoss;
   const [startCompound, setStartCompound] = useState("M");
   const [phase, setPhase] = useState("setup"); // setup | lights | racing | finished
   const [lights, setLights] = useState(0);
@@ -223,10 +227,10 @@ export default function Playground() {
           ? tyre.cliffLoss * (car.tyreAge - tyre.cliff) * 0.35
           : 0;
         const gap = gapAhead.get(car.code);
-        const dirtyAir = gap < 1.2 ? 0.42 : gap < 2.0 ? 0.18 : 0;
-        const drs = gap < 1.0 && gap > 0.25 ? -0.28 : 0;
+        const dirtyAir = (gap < 1.2 ? 0.42 : gap < 2.0 ? 0.18 : 0) * (1.25 - circuit.overtake);
+        const drs = gap < 1.0 && gap > 0.25 ? -0.28 * circuit.overtake : 0;
         let lapTime = BASE_LAP + car.pace + tyre.offset
-          + tyre.deg * car.wear + cliffExtra + fuelGain
+          + tyre.deg * circuit.degFactor * car.wear + cliffExtra + fuelGain
           + paceMode.delta + dirtyAir + drs
           + (Math.random() - 0.5) * 0.22;
         if (underSC) lapTime = BASE_LAP * 1.45;
@@ -284,13 +288,12 @@ export default function Playground() {
   const leaderDist = cars.length ? Math.max(...cars.map((c) => c.dist)) : 0;
 
   // Circuit path (stylised Yas Marina inspired loop) for the live map.
-  const circuitPath =
-    "M60,150 C60,90 110,55 175,60 C235,65 250,35 320,40 C395,45 430,80 425,125 C420,165 465,175 455,215 C445,255 385,265 330,250 C275,235 250,265 185,260 C115,255 60,215 60,150 Z";
+  const circuitPath = circuit.path;
   const pathRef = useRef(null);
   const [pathLen, setPathLen] = useState(0);
   useEffect(() => {
     if (pathRef.current) setPathLen(pathRef.current.getTotalLength());
-  }, [phase]);
+  }, [phase, circuitId, cars.length]);
   const pointAt = (frac) => {
     if (!pathRef.current || !pathLen) return { x: 60, y: 150 };
     const p = pathRef.current.getPointAtLength(((frac % 1) + 1) % 1 * pathLen);
@@ -304,10 +307,24 @@ export default function Playground() {
           <h2 className="pg-title">You are the race strategist</h2>
           <p className="sub">
             Pick your driver and starting tyre. You call every pit stop and
-            pace mode across 58 laps. The Cursira strategist controls your
+            pace mode across the full race distance. The Cursira strategist controls your
             rival. Beat it.
           </p>
-          <div className="label">Your driver</div>
+          <div className="label">Circuit · {CIRCUITS.length} real F1 tracks</div>
+          <div className="pg-circuits">
+            {CIRCUITS.map((c) => (
+              <button key={c.id}
+                className={circuitId === c.id ? "pg-circuit picked" : "pg-circuit"}
+                onClick={() => setCircuitId(c.id)}>
+                <svg viewBox="0 0 520 310" width="100%" aria-hidden="true">
+                  <path d={c.path} fill="none" stroke="currentColor" strokeWidth="10" strokeLinejoin="round" />
+                </svg>
+                <strong>{c.location}</strong>
+                <small>{c.name} · {c.laps} laps{c.current ? "" : " · historic"}</small>
+              </button>
+            ))}
+          </div>
+          <div className="label" style={{ marginTop: 16 }}>Your driver</div>
           <div className="pg-drivers">
             {GRID.map(([code, name, team]) => (
               <button key={code}
