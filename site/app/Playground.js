@@ -39,6 +39,14 @@ const TYRE = {
 };
 // Race parameters come from the selected circuit.
 const POINTS = [25, 18, 15, 12, 10, 8, 6, 4, 2, 1];
+// Broadcast colours (Neon spec): team stripes and tyre rings.
+const TEAM_COLORS = {
+  "Red Bull Racing": "#3671C6", McLaren: "#FF8000", Ferrari: "#E80020",
+  Mercedes: "#27F4D2", "Aston Martin": "#229971", Alpine: "#0093CC",
+  Williams: "#64C4FF", "Racing Bulls": "#6692FF", Audi: "#00E701",
+  "Haas F1 Team": "#B6BABD", Cadillac: "#C8A96A",
+};
+const TYRE_COLORS = { S: "#E10600", M: "#FFD12E", H: "#F2F2F2" };
 const PACE = {
   push: { delta: -0.38, degMult: 1.65, label: "PUSH" },
   balanced: { delta: 0, degMult: 1.0, label: "BALANCED" },
@@ -97,6 +105,8 @@ export default function Playground() {
   const [log, setLog] = useState([]);
   const [sc, setSc] = useState(0); // safety car seconds remaining
   const [gapMode, setGapMode] = useState("INT");
+  const [fastest, setFastest] = useState(null); // {code, time, lap}
+  const fastestRef = useRef(null);
   const [userPlan, setUserPlan] = useState([
     { lap: 18, compound: "M" },
     { lap: 38, compound: "S" },
@@ -323,6 +333,19 @@ export default function Playground() {
   const aiPos = rival ? classification.indexOf(rival) + 1 : null;
   const leaderDist = cars.length ? Math.max(...cars.map((c) => c.dist)) : 0;
 
+  // Fastest lap banner: fires when the best completed lap time improves.
+  useEffect(() => {
+    if (phase !== "racing" || !cars.length) return;
+    const timed = cars.filter((c) => c.lastLap && c.dist > 1.5);
+    if (!timed.length) return;
+    const best = timed.reduce((a, b) => (b.lastLap < a.lastLap ? b : a));
+    if (!fastestRef.current || best.lastLap < fastestRef.current.time - 0.001) {
+      const entry = { code: best.code, time: best.lastLap, lap: Math.floor(best.dist) };
+      fastestRef.current = entry;
+      setFastest(entry);
+    }
+  }, [cars, phase]);
+
   // Circuit path (stylised Yas Marina inspired loop) for the live map.
   const circuitPath = circuit.path;
   const pathRef = useRef(null);
@@ -371,6 +394,105 @@ export default function Playground() {
   const nextUserStop = [...userPlan].sort((a, b) => a.lap - b.lap).find((x) => x.lap > leaderLap);
   const nextAiStop = aiPlan.find((x) => x.lap > leaderLap);
   const legal = me ? me.usedCompounds.size >= 2 : false;
+  const windKmh = Math.round(11 + Math.sin(leaderLap / 4 + 2) * 5);
+  const humidity = Math.round(46 + Math.sin(leaderLap / 7) * 12);
+  const lapsRemaining = Math.max(0, RACE_LAPS - leaderLap);
+
+  // Sector pips are an estimate derived from each car's current pace,
+  // tyre state and a stable per-sector variation. Purple = best in field
+  // for that sector, green = quicker than field median, yellow = slower.
+  const sectorColors = (() => {
+    const scores = classification.map((car) => [0, 1, 2].map((sec) => {
+      const seed = (car.code.charCodeAt(0) * 7 + car.code.charCodeAt(1) * 13 + sec * 29 + leaderLap * 3) % 17;
+      return car.pace + TYRE[car.compound].offset
+        + TYRE[car.compound].deg * car.wear + (seed / 17 - 0.5) * 0.24;
+    }));
+    const medians = [0, 1, 2].map((sec) => {
+      const sorted = scores.map((x) => x[sec]).sort((a, b) => a - b);
+      return sorted.length ? sorted[Math.floor(sorted.length / 2)] : 0;
+    });
+    const bests = [0, 1, 2].map((sec) =>
+      scores.length ? Math.min(...scores.map((x) => x[sec])) : 0);
+    const out = {};
+    classification.forEach((car, i) => {
+      out[car.code] = scores[i].map((v, sec) =>
+        v <= bests[sec] + 0.001 ? "#A855F7" : v < medians[sec] ? "#22C55E" : "#EAB308");
+    });
+    return out;
+  })();
+
+  // Projected finish: project every car to race distance at current pace,
+  // charging remaining planned stops at full pit loss.
+  const projectedDist = (car, extraStops) => {
+    const rem = Math.max(0, RACE_LAPS - car.dist);
+    const lapTime = BASE_LAP + car.pace + TYRE[car.compound].offset
+      + TYRE[car.compound].deg * circuit.degFactor * car.wear;
+    const futureStops = extraStops !== undefined ? extraStops
+      : car.isUser ? userPlan.filter((x) => x.lap > leaderLap).length
+      : car.isAI ? aiPlan.filter((x) => x.lap > leaderLap).length
+      : (car.plan || []).filter((x) => x > leaderLap).length;
+    return car.dist + rem * (BASE_LAP / Math.max(1, lapTime))
+      - futureStops * (PIT_LOSS / BASE_LAP);
+  };
+  const projPosOf = (focus, focusDist) => {
+    if (!focus) return null;
+    let pos = 1;
+    for (const car of classification) {
+      if (car.code === focus.code) continue;
+      if (projectedDist(car) > focusDist) pos += 1;
+    }
+    return pos;
+  };
+  const myProjPos = me ? projPosOf(me, projectedDist(me)) : null;
+  const aiProjPos = rival ? projPosOf(rival, projectedDist(rival)) : null;
+  // Win probability vs rival: logistic on the gap, widening with laps left.
+  const winProb = me && rival
+    ? Math.round(100 / (1 + Math.exp(
+        -((me.dist - rival.dist) * BASE_LAP) / (2 + lapsRemaining * 0.35))))
+    : 50;
+
+  // Top-3 alternative plans ranked by expected points (estimate).
+  const altPlans = (() => {
+    if (!me || phase !== "racing" || lapsRemaining < 4) return [];
+    const legalCompound = (c) => me.usedCompounds.size >= 2 || !me.usedCompounds.has(c)
+      ? c : (c === "S" ? "M" : "S");
+    const late = Math.min(RACE_LAPS - 3, leaderLap + Math.max(8, Math.round(lapsRemaining * 0.55)));
+    const candidates = [
+      { name: `BOX NOW → ${legalCompound(lapsRemaining < 18 ? "S" : "H")}`,
+        plan: [{ lap: leaderLap + 1, compound: legalCompound(lapsRemaining < 18 ? "S" : "H") }] },
+      { name: `STAY → BOX L${Math.min(RACE_LAPS - 2, leaderLap + 6)} ${legalCompound("H")}`,
+        plan: [{ lap: Math.min(RACE_LAPS - 2, leaderLap + 6), compound: legalCompound("H") }] },
+      { name: `ATTACK L${Math.min(RACE_LAPS - 4, leaderLap + 3)} S → L${late} ${legalCompound("M")}`,
+        plan: [
+          { lap: Math.min(RACE_LAPS - 4, leaderLap + 3), compound: legalCompound("S") },
+          { lap: late, compound: legalCompound("M") },
+        ] },
+    ];
+    return candidates.map((cand) => {
+      // Fresh-tyre gain estimate vs staying on the current worn set.
+      const freshGain = cand.plan.reduce((sum, stop) => {
+        const lapsOnFresh = Math.max(0, RACE_LAPS - stop.lap);
+        const gainPerLap = Math.max(0,
+          (TYRE[me.compound].offset + TYRE[me.compound].deg * me.wear)
+          - TYRE[stop.compound].offset);
+        return sum + gainPerLap * Math.min(lapsOnFresh, 22) * 0.6;
+      }, 0);
+      const projDist = projectedDist(me, cand.plan.length) + freshGain / BASE_LAP;
+      const projPos = projPosOf(me, projDist);
+      const expPts = Math.max(0, (POINTS[projPos - 1] || 0)
+        + Math.max(-1.5, Math.min(1.5, freshGain * 0.08)));
+      return { ...cand, projPos, expPts };
+    }).sort((a, b) => b.expPts - a.expPts);
+  })();
+  function queuePlan(plan) {
+    setUserPlan(plan);
+    const st = stateRef.current;
+    if (st) {
+      st.userPlan = [...plan].sort((a, b) => a.lap - b.lap);
+      plan.forEach((x) => st.userPlanDone.delete(x.lap));
+    }
+    addLog(`Lap ${leaderLap}: YOU queue strategy ${plan.map((x) => `L${x.lap}${x.compound}`).join(" → ")}.`);
+  }
 
   return (
     <div className="playground">
@@ -494,7 +616,7 @@ export default function Playground() {
                 {sc > 0 ? "SAFETY CAR" : "GREEN FLAG"}
               </span>
             )}
-            <span className="bc-weather">AIR {airTemp.toFixed(1)}°C · TRK {trkTemp.toFixed(1)}°C</span>
+            <span className="bc-weather">AIR {airTemp.toFixed(1)}°C · TRK {trkTemp.toFixed(1)}°C · WIND {windKmh} km/h · HUM {humidity}%</span>
             <span className="pg-speed">
               {[2, 8, 20].map((v) => (
                 <button key={v} aria-pressed={speed === v} onClick={() => setSpeed(v)}>
@@ -521,16 +643,27 @@ export default function Playground() {
                     <div key={car.code}
                       className={`bc-row${car.isUser ? " you" : car.isAI ? " ai" : ""}`}>
                       <span className="bc-pos">{i + 1}</span>
+                      <span className="bc-teamstripe" style={{ background: TEAM_COLORS[car.team] || "#7d8a99" }} />
                       <span className="bc-code">{car.code}</span>
+                      <span className="bc-sectors" aria-label="Sector estimate">
+                        {(sectorColors[car.code] || []).map((col, sec) => (
+                          <i key={sec} style={{ background: col }} />
+                        ))}
+                      </span>
                       <span className="bc-gap">
                         {car.pitTimer > 0 ? "PIT"
                           : i === 0 ? "LEADER"
                           : `+${(gapMode === "INT" ? intGap : leadGap).toFixed(1)}`}
                       </span>
-                      <span className={`bc-tyre comp-${car.compound}`}>
+                      <span className={`bc-tyre comp-${car.compound}`}
+                        style={{ color: TYRE_COLORS[car.compound], borderColor: TYRE_COLORS[car.compound] }}>
                         {car.compound}<small>{car.tyreAge}</small>
                       </span>
-                      {car.pitTimer > 0 && <span className="bc-pitpip" />}
+                      {car.pitTimer > 0
+                        ? <span className="bc-pitpip" />
+                        : intGap !== null && intGap < 1.0 && leaderLap > 2
+                          ? <span className="bc-drs">DRS</span>
+                          : <span />}
                     </div>
                   );
                 })}
@@ -539,6 +672,11 @@ export default function Playground() {
 
             <section className="bc-mapwrap" aria-label="Live circuit">
               {sc > 0 && <div className="bc-banner rc">RACE CONTROL · SAFETY CAR DEPLOYED</div>}
+              {fastest && phase === "racing" && sc <= 0 && (
+                <div className="bc-banner fastest">
+                  FASTEST LAP · {fastest.code} · {Math.floor(fastest.time / 60)}:{(fastest.time % 60).toFixed(3).padStart(6, "0")} · L{fastest.lap}
+                </div>
+              )}
               {battle && phase === "racing" && (
                 <div className="bc-banner battle">
                   BATTLE · {battle.a.code} vs {battle.b.code} · {battle.gap.toFixed(1)}s
@@ -656,6 +794,8 @@ export default function Playground() {
                   <tbody>
                     <tr><th></th><th className="you">YOU {userDriver}</th><th className="ai">CURSIRA {aiDriver}</th></tr>
                     <tr><td>Position</td><td>P{myPos}</td><td>P{aiPos}</td></tr>
+                    <tr><td>Proj. finish</td><td>{myProjPos ? `P${myProjPos}` : "—"}</td><td>{aiProjPos ? `P${aiProjPos}` : "—"}</td></tr>
+                    <tr><td>Win prob.</td><td>{winProb}%</td><td>{100 - winProb}%</td></tr>
                     <tr><td>Tyre / age</td><td>{me ? `${me.compound} · ${me.tyreAge}L` : ""}</td><td>{rival ? `${rival.compound} · ${rival.tyreAge}L` : ""}</td></tr>
                     <tr><td>Pace</td><td>{me ? PACE[me.paceMode].label : ""}</td><td>{rival ? PACE[rival.paceMode].label : ""}</td></tr>
                     <tr><td>Stops</td><td>{me ? me.stops : ""}</td><td>{rival ? rival.stops : ""}</td></tr>
@@ -692,6 +832,19 @@ export default function Playground() {
                   {undercut >= 0 ? "ahead of" : "behind"} {aiDriver} on fresh tyres.
                   {sc > 0 ? " Safety car makes this stop cheaper." : ""}
                 </p>
+                {altPlans.length > 0 && (
+                  <div className="bc-alts">
+                    <span className="bc-pw-label">ALTERNATIVE PLANS · EXPECTED POINTS</span>
+                    {altPlans.map((alt, i) => (
+                      <div key={alt.name} className="bc-alt">
+                        <span className="bc-alt-rank">#{i + 1}</span>
+                        <span className="bc-alt-name">{alt.name}</span>
+                        <span className="bc-alt-pts">{alt.expPts.toFixed(1)} E[PTS] · P{alt.projPos}</span>
+                        <button onClick={() => queuePlan(alt.plan)}>QUEUE</button>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </section>
             </div>
           </div>
