@@ -400,20 +400,37 @@ export default function Playground() {
                 <text x="14" y="41" fontSize="10.5" fill="#7d8a99">
                   {circuit.name} · {circuit.laps} laps
                 </text>
-                {classification.map((car, i) => {
-                  const p = pointAt(car.dist);
-                  const q = pointAt(car.dist + 0.004);
-                  const angle = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI;
-                  const isFocus = car.isUser || car.isAI;
-                  const color = car.isUser ? "#2ee06f" : car.isAI ? "#ff8000" : "#c6d0dc";
-                  // label offset outward from circuit centre, alternating depth
-                  const cx = 260, cy = 155;
-                  let ox = p.x - cx, oy = p.y - cy;
-                  const om = Math.hypot(ox, oy) || 1;
-                  const depth = isFocus ? 17 : 13 + (i % 3) * 7;
-                  const lx = p.x + (ox / om) * depth;
-                  const ly = p.y + (oy / om) * depth;
-                  return (
+                {(() => {
+                  // Label positions with collision relaxation so bunched
+                  // cars keep readable names.
+                  const items = classification.map((car, i) => {
+                    const p = pointAt(car.dist);
+                    const q = pointAt(car.dist + 0.004);
+                    const angle = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI;
+                    const isFocus = car.isUser || car.isAI;
+                    const color = car.isUser ? "#2ee06f" : car.isAI ? "#ff8000" : "#c6d0dc";
+                    let ox = p.x - 260, oy = p.y - 155;
+                    const om = Math.hypot(ox, oy) || 1;
+                    const depth = isFocus ? 18 : 14 + (i % 3) * 6;
+                    return { car, p, angle, isFocus, color,
+                      lx: p.x + (ox / om) * depth, ly: p.y + (oy / om) * depth };
+                  });
+                  for (let iter = 0; iter < 60; iter++) {
+                    for (let i = 0; i < items.length; i++) {
+                      for (let j = i + 1; j < items.length; j++) {
+                        const A = items[i], B = items[j];
+                        const dx = B.lx - A.lx, dy = B.ly - A.ly;
+                        if (Math.abs(dx) < 34 && Math.abs(dy) < 13) {
+                          const push = (13 - Math.abs(dy)) / 2 + 0.4;
+                          const dir = dy >= 0 ? 1 : -1;
+                          if (!A.isFocus) A.ly -= push * dir;
+                          if (!B.isFocus) B.ly += push * dir;
+                          if (A.isFocus && B.isFocus) { A.ly -= push * dir; B.ly += push * dir; }
+                        }
+                      }
+                    }
+                  }
+                  return items.map(({ car, p, angle, isFocus, color, lx, ly }) => (
                     <g key={car.code}>
                       <line x1={p.x} y1={p.y} x2={lx} y2={ly}
                         stroke={color} strokeWidth="0.7" opacity="0.45" />
@@ -423,6 +440,9 @@ export default function Playground() {
                         <rect x="-2" y="-4.6" width="3.4" height="9.2" rx="1"
                           fill={color} stroke="#0b0d10" strokeWidth="0.8" opacity="0.9" />
                       </g>
+                      <rect x={lx - (isFocus ? 17 : 14)} y={ly - 7.5}
+                        width={isFocus ? 34 : 28} height="14" rx="3"
+                        fill="#0b0d10" opacity="0.82" />
                       <text x={lx} y={ly + 3} fontSize={isFocus ? 11.5 : 9.5}
                         fontWeight="800" textAnchor="middle"
                         fill={color} stroke="#0b0d10" strokeWidth="2.6" paintOrder="stroke">
@@ -430,7 +450,8 @@ export default function Playground() {
                       </text>
                     </g>
                   );
-                })}
+                  });
+                })()}
               </svg>
               <p className="note">
                 <span style={{ color: "#2ee06f", fontWeight: 800 }}>●</span> your driver{" "}
