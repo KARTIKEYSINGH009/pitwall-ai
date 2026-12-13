@@ -520,22 +520,26 @@ export default function Playground() {
                   }
                   return [...items].sort((u, v) => (u.isFocus ? 1 : 0) - (v.isFocus ? 1 : 0)).map(({ car, p, angle, isFocus, color, lx, ly }) => (
                     <g key={car.code}>
-                      <line x1={p.x} y1={p.y} x2={lx} y2={ly}
-                        stroke={color} strokeWidth="0.7" opacity="0.45" />
+                      {(isFocus || car.code === classification[0].code) && (
+                        <line x1={p.x} y1={p.y} x2={lx} y2={ly}
+                          stroke={color} strokeWidth="0.8" opacity="0.5" />
+                      )}
                       <g transform={`translate(${p.x},${p.y}) rotate(${angle})`}>
                         <rect x="-7" y="-3" width="14" height="6" rx="2.5"
                           fill={color} stroke="#0b0d10" strokeWidth="1.2" />
                         <rect x="-2" y="-4.6" width="3.4" height="9.2" rx="1"
                           fill={color} stroke="#0b0d10" strokeWidth="0.8" opacity="0.9" />
                       </g>
-                      <rect x={lx - (isFocus ? 17 : 14)} y={ly - 7.5}
-                        width={isFocus ? 34 : 28} height="14" rx="3"
-                        fill="#0b0d10" opacity="0.82" />
-                      <text x={lx} y={ly + 3} fontSize={isFocus ? 11.5 : 9.5}
-                        fontWeight="800" textAnchor="middle"
-                        fill={color} stroke="#0b0d10" strokeWidth="2.6" paintOrder="stroke">
-                        {car.code}
-                      </text>
+                      {(isFocus || car.code === classification[0].code) && (
+                        <>
+                          <rect x={lx - 18} y={ly - 8} width="36" height="15" rx="3"
+                            fill="#0b0d10" opacity="0.88" />
+                          <text x={lx} y={ly + 3.5} fontSize="11.5"
+                            fontWeight="800" textAnchor="middle" fill={color}>
+                            {car.code}
+                          </text>
+                        </>
+                      )}
                     </g>
                   ));
                 })()}
