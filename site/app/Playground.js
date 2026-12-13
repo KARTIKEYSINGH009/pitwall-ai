@@ -465,7 +465,7 @@ export default function Playground() {
 
           <div className="pg-grid">
             <div className="panel pg-map">
-              <svg viewBox="0 0 520 310" width="100%" role="img" aria-label="Live circuit map">
+              <svg viewBox={circuit.viewBox} width="100%" role="img" aria-label="Live circuit map">
                 {/* kerbs */}
                 <path d={circuitPath} fill="none" stroke="#e6eaf0" strokeWidth="17" strokeLinejoin="round" strokeDasharray="10 10" opacity="0.55" />
                 <path d={circuitPath} fill="none" stroke="#c8102e" strokeWidth="17" strokeLinejoin="round" strokeDasharray="10 10" strokeDashoffset="10" opacity="0.75" />
@@ -501,22 +501,24 @@ export default function Playground() {
                     return { car, p, angle, isFocus, color,
                       lx: p.x + (ox / om) * depth, ly: p.y + (oy / om) * depth };
                   });
-                  for (let iter = 0; iter < 60; iter++) {
+                  for (let iter = 0; iter < 140; iter++) {
                     for (let i = 0; i < items.length; i++) {
                       for (let j = i + 1; j < items.length; j++) {
                         const A = items[i], B = items[j];
                         const dx = B.lx - A.lx, dy = B.ly - A.ly;
-                        if (Math.abs(dx) < 34 && Math.abs(dy) < 13) {
-                          const push = (13 - Math.abs(dy)) / 2 + 0.4;
-                          const dir = dy >= 0 ? 1 : -1;
-                          if (!A.isFocus) A.ly -= push * dir;
-                          if (!B.isFocus) B.ly += push * dir;
-                          if (A.isFocus && B.isFocus) { A.ly -= push * dir; B.ly += push * dir; }
+                        if (Math.abs(dx) < 38 && Math.abs(dy) < 15) {
+                          const pushY = (15 - Math.abs(dy)) / 2 + 0.5;
+                          const pushX = (38 - Math.abs(dx)) / 4 + 0.3;
+                          const dirY = dy >= 0 ? 1 : -1;
+                          const dirX = dx >= 0 ? 1 : -1;
+                          if (!A.isFocus) { A.ly -= pushY * dirY; A.lx -= pushX * dirX; }
+                          if (!B.isFocus) { B.ly += pushY * dirY; B.lx += pushX * dirX; }
+                          if (A.isFocus && B.isFocus) { A.ly -= pushY * dirY; B.ly += pushY * dirY; }
                         }
                       }
                     }
                   }
-                  return items.map(({ car, p, angle, isFocus, color, lx, ly }) => (
+                  return [...items].sort((u, v) => (u.isFocus ? 1 : 0) - (v.isFocus ? 1 : 0)).map(({ car, p, angle, isFocus, color, lx, ly }) => (
                     <g key={car.code}>
                       <line x1={p.x} y1={p.y} x2={lx} y2={ly}
                         stroke={color} strokeWidth="0.7" opacity="0.45" />
