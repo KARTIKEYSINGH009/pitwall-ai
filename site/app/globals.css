@@ -261,3 +261,15 @@ button:active { transform: scale(0.97); }
 .pg-circuit.picked { background: #e6eaf0; color: #0b0d10; border-color: #e6eaf0; }
 .pg-circuit.picked strong { color: #0b0d10; }
 .pg-circuit.picked small { color: #3a4452; }
+
+/* Playground bigger and clearer */
+.playground .pg-grid { grid-template-columns: 1.5fr 0.9fr; gap: 20px; }
+.pg-map svg { min-height: 420px; }
+.pg-plans { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px; }
+@media (max-width: 900px) { .pg-plans { grid-template-columns: 1fr; } }
+.pg-plan { padding: 16px 18px; }
+.pg-plan-ai { border-color: rgba(255,128,0,0.45); }
+.pg-planrow { display: flex; align-items: center; gap: 8px; margin: 10px 0; font-size: 14px; flex-wrap: wrap; }
+.pg-planrow input[type="number"] { width: 64px; background: #0b0d10; color: #e6eaf0; border: 1px solid #2b333f; padding: 7px 9px; font: inherit; border-radius: 2px; }
+.pg-live-ai { border-color: rgba(255,128,0,0.45); }
+.pg-tower .tower td { font-size: 13.5px; padding-top: 6px; padding-bottom: 6px; }

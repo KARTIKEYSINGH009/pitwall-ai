@@ -96,8 +96,29 @@ export default function Playground() {
   const [clock, setClock] = useState(0);
   const [log, setLog] = useState([]);
   const [sc, setSc] = useState(0); // safety car seconds remaining
+  const [userPlan, setUserPlan] = useState([
+    { lap: 18, compound: "M" },
+    { lap: 38, compound: "S" },
+  ]);
   const stateRef = useRef(null);
   const aiDriver = userDriver === "VER" ? "PIA" : "VER";
+  const aiPlan = useMemo(() => {
+    const laps = circuit.laps;
+    const deg = circuit.degFactor;
+    if (deg > 1.1 || laps > 66) {
+      return [
+        { lap: Math.round(laps * 0.3), compound: "M" },
+        { lap: Math.round(laps * 0.62), compound: "S" },
+      ];
+    }
+    if (circuit.overtake < 0.3) {
+      return [{ lap: Math.round(laps * 0.45), compound: "H" }];
+    }
+    return [
+      { lap: Math.round(laps * 0.34), compound: "H" },
+      { lap: Math.round(laps * 0.68), compound: "S" },
+    ];
+  }, [circuit]);
 
   const leaderLap = cars.length
     ? Math.min(RACE_LAPS, Math.floor(Math.max(...cars.map((c) => c.dist))) + 1)
@@ -105,7 +126,11 @@ export default function Playground() {
 
   function startRace() {
     const fresh = freshCars(userDriver, aiDriver, startCompound);
-    stateRef.current = { cars: fresh, clock: 0, sc: 0, scChecked: new Set() };
+    const aiCar = fresh.find((c) => c.isAI);
+    aiCar.plan = aiPlan.map((p) => p.lap);
+    aiCar.planCompounds = Object.fromEntries(aiPlan.map((p) => [p.lap, p.compound]));
+    stateRef.current = { cars: fresh, clock: 0, sc: 0, scChecked: new Set(),
+      userPlan: [...userPlan].sort((a, b) => a.lap - b.lap), userPlanDone: new Set() };
     setCars(fresh);
     setClock(0);
     setSc(0);
@@ -179,6 +204,16 @@ export default function Playground() {
       for (const car of st.cars) {
         if (car.finished) continue;
         const lap = Math.floor(car.dist) + 1;
+        if (car.isUser && car.pitTimer <= 0 && phase === "racing") {
+          const plannedStop = st.userPlan.find(
+            (p) => p.lap === lap && !st.userPlanDone.has(p.lap));
+          if (plannedStop) {
+            st.userPlanDone.add(plannedStop.lap);
+            car.pendingCompound = plannedStop.compound;
+            car.pitTimer = PIT_LOSS * (underSC ? 0.55 : 1);
+            addLog(`Lap ${lap}: your planned stop executes. BOX, ${plannedStop.compound === "S" ? "Soft" : plannedStop.compound === "M" ? "Medium" : "Hard"}.`);
+          }
+        }
         // AI strategist and field strategy
         if (!car.isUser && car.pitTimer <= 0 && !underSC) {
           const tyre = TYRE[car.compound];
@@ -186,7 +221,7 @@ export default function Playground() {
           const planned = car.plan.includes(lap) && car.lapCounted < lap;
           if ((planned || wornOut) && lap < RACE_LAPS - 6) {
             const remaining = RACE_LAPS - lap;
-            const next = remaining > 26 ? "M" : remaining > 15 ? "S" : "S";
+            const next = (car.planCompounds && car.planCompounds[lap]) || (remaining > 26 ? "M" : "S");
             car.pendingCompound = next;
             car.pitTimer = PIT_LOSS * (underSC ? 0.55 : 1);
             car.lapCounted = lap;
@@ -345,6 +380,57 @@ export default function Playground() {
               </button>
             ))}
           </div>
+          <div className="pg-plans">
+            <div className="panel pg-plan">
+              <div className="label">Your strategy · {userDriver}</div>
+              <p className="note">Start on {startCompound === "S" ? "Soft" : startCompound === "M" ? "Medium" : "Hard"}. Planned stops execute automatically, you can still override live.</p>
+              {userPlan.map((stop, i) => (
+                <div className="pg-planrow" key={i}>
+                  <span>Stop {i + 1} · lap</span>
+                  <input type="number" min="2" max={circuit.laps - 2} value={stop.lap}
+                    onChange={(e) => setUserPlan(userPlan.map((p, j) =>
+                      j === i ? { ...p, lap: Number(e.target.value) } : p))} />
+                  <span>for</span>
+                  {["S", "M", "H"].map((c) => (
+                    <button key={c} aria-pressed={stop.compound === c}
+                      onClick={() => setUserPlan(userPlan.map((p, j) =>
+                        j === i ? { ...p, compound: c } : p))}>{c}</button>
+                  ))}
+                  <button aria-label="Remove stop"
+                    onClick={() => setUserPlan(userPlan.filter((_, j) => j !== i))}>×</button>
+                </div>
+              ))}
+              {userPlan.length < 3 && (
+                <button onClick={() => setUserPlan([...userPlan,
+                  { lap: Math.min(circuit.laps - 5, (userPlan[userPlan.length - 1]?.lap || 15) + 18), compound: "S" }])}>
+                  + Add stop
+                </button>
+              )}
+              <p className="note">
+                Stints: {startCompound}
+                {[...userPlan].sort((a, b) => a.lap - b.lap).map((p) => ` → L${p.lap} ${p.compound}`).join("")}
+                {" "}· {userPlan.length} stop{userPlan.length === 1 ? "" : "s"}
+              </p>
+            </div>
+            <div className="panel pg-plan pg-plan-ai">
+              <div className="label">Cursira strategist · {aiDriver}</div>
+              <p className="note">Its plan for {circuit.location}, shown before lights out. It adapts live to safety cars and tyre wear.</p>
+              <div className="pg-planrow"><span>Start</span><strong>Medium</strong></div>
+              {aiPlan.map((stop, i) => (
+                <div className="pg-planrow" key={i}>
+                  <span>Stop {i + 1} · lap {stop.lap} for</span>
+                  <strong>{stop.compound === "S" ? "Soft" : stop.compound === "M" ? "Medium" : "Hard"}</strong>
+                </div>
+              ))}
+              <p className="note">
+                Why: {circuit.degFactor > 1.1
+                  ? "high tyre degradation here, so Cursira splits the race into three stints and attacks late on Softs."
+                  : circuit.overtake < 0.3
+                    ? "overtaking is near impossible here, so Cursira protects track position with one stop."
+                    : "balanced degradation, so Cursira runs long on Hards and finishes fast on Softs."}
+              </p>
+            </div>
+          </div>
           <p className="note">
             Rival controlled by Cursira: <strong style={{ color: "#e6eaf0" }}>{aiDriver}</strong>.
             Two compounds must be used in the race, like real F1.
@@ -449,8 +535,7 @@ export default function Playground() {
                         {car.code}
                       </text>
                     </g>
-                  );
-                  });
+                  ));
                 })()}
               </svg>
               <p className="note">
@@ -466,6 +551,24 @@ export default function Playground() {
             </div>
 
             <div>
+              <div className="panel pg-controls pg-live-ai">
+                <div className="label">Cursira strategist live · {aiDriver}</div>
+                {rival && (
+                  <p className="note" style={{ margin: "6px 0 0" }}>
+                    P{aiPos} · {rival.compound} tyre, {rival.tyreAge} lap{rival.tyreAge === 1 ? "" : "s"} old ·{" "}
+                    pace {PACE[rival.paceMode].label} · {rival.stops} stop{rival.stops === 1 ? "" : "s"}
+                    {rival.pitTimer > 0 ? " · IN PIT LANE" : ""}
+                    <br />
+                    Plan: M{aiPlan.map((p) => ` → L${p.lap} ${p.compound}`).join("")}
+                    {(() => {
+                      const next = aiPlan.find((p) => p.lap > leaderLap);
+                      return next
+                        ? ` · next stop lap ${next.lap} for ${next.compound}`
+                        : " · no more planned stops";
+                    })()}
+                  </p>
+                )}
+              </div>
               <div className="panel pg-controls">
                 <div className="label">Your call · {userDriver}</div>
                 {me && (
