@@ -96,6 +96,7 @@ export default function Playground() {
   const [clock, setClock] = useState(0);
   const [log, setLog] = useState([]);
   const [sc, setSc] = useState(0); // safety car seconds remaining
+  const [gapMode, setGapMode] = useState("INT");
   const [userPlan, setUserPlan] = useState([
     { lap: 18, compound: "M" },
     { lap: 38, compound: "S" },
@@ -335,6 +336,42 @@ export default function Playground() {
     return { x: p.x, y: p.y };
   };
 
+  // Broadcast derived readouts (display only, simulation untouched)
+  const myIdx = me ? classification.indexOf(me) : -1;
+  const carAhead = myIdx > 0 ? classification[myIdx - 1] : null;
+  const carBehind = myIdx >= 0 && myIdx < classification.length - 1 ? classification[myIdx + 1] : null;
+  const gapAheadSec = me && carAhead ? (carAhead.dist - me.dist) * BASE_LAP : null;
+  const gapBehindSec = me && carBehind ? (me.dist - carBehind.dist) * BASE_LAP : null;
+  const airTemp = 27 + Math.sin(leaderLap / 6) * 1.6;
+  const trkTemp = 41 + Math.sin(leaderLap / 5 + 1) * 3.2;
+  const tyrePct = me ? Math.max(4, Math.round(100 - (me.wear / TYRE[me.compound].cliff) * 72)) : 0;
+  const cliffLap = me ? Math.min(RACE_LAPS, leaderLap + Math.max(0, TYRE[me.compound].cliff - me.tyreAge)) : 0;
+  const fuelKg = Math.max(0, 110 - leaderLap * (110 / Math.max(1, RACE_LAPS)) * 0.96);
+  const ersPct = Math.round(62 + Math.sin(clock / 17) * 26);
+  const radio = log.slice(0, 4).map((m) => {
+    const match = m.match(/^Lap (\d+):\s*(.*)$/);
+    const sev = /SAFETY CAR/.test(m) ? "crit" : /Cursira/.test(m) ? "ai" : /YOU|your/.test(m) ? "you" : "info";
+    return { lap: match ? match[1] : leaderLap, text: match ? match[2] : m, sev };
+  });
+  const battle = (() => {
+    for (const focus of [me, rival]) {
+      if (!focus) continue;
+      const i = classification.indexOf(focus);
+      for (const j of [i - 1, i + 1]) {
+        const other = classification[j];
+        if (!other) continue;
+        const g = Math.abs(focus.dist - other.dist) * BASE_LAP;
+        if (g < 1.5) return { a: classification[Math.min(i, j)], b: classification[Math.max(i, j)], gap: g };
+      }
+    }
+    return null;
+  })();
+  const undercut = me && rival
+    ? (me.dist - PIT_LOSS / BASE_LAP - rival.dist) * BASE_LAP : 0;
+  const nextUserStop = [...userPlan].sort((a, b) => a.lap - b.lap).find((x) => x.lap > leaderLap);
+  const nextAiStop = aiPlan.find((x) => x.lap > leaderLap);
+  const legal = me ? me.usedCompounds.size >= 2 : false;
+
   return (
     <div className="playground">
       {phase === "setup" && (
@@ -442,85 +479,113 @@ export default function Playground() {
       )}
 
       {phase !== "setup" && (
-        <>
-          <div className="pg-head">
-            <span className="lapread">Lap {Math.min(leaderLap, RACE_LAPS)}<span className="note"> / {RACE_LAPS}</span></span>
-            {sc > 0 && <span className="pg-sc">SAFETY CAR</span>}
-            {phase === "lights" && (
+        <div className="bc-shell">
+          <div className="bc-strip">
+            <span className="bc-circuit">{circuit.location}<small>{circuit.name}</small></span>
+            <span className="bc-lap">LAP {Math.min(leaderLap, RACE_LAPS)}<small> / {RACE_LAPS}</small></span>
+            {phase === "lights" ? (
               <span className="pg-lights" aria-label="Start lights">
                 {[0, 1, 2, 3, 4].map((i) => (
                   <span key={i} className={i < lights ? "light on" : "light"} />
                 ))}
               </span>
+            ) : (
+              <span className={sc > 0 ? "bc-flag sc" : "bc-flag green"}>
+                {sc > 0 ? "SAFETY CAR" : "GREEN FLAG"}
+              </span>
             )}
-            <span className="note">You: {userDriver} P{myPos} · Cursira: {aiDriver} P{aiPos}</span>
+            <span className="bc-weather">AIR {airTemp.toFixed(1)}°C · TRK {trkTemp.toFixed(1)}°C</span>
             <span className="pg-speed">
-              {[2, 8, 20].map((s) => (
-                <button key={s} aria-pressed={speed === s} onClick={() => setSpeed(s)}>
-                  {s === 2 ? "1x" : s === 8 ? "4x" : "10x"}
+              {[2, 8, 20].map((v) => (
+                <button key={v} aria-pressed={speed === v} onClick={() => setSpeed(v)}>
+                  {v === 2 ? "1x" : v === 8 ? "4x" : "10x"}
                 </button>
               ))}
             </span>
           </div>
 
-          <div className="pg-grid">
-            <div className="panel pg-map">
+          <div className="bc-main">
+            <section className="bc-tower" aria-label="Timing tower">
+              <div className="bc-tower-head">
+                <span>TIMING</span>
+                <button onClick={() => setGapMode(gapMode === "INT" ? "GAP" : "INT")}>
+                  {gapMode}
+                </button>
+              </div>
+              <div className="bc-rows">
+                {classification.map((car, i) => {
+                  const intGap = i === 0 ? null
+                    : (classification[i - 1].dist - car.dist) * BASE_LAP;
+                  const leadGap = (leaderDist - car.dist) * BASE_LAP;
+                  return (
+                    <div key={car.code}
+                      className={`bc-row${car.isUser ? " you" : car.isAI ? " ai" : ""}`}>
+                      <span className="bc-pos">{i + 1}</span>
+                      <span className="bc-code">{car.code}</span>
+                      <span className="bc-gap">
+                        {car.pitTimer > 0 ? "PIT"
+                          : i === 0 ? "LEADER"
+                          : `+${(gapMode === "INT" ? intGap : leadGap).toFixed(1)}`}
+                      </span>
+                      <span className={`bc-tyre comp-${car.compound}`}>
+                        {car.compound}<small>{car.tyreAge}</small>
+                      </span>
+                      {car.pitTimer > 0 && <span className="bc-pitpip" />}
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+
+            <section className="bc-mapwrap" aria-label="Live circuit">
+              {sc > 0 && <div className="bc-banner rc">RACE CONTROL · SAFETY CAR DEPLOYED</div>}
+              {battle && phase === "racing" && (
+                <div className="bc-banner battle">
+                  BATTLE · {battle.a.code} vs {battle.b.code} · {battle.gap.toFixed(1)}s
+                </div>
+              )}
+              {((me && me.pitTimer > 0) || (rival && rival.pitTimer > 0)) && (
+                <div className="bc-pittimer">
+                  {me && me.pitTimer > 0 && <span className="you">{userDriver} PIT {me.pitTimer.toFixed(1)}s</span>}
+                  {rival && rival.pitTimer > 0 && <span className="ai">{aiDriver} PIT {rival.pitTimer.toFixed(1)}s</span>}
+                </div>
+              )}
               <svg viewBox={circuit.viewBox} width="100%" role="img" aria-label="Live circuit map">
-                {/* kerbs */}
                 <path d={circuitPath} fill="none" stroke="#e6eaf0" strokeWidth="17" strokeLinejoin="round" strokeDasharray="10 10" opacity="0.55" />
                 <path d={circuitPath} fill="none" stroke="#c8102e" strokeWidth="17" strokeLinejoin="round" strokeDasharray="10 10" strokeDashoffset="10" opacity="0.75" />
-                {/* asphalt */}
                 <path d={circuitPath} fill="none" stroke="#1a2029" strokeWidth="13" strokeLinejoin="round" />
                 <path d={circuitPath} fill="none" stroke="#12161c" strokeWidth="11" strokeLinejoin="round" />
-                {/* racing line */}
                 <path ref={pathRef} d={circuitPath} fill="none" stroke="#46536a" strokeWidth="1.6" strokeDasharray="7 6" />
-                {/* start/finish */}
                 {(() => { const p = pointAt(0); const q = pointAt(0.004);
                   const dx = q.x - p.x, dy = q.y - p.y; const m = Math.hypot(dx, dy) || 1;
                   const nx = -dy / m, ny = dx / m;
                   return <line x1={p.x - nx * 9} y1={p.y - ny * 9} x2={p.x + nx * 9} y2={p.y + ny * 9}
                     stroke="#ffffff" strokeWidth="3" />; })()}
-                <text x={Number(circuit.viewBox.split(" ")[0]) + 8} y={Number(circuit.viewBox.split(" ")[1]) + 20} fontSize="13" fontWeight="800" fill="#e6eaf0">
-                  {circuit.location}
-                </text>
-                <text x={Number(circuit.viewBox.split(" ")[0]) + 8} y={Number(circuit.viewBox.split(" ")[1]) + 37} fontSize="10.5" fill="#7d8a99">
-                  {circuit.name} · {circuit.laps} laps
-                </text>
-                {(() => {
-                  // Label positions with collision relaxation so bunched
-                  // cars keep readable names.
-                  const items = classification.map((car, i) => {
-                    const p = pointAt(car.dist);
-                    const q = pointAt(car.dist + 0.004);
-                    const angle = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI;
-                    const isFocus = car.isUser || car.isAI;
-                    const color = car.isUser ? "#2ee06f" : car.isAI ? "#ff8000" : "#c6d0dc";
-                    let ox = p.x - 260, oy = p.y - 155;
-                    const om = Math.hypot(ox, oy) || 1;
-                    const depth = isFocus ? 18 : 14 + (i % 3) * 6;
-                    return { car, p, angle, isFocus, color,
-                      lx: p.x + (ox / om) * depth, ly: p.y + (oy / om) * depth };
-                  });
-                  for (let iter = 0; iter < 140; iter++) {
-                    for (let i = 0; i < items.length; i++) {
-                      for (let j = i + 1; j < items.length; j++) {
-                        const A = items[i], B = items[j];
-                        const dx = B.lx - A.lx, dy = B.ly - A.ly;
-                        if (Math.abs(dx) < 38 && Math.abs(dy) < 15) {
-                          const pushY = (15 - Math.abs(dy)) / 2 + 0.5;
-                          const pushX = (38 - Math.abs(dx)) / 4 + 0.3;
-                          const dirY = dy >= 0 ? 1 : -1;
-                          const dirX = dx >= 0 ? 1 : -1;
-                          if (!A.isFocus) { A.ly -= pushY * dirY; A.lx -= pushX * dirX; }
-                          if (!B.isFocus) { B.ly += pushY * dirY; B.lx += pushX * dirX; }
-                          if (A.isFocus && B.isFocus) { A.ly -= pushY * dirY; B.ly += pushY * dirY; }
-                        }
-                      }
-                    }
-                  }
-                  return [...items].sort((u, v) => (u.isFocus ? 1 : 0) - (v.isFocus ? 1 : 0)).map(({ car, p, angle, isFocus, color, lx, ly }) => (
+                {me && phase === "racing" && me.pitTimer <= 0 && (() => {
+                  const g = pointAt(me.dist - PIT_LOSS / BASE_LAP);
+                  return (
+                    <g>
+                      <circle cx={g.x} cy={g.y} r="9" fill="none" stroke="#2ee06f"
+                        strokeWidth="1.6" strokeDasharray="3 3" opacity="0.85" />
+                      <text x={g.x} y={g.y - 14} fontSize="9" fontWeight="800"
+                        textAnchor="middle" fill="#2ee06f">REJOIN</text>
+                    </g>
+                  );
+                })()}
+                {classification.map((car) => {
+                  const p = pointAt(car.dist);
+                  const q = pointAt(car.dist + 0.004);
+                  const angle = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI;
+                  const isFocus = car.isUser || car.isAI;
+                  const isLeader = classification[0] && car.code === classification[0].code;
+                  const color = car.isUser ? "#2ee06f" : car.isAI ? "#ff8000" : "#c6d0dc";
+                  let ox = p.x - 260, oy = p.y - 155;
+                  const om = Math.hypot(ox, oy) || 1;
+                  const lx = p.x + (ox / om) * 20;
+                  const ly = p.y + (oy / om) * 20;
+                  return (
                     <g key={car.code}>
-                      {(isFocus || car.code === classification[0].code) && (
+                      {(isFocus || isLeader) && (
                         <line x1={p.x} y1={p.y} x2={lx} y2={ly}
                           stroke={color} strokeWidth="0.8" opacity="0.5" />
                       )}
@@ -530,7 +595,7 @@ export default function Playground() {
                         <rect x="-2" y="-4.6" width="3.4" height="9.2" rx="1"
                           fill={color} stroke="#0b0d10" strokeWidth="0.8" opacity="0.9" />
                       </g>
-                      {(isFocus || car.code === classification[0].code) && (
+                      {(isFocus || isLeader) && (
                         <>
                           <rect x={lx - 18} y={ly - 8} width="36" height="15" rx="3"
                             fill="#0b0d10" opacity="0.88" />
@@ -541,90 +606,122 @@ export default function Playground() {
                         </>
                       )}
                     </g>
-                  ));
-                })()}
+                  );
+                })}
               </svg>
-              <p className="note">
-                <span style={{ color: "#2ee06f", fontWeight: 800 }}>●</span> your driver{" "}
-                <span style={{ color: "#ff8000", fontWeight: 800 }}>●</span> Cursira strategist{" "}
-                <span style={{ color: "#9aa7b5", fontWeight: 800 }}>●</span> field
-              </p>
-              <div className="pg-log">
-                {log.slice(0, 7).map((m, i) => (
-                  <div key={i} className={i === 0 ? "pg-log-new" : ""}>{m}</div>
-                ))}
+              <div className="bc-maplegend">
+                <span className="you">{userDriver} you</span>
+                <span className="ai">{aiDriver} Cursira</span>
+                <span>dashed ring: rejoin if you box now</span>
               </div>
-            </div>
+            </section>
 
-            <div>
-              <div className="panel pg-controls pg-live-ai">
-                <div className="label">Cursira strategist live · {aiDriver}</div>
-                {rival && (
-                  <p className="note" style={{ margin: "6px 0 0" }}>
-                    P{aiPos} · {rival.compound} tyre, {rival.tyreAge} lap{rival.tyreAge === 1 ? "" : "s"} old ·{" "}
-                    pace {PACE[rival.paceMode].label} · {rival.stops} stop{rival.stops === 1 ? "" : "s"}
-                    {rival.pitTimer > 0 ? " · IN PIT LANE" : ""}
-                    <br />
-                    Plan: M{aiPlan.map((p) => ` → L${p.lap} ${p.compound}`).join("")}
-                    {(() => {
-                      const next = aiPlan.find((p) => p.lap > leaderLap);
-                      return next
-                        ? ` · next stop lap ${next.lap} for ${next.compound}`
-                        : " · no more planned stops";
-                    })()}
-                  </p>
-                )}
-              </div>
-              <div className="panel pg-controls">
-                <div className="label">Your call · {userDriver}</div>
-                {me && (
-                  <p className="note" style={{ margin: "6px 0 10px" }}>
-                    P{myPos} · {me.compound} tyre, {me.tyreAge} lap{me.tyreAge === 1 ? "" : "s"} old ·{" "}
-                    {me.stops} stop{me.stops === 1 ? "" : "s"} · pace {PACE[me.paceMode].label}
-                    {me.pitTimer > 0 ? " · IN PIT LANE" : ""}
-                  </p>
-                )}
-                <div className="pg-btnrow">
-                  <button className="pg-box" disabled={phase !== "racing" || (me && me.pitTimer > 0)}
-                    onClick={() => pitNow("S")}>BOX · Soft</button>
-                  <button className="pg-box" disabled={phase !== "racing" || (me && me.pitTimer > 0)}
-                    onClick={() => pitNow("M")}>BOX · Medium</button>
-                  <button className="pg-box" disabled={phase !== "racing" || (me && me.pitTimer > 0)}
-                    onClick={() => pitNow("H")}>BOX · Hard</button>
+            <div className="bc-right">
+              <section className="bc-panel bc-engineer" aria-label="Race engineer">
+                <div className="bc-panel-head"><span>RACE ENGINEER</span><span>{userDriver}</span></div>
+                <div className="bc-cells">
+                  <div>
+                    <small>GAPS</small>
+                    <strong>{carAhead ? `${carAhead.code} +${gapAheadSec.toFixed(1)}` : "LEADING"}</strong>
+                    <span>{carBehind ? `${carBehind.code} -${gapBehindSec.toFixed(1)}` : "no car behind"}</span>
+                  </div>
+                  <div>
+                    <small>TYRE {me ? me.compound : ""}</small>
+                    <strong>{tyrePct}%</strong>
+                    <span>cliff lap {cliffLap}</span>
+                  </div>
+                  <div>
+                    <small>FUEL / ERS</small>
+                    <strong>{fuelKg.toFixed(1)} kg</strong>
+                    <span>ERS {ersPct}%</span>
+                  </div>
+                  <div>
+                    <small>AIR</small>
+                    <strong>{gapAheadSec !== null && gapAheadSec < 2 ? "DIRTY" : "CLEAN"}</strong>
+                    <span>{gapAheadSec !== null && gapAheadSec < 1 ? "DRS range" : "no tow"}</span>
+                  </div>
                 </div>
-                <div className="label" style={{ marginTop: 14 }}>Pace mode</div>
-                <div className="pg-btnrow">
-                  {Object.keys(PACE).map((mode) => (
-                    <button key={mode} aria-pressed={me && me.paceMode === mode}
-                      disabled={phase !== "racing"} onClick={() => setPace(mode)}>
-                      {PACE[mode].label}
-                    </button>
+                <div className="bc-radio">
+                  {radio.map((r, i) => (
+                    <div key={i} className={`bc-radio-line ${r.sev}`}>
+                      <span>L{r.lap}</span><p>{r.text}</p>
+                    </div>
                   ))}
                 </div>
-                <p className="note">
-                  Push is faster but eats the tyre. Conserve saves it for later.
-                  Pit stop costs about {PIT_LOSS}s, less under safety car.
-                </p>
-              </div>
+              </section>
 
-              <div className="panel pg-tower">
-                <div className="label">Live timing</div>
-                <table className="tower">
+              <section className="bc-panel bc-strategist" aria-label="Strategist">
+                <div className="bc-panel-head"><span>STRATEGIST</span><span>YOU vs CURSIRA</span></div>
+                <table className="bc-vs">
                   <tbody>
-                    {classification.map((car, i) => (
-                      <tr key={car.code}
-                        className={`${car.isUser ? "pg-you" : car.isAI ? "pg-ai" : ""}`}>
-                        <td>{i + 1}</td>
-                        <td><span className="drv">{car.code}</span></td>
-                        <td><span className={`comp comp-${car.compound}`}>{car.compound}</span> {car.tyreAge}L</td>
-                        <td>{i === 0 ? "leader" : `+${((leaderDist - car.dist) * BASE_LAP).toFixed(1)}`}</td>
-                        <td>{car.stops} stop{car.stops === 1 ? "" : "s"}</td>
-                      </tr>
-                    ))}
+                    <tr><th></th><th className="you">YOU {userDriver}</th><th className="ai">CURSIRA {aiDriver}</th></tr>
+                    <tr><td>Position</td><td>P{myPos}</td><td>P{aiPos}</td></tr>
+                    <tr><td>Tyre / age</td><td>{me ? `${me.compound} · ${me.tyreAge}L` : ""}</td><td>{rival ? `${rival.compound} · ${rival.tyreAge}L` : ""}</td></tr>
+                    <tr><td>Pace</td><td>{me ? PACE[me.paceMode].label : ""}</td><td>{rival ? PACE[rival.paceMode].label : ""}</td></tr>
+                    <tr><td>Stops</td><td>{me ? me.stops : ""}</td><td>{rival ? rival.stops : ""}</td></tr>
+                    <tr><td>Plan</td>
+                      <td>{startCompound}{[...userPlan].sort((a, b) => a.lap - b.lap).map((x) => ` L${x.lap}${x.compound}`).join(" →")}</td>
+                      <td>M{aiPlan.map((x) => ` L${x.lap}${x.compound}`).join(" →")}</td></tr>
+                    <tr><td>Next stop</td>
+                      <td>{nextUserStop ? `Lap ${nextUserStop.lap} · ${nextUserStop.compound}` : "None"}</td>
+                      <td>{nextAiStop ? `Lap ${nextAiStop.lap} · ${nextAiStop.compound}` : "None"}</td></tr>
+                    <tr><td>Gap</td>
+                      <td colSpan="2">{me && rival
+                        ? `${Math.abs((me.dist - rival.dist) * BASE_LAP).toFixed(1)}s ${me.dist >= rival.dist ? "you ahead" : "Cursira ahead"}`
+                        : ""}</td></tr>
                   </tbody>
                 </table>
-              </div>
+                <div className="bc-pitwindow" aria-label="Pit window">
+                  <span className="bc-pw-label">PIT WINDOW</span>
+                  <div className="bc-pw-track">
+                    {userPlan.map((x, i) => (
+                      <span key={`u${i}`} className="bc-pw-mark you"
+                        style={{ left: `${(x.lap / RACE_LAPS) * 100}%` }} title={`You lap ${x.lap}`} />
+                    ))}
+                    {aiPlan.map((x, i) => (
+                      <span key={`a${i}`} className="bc-pw-mark ai"
+                        style={{ left: `${(x.lap / RACE_LAPS) * 100}%` }} title={`Cursira lap ${x.lap}`} />
+                    ))}
+                    <span className="bc-pw-cursor"
+                      style={{ left: `${(leaderLap / RACE_LAPS) * 100}%` }} />
+                  </div>
+                  <span className="bc-pw-ends"><span>L1</span><span>L{RACE_LAPS}</span></span>
+                </div>
+                <p className="bc-undercut">
+                  Box now and you rejoin {Math.abs(undercut).toFixed(1)}s{" "}
+                  {undercut >= 0 ? "ahead of" : "behind"} {aiDriver} on fresh tyres.
+                  {sc > 0 ? " Safety car makes this stop cheaper." : ""}
+                </p>
+              </section>
             </div>
+          </div>
+
+          <div className="bc-dock">
+            <span className="bc-dock-status">
+              <strong>{userDriver} P{myPos}</strong>
+              <span>{me ? `${me.compound} · ${me.tyreAge}L · ${me.stops} stop${me.stops === 1 ? "" : "s"}` : ""}</span>
+              {me && me.pitTimer > 0 && <span className="bc-inpit">IN PIT LANE</span>}
+            </span>
+            <span className="bc-dock-group" aria-label="Pace mode">
+              {["conserve", "balanced", "push"].map((mode) => (
+                <button key={mode} aria-pressed={me && me.paceMode === mode}
+                  disabled={phase !== "racing"} onClick={() => setPace(mode)}>
+                  {PACE[mode].label}
+                </button>
+              ))}
+            </span>
+            <span className="bc-dock-group" aria-label="Pit stop">
+              {["S", "M", "H"].map((c) => (
+                <button key={c} className="pg-box"
+                  disabled={phase !== "racing" || (me && me.pitTimer > 0)}
+                  onClick={() => pitNow(c)}>
+                  BOX {c === "S" ? "Soft" : c === "M" ? "Medium" : "Hard"}
+                </button>
+              ))}
+            </span>
+            <span className={legal ? "bc-legal ok" : "bc-legal warn"}>
+              {legal ? "2 COMPOUNDS USED · LEGAL" : "1 COMPOUND · MUST STOP"}
+            </span>
           </div>
 
           {phase === "finished" && me && rival && (
@@ -648,7 +745,7 @@ export default function Playground() {
               </button>
             </div>
           )}
-        </>
+        </div>
       )}
     </div>
   );
