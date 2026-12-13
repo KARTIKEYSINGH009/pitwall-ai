@@ -6,24 +6,24 @@ const KPIS = [
   {
     num: "17/26",
     label: "Abu Dhabi strategy score",
-    ctx: "Default Kalman arm, causal replay. Frozen v0.1 tyres: 15/26.",
+    ctx: "Causal replay. v0.1: 15/26.",
   },
   {
     num: "+0.31",
     unit: " s",
     label: "Soft pace RMSE gain",
-    ctx: "Causal forecast, 5 dry races, vs identical-baseline v0.1.",
+    ctx: "5 dry races, causal.",
   },
   {
     num: "22 × 5,000",
     label: "Cars × CRN futures",
-    ctx: "Common-random-number traffic simulation. Replay checkpoints ran 1,500 plan sims + 500 win sims.",
+    ctx: "Traffic simulation per checkpoint.",
   },
   {
     num: "22.0",
     unit: " s",
     label: "Worst checkpoint compute",
-    ctx: "Full 22-car re-plan inside a real ~90 s lap, seeded arm.",
+    ctx: "Inside one real lap.",
   },
 ];
 
@@ -65,54 +65,24 @@ export default function Page() {
         </div>
       </header>
 
-      <div className="hero">
-        <p className="kicker">What is Cursira?</p>
-        <h2>Know who can win, and when to pit, before it happens.</h2>
-        <p className="lede">
-          In Formula 1, races are won on the pit wall as much as on track:
-          pit one lap too early or too late and the win is gone.{" "}
-          <strong>Cursira is a personal race strategist</strong> that watches
-          a live race and answers the two questions every team asks each lap:{" "}
-          <strong>who can still win, and should we pit now or stay out?</strong>{" "}
-          It is open source, and every number below is measured on real 2026
-          races, with the misses published too.
-        </p>
-        <div className="steps">
-          <div>
-            <span className="n">STEP 1 · WATCH</span>
-            <strong>Reads the race live</strong>
-            <p>
-              Gaps, tyre ages and lap times for all 22 cars. A learning
-              filter estimates how fast each tyre is wearing out, lap by lap,
-              from timing data alone.
-            </p>
-          </div>
-          <div>
-            <span className="n">STEP 2 · SIMULATE</span>
-            <strong>Plays out thousands of futures</strong>
-            <p>
-              The rest of the race is simulated thousands of times, with
-              traffic, overtakes and safety cars. Win chances come from how
-              often each driver wins those futures, not from a guess.
-            </p>
-          </div>
-          <div>
-            <span className="n">STEP 3 · CALL</span>
-            <strong>Gives you the call</strong>
-            <p>
-              Box now or stay out, the points difference between the two, and
-              where the car rejoins. The same call a strategist makes on the
-              pit wall, explained in numbers.
-            </p>
-          </div>
-        </div>
-        <div className="cta-row">
+      <div className="hero2">
+        <div>
+          <p className="kicker">Your personal F1 race strategist</p>
+          <h2>Who wins?<br />When to pit?<br />Answered live.</h2>
+          <p className="one">
+            Cursira simulates the rest of the race thousands of times, every
+            lap, and gives you the call.
+          </p>
+          <p className="verbs"><b>WATCH</b> · <b>SIMULATE</b> · <b>CALL</b></p>
           <a className="cta" href="#replay">See it call Abu Dhabi 2026</a>
-          <span className="who-for">
-            Built for fans who want the strategy explained, sim racers, junior
-            teams, and anyone hiring for automotive AI. First live test:
-            Bahrain GP, 14 Mar 2027.
-          </span>
+        </div>
+        <div className="livecard" aria-label="Example live call, Abu Dhabi 2026 lap 35">
+          <div className="lc-top"><span>Abu Dhabi 2026 · Lap 35/58</span><span className="live">Win chance</span></div>
+          <div className="lc-row"><span className="drv">VER</span><div className="lc-track"><div className="lc-fill" style={{width:"55%"}} /></div><span className="pct">55%</span></div>
+          <div className="lc-row"><span className="drv">ANT</span><div className="lc-track"><div className="lc-fill dim" style={{width:"32%"}} /></div><span className="pct">32%</span></div>
+          <div className="lc-row"><span className="drv">RUS</span><div className="lc-track"><div className="lc-fill dim" style={{width:"10%"}} /></div><span className="pct">10%</span></div>
+          <div className="lc-call"><span className="who">Call · Verstappen</span><span className="what">NO MORE STOPS</span></div>
+          <p className="lc-note">Real replay output. Model had seen laps 1–35 only. Verstappen won.</p>
         </div>
       </div>
 

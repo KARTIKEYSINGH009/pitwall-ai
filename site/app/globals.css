@@ -170,3 +170,25 @@ footer { padding: 26px 0 0; color: #7d8a99; font-size: 13px; display: flex;
 .hero .cta { display: inline-block; background: #e6eaf0; color: #0b0d10; font-weight: 800; font-size: 14px; padding: 11px 18px; text-decoration: none; border-radius: 2px; }
 .hero .who-for { font-size: 13px; color: #7d8a99; }
 @media (max-width: 900px) { .steps { grid-template-columns: 1fr; } .hero h2 { font-size: 30px; } }
+
+/* Hero v2: visual first, minimal text */
+.hero2 { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 36px; align-items: center; padding: 44px 0 36px; border-bottom: 1px solid #232a34; }
+.hero2 .kicker { font-size: 11.5px; letter-spacing: 0.16em; text-transform: uppercase; color: #7d8a99; margin: 0 0 12px; }
+.hero2 h2 { font-size: 52px; line-height: 1.05; letter-spacing: -0.015em; text-transform: none; margin: 0 0 16px; font-weight: 800; }
+.hero2 .one { font-size: 17px; line-height: 1.5; color: #c6d0dc; margin: 0 0 24px; max-width: 520px; }
+.hero2 .verbs { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; letter-spacing: 0.14em; color: #7d8a99; margin: 0 0 26px; }
+.hero2 .verbs b { color: #e6eaf0; }
+.livecard { background: #12161c; border: 1px solid #232a34; border-radius: 2px; padding: 18px 20px; }
+.livecard .lc-top { display: flex; justify-content: space-between; font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #7d8a99; margin-bottom: 14px; }
+.livecard .lc-top .live { color: #2ee06f; font-weight: 800; }
+.lc-row { display: grid; grid-template-columns: 44px 1fr 52px; align-items: center; gap: 12px; margin: 10px 0; }
+.lc-row .drv { font-weight: 800; font-size: 16px; }
+.lc-row .pct { font-family: ui-monospace, Menlo, Consolas, monospace; text-align: right; font-size: 15px; }
+.lc-track { height: 14px; background: #0b0d10; border: 1px solid #2b333f; }
+.lc-fill { height: 100%; background: #e6eaf0; }
+.lc-fill.dim { background: #5d6875; }
+.lc-call { margin-top: 16px; border-top: 1px solid #232a34; padding-top: 14px; display: flex; justify-content: space-between; align-items: baseline; }
+.lc-call .who { color: #7d8a99; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; }
+.lc-call .what { font-size: 20px; font-weight: 800; letter-spacing: 0.05em; }
+.lc-note { margin-top: 10px; font-size: 12px; color: #7d8a99; }
+@media (max-width: 900px) { .hero2 { grid-template-columns: 1fr; padding: 30px 0 26px; } .hero2 h2 { font-size: 36px; } }
