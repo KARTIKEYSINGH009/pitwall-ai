@@ -192,3 +192,28 @@ footer { padding: 26px 0 0; color: #7d8a99; font-size: 13px; display: flex;
 .lc-call .what { font-size: 20px; font-weight: 800; letter-spacing: 0.05em; }
 .lc-note { margin-top: 10px; font-size: 12px; color: #7d8a99; }
 @media (max-width: 900px) { .hero2 { grid-template-columns: 1fr; padding: 30px 0 26px; } .hero2 h2 { font-size: 36px; } }
+
+/* Smoothness pass */
+html { scroll-behavior: smooth; }
+.fill, .lc-fill { transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+.series-line { transition: opacity 0.4s ease; }
+.series-dot { transition: cy 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes fadeSlide { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.tower-body { animation: fadeSlide 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+.cards { animation: fadeSlide 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+.tower td { padding: 5px 8px 5px 0; transition: background 0.25s ease; }
+.tower tbody tr:hover td { background: #151b24; }
+.tower tr.focus td:first-child { box-shadow: inset 3px 0 0 #e6eaf0; }
+.tower tr.focus td { background: #171d26; }
+button { transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease; }
+button:hover { border-color: #4a5666; }
+button:active { transform: scale(0.97); }
+.controls input[type="range"] { cursor: pointer; }
+.card { transition: border-color 0.25s ease; }
+.livecard { transition: border-color 0.3s ease; }
+.livecard:hover { border-color: #2f3947; }
+.kpi { transition: background 0.25s ease; }
+.kpi:hover { background: #151b24; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

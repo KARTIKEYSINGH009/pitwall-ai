@@ -62,6 +62,20 @@ export default function Scrubber({ data }) {
   const labelY = Object.fromEntries(endLabels.map((s) => [s.drv, s.ly]));
   const planLabel = (plan) =>
     plan && /^0-stop [SMH]$/.test(plan) ? "run to the flag on current tyre" : plan;
+  // Catmull-Rom to bezier: smooth curve through the same checkpoint points.
+  const smoothPath = (pts) => {
+    const P = pts.map((pt) => [x(pt.lap), y(pt.p)]);
+    if (P.length < 3) return "M" + P.map((q) => q.join(",")).join(" L");
+    let d = `M${P[0][0]},${P[0][1]}`;
+    for (let i = 0; i < P.length - 1; i++) {
+      const p0 = P[Math.max(0, i - 1)], p1 = P[i], p2 = P[i + 1],
+        p3 = P[Math.min(P.length - 1, i + 2)];
+      const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+      const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+      d += ` C${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${p2[0]},${p2[1]}`;
+    }
+    return d;
+  };
 
   return (
     <div>
@@ -109,7 +123,7 @@ export default function Scrubber({ data }) {
                 <th>Pos</th><th>Driver</th><th>Tyre</th><th>Gap</th>
                 <th>Win</th><th>Call</th>
               </tr></thead>
-              <tbody>
+              <tbody key={`${arm}-${cp.lap}`} className="tower-body">
                 {cp.tower.map((t) => (
                   <tr key={t.driver}
                     className={`${focus.has(t.driver) ? "focus" : ""} ${t.retired ? "retired" : ""}`}>
@@ -155,10 +169,14 @@ export default function Scrubber({ data }) {
             )}
             {series.map((s) => (
               <g key={s.drv}>
-                <polyline fill="none" stroke={STYLE[s.drv].color}
+                <path className="series-line" fill="none" stroke={STYLE[s.drv].color}
                   strokeDasharray={STYLE[s.drv].dash}
-                  strokeWidth={s.drv === "VER" ? 2.4 : 1.6}
-                  points={s.pts.map((pt) => `${x(pt.lap)},${y(pt.p)}`).join(" ")} />
+                  strokeLinecap="round" strokeLinejoin="round"
+                  strokeWidth={s.drv === "VER" ? 2.6 : 1.7}
+                  d={smoothPath(s.pts)} />
+                <circle className="series-dot" cx={x(cp.lap)}
+                  cy={y(s.pts[s.pts.length - 1].p)} r="3.2"
+                  fill={STYLE[s.drv].color} />
                 {labelY[s.drv] !== undefined && (
                   <text x={x(cp.lap) + 6} y={labelY[s.drv]}
                     fontSize="11.5" fontWeight="700" fill={STYLE[s.drv].color}>
@@ -183,7 +201,7 @@ export default function Scrubber({ data }) {
             </div>
           ))}
 
-          <div className="cards">
+          <div className="cards" key={`cards-${arm}-${cp.lap}`}>
             {cp.calls.map((c) => (
               <div className="card" key={c.driver}>
                 <div className="who">
