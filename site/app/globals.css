@@ -380,3 +380,13 @@ button:active { transform: scale(0.97); }
   .bc-cells { grid-template-columns: repeat(2, 1fr); }
   .bc-legal { margin-left: 0; }
 }
+
+/* Broadcast fit one screen */
+.playground { padding-top: 10px; }
+.bc-tower-row, .tower-row { min-height: 24px; padding-top: 3px; padding-bottom: 3px; }
+.bc-map svg, .pg-map svg { max-height: 54vh; }
+.bc-panel, .bc-engineer, .bc-strategist { padding: 12px 14px; }
+.bc-dock { padding: 8px 14px; }
+.bc-rows > * { min-height: 23px !important; padding-top: 2px !important; padding-bottom: 2px !important; }
+.bc-mapwrap svg { max-height: 50vh; }
+.bc-main { align-items: start; }

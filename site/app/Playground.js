@@ -351,7 +351,7 @@ export default function Playground() {
   const radio = log.slice(0, 4).map((m) => {
     const match = m.match(/^Lap (\d+):\s*(.*)$/);
     const sev = /SAFETY CAR/.test(m) ? "crit" : /Cursira/.test(m) ? "ai" : /YOU|your/.test(m) ? "you" : "info";
-    return { lap: match ? match[1] : leaderLap, text: match ? match[2] : m, sev };
+    return { lap: match ? match[1] : 1, text: match ? match[2] : m, sev };
   });
   const battle = (() => {
     for (const focus of [me, rival]) {
