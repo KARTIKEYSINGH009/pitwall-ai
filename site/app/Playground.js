@@ -146,7 +146,7 @@ export default function Playground() {
     setClock(0);
     setSc(0);
     setLog([`Formation complete. You are on the pit wall for ${userDriver}. Cursira strategist controls ${aiDriver}.`]);
-    setPhase("lights");
+    setPhase("lights"); window.scrollTo({ top: 0 });
     setLights(0);
   }
 

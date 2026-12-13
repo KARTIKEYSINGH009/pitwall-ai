@@ -404,3 +404,10 @@ button:active { transform: scale(0.97); }
 .bc-alt-name { font-weight: 700; }
 .bc-alt-pts { color: #9aa7b5; }
 .bc-alt button { padding: 5px 10px; font-size: 11px; font-weight: 800; letter-spacing: 0.06em; }
+.bc-right { font-size: 12.5px; }
+.bc-panel { padding: 10px 12px !important; }
+.bc-cells > * { padding: 6px 8px !important; }
+.bc-radio-line { padding: 4px 8px !important; font-size: 12px; }
+.bc-vs td, .bc-vs th { padding: 3px 6px !important; font-size: 12.5px; }
+.bc-rows > * { min-height: 21px !important; font-size: 12.5px; }
+.bc-mapwrap svg { max-height: 46vh; }
