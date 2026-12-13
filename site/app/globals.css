@@ -203,6 +203,7 @@ html { scroll-behavior: smooth; }
 .cards { animation: fadeSlide 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
 .tower td { padding: 5px 8px 5px 0; transition: background 0.25s ease; }
 .tower tbody tr:hover td { background: #151b24; }
+.tower td:first-child { padding-left: 10px; }
 .tower tr.focus td:first-child { box-shadow: inset 3px 0 0 #e6eaf0; }
 .tower tr.focus td { background: #171d26; }
 button { transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease; }
