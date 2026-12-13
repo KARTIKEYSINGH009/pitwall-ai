@@ -1,0 +1,125 @@
+{
+ "replay_ledger": {
+  "source": "validation/EARLY_BASELINE_SHRINKAGE.md, FP2_SPRINT_SEEDING.md, GRID_22.md",
+  "rows": [
+   {
+    "metric": "Strategy score",
+    "v01": "15/26",
+    "kalman": "17-19/26 depending on alpha arm (seeded shrinkage default 17/26)"
+   },
+   {
+    "metric": "Pit-timing hits",
+    "v01": "4/15",
+    "kalman": "6-8/15 depending on alpha arm"
+   },
+   {
+    "metric": "No-more-stops calls",
+    "v01": "11/11",
+    "kalman": "11/11"
+   },
+   {
+    "metric": "Verstappen first favourite",
+    "v01": "lap 20",
+    "kalman": "lap 35 (diagnostic, not a gate; the lap-20 arm passes partly via a measured 0.53 s/lap alpha double-count)"
+   },
+   {
+    "metric": "Lap 55 Verstappen P(win)",
+    "v01": "19%",
+    "kalman": "12% seeded shrinkage; calibrated range roughly 25-30%, known limit"
+   },
+   {
+    "metric": "Slowest checkpoint compute",
+    "v01": "20.1 s",
+    "kalman": "22.0 s, inside a real ~90 s lap"
+   }
+  ]
+ },
+ "pace_benchmark": {
+  "source": "validation/TYRE_FILTER_1D_V2.md (Protocol v2)",
+  "protocol": "Causal leave-one-race-out, 5 dry 2026 races (Bahrain excluded wet/mixed). At checkpoint lap L the filter sees laps 1..L only and predicts clean-air green laps L+5..L+15, fuel-adjusted, against an identical-baseline v0.1 arm.",
+  "rows": [
+   {
+    "slice": "Soft",
+    "n": 1979,
+    "rmse_delta_s": 0.3065
+   },
+   {
+    "slice": "Medium",
+    "n": 2073,
+    "rmse_delta_s": 0.2325
+   },
+   {
+    "slice": "Hard",
+    "n": 2131,
+    "rmse_delta_s": -0.0157
+   },
+   {
+    "slice": "Overall",
+    "n": 6183,
+    "rmse_delta_s": 0.192,
+    "note": "paired block-bootstrap p=0.0005"
+   }
+  ],
+  "coverage_90pi_pct": 82.08,
+  "coverage_note": "Student-t5 90% prediction interval coverage 82.08% against an 83-95% bar: a documented miss, accepted as a trade-off, not hidden."
+ },
+ "fitted_parameters": {
+  "source": "validation/OVERTAKE_FIX.md, DEFENDER_COST.md, DEFENDER_MISTAKE.md",
+  "rows": [
+   {
+    "parameter": "Overtake probability",
+    "value": "0.69 * logistic((pace delta - 1.83) / 1.62)",
+    "basis": "fitted on 344 real 2026 passes, leave-one-race-out validated"
+   },
+   {
+    "parameter": "Defender cost on a pass",
+    "value": "0.85 s",
+    "basis": "controlled estimate, LORO folds 0.80-0.92; replaced an assumed 0.25 s"
+   },
+   {
+    "parameter": "Pressured defender mistake",
+    "value": "4% per lap, 0.80 s loss",
+    "basis": "excess lap loss under pressure, no-pass laps"
+   },
+   {
+    "parameter": "Fuel effect",
+    "value": "0.055 s/lap, fixed",
+    "basis": "assumption, not fitted; see limits"
+   },
+   {
+    "parameter": "Tyre degradation",
+    "value": "online posterior per car and compound",
+    "basis": "1D Kalman filter + empirical-Bayes pooler, seeded from FP2/Sprint"
+   }
+  ]
+ },
+ "killed_experiments": {
+  "source": "validation/COAST_AUDIT.md, TYRELIFE_V03.md, TYRE_FILTER_1D_V2.md",
+  "rows": [
+   {
+    "title": "Lift-and-coast management detector, killed",
+    "evidence": "Excess coast on pit-in laps dropped 0.000 s/lap (n=49, p=0.896) against a 0.50 s/lap kill bar; within-stint correlation -0.017 (n=1,765) against 0.15. 2026 battery-harvest coasting swamps tyre-management coasting, so the filter is lap-time only."
+   },
+   {
+    "title": "Offline tyre-degradation regressions, killed",
+    "evidence": "Residual lap-time noise floor is ~0.43 s and tyre age correlates +0.32 to +0.77 with race lap, so race-lap effects absorb the degradation being measured and cliff terms are unidentified. Replaced with online empirical-Bayes filtering."
+   },
+   {
+    "title": "Wet-race contamination, fixed",
+    "evidence": "Compound-only wet detection missed slick-tyre rain at Bahrain 2026. A 4-rule field-median pace and drying detector now flags it: 31.7% of green laps flagged, race excluded from the dry benchmark."
+   },
+   {
+    "title": "Traffic-aware empirical term, not adopted",
+    "evidence": "Restricting the alpha median to clean-air laps priced Verstappen 0.129 s/lap slower, the opposite of the hypothesised bias, and failed the early-pace bar. Mechanism refuted, arm dropped."
+   }
+  ]
+ },
+ "limits": [
+  "Late-race chaser win probability is understated: 12% at Abu Dhabi lap 55 where roughly 25-30% is calibrated. Strategy calls are stronger than late win odds; treat the odds as a floor for a chasing car.",
+  "Fuel effect is fixed at 0.055 s/lap and does not separate from track evolution; a wrong fuel constant shifts absolute degradation rates for every compound together.",
+  "Hard-compound pace prediction regresses 0.0157 s RMSE against v0.1 and 90% interval coverage is 82.08% against an 83-95% bar. Both misses are documented and accepted, not tuned away.",
+  "Wet or mixed conditions disable the dry filter and fall back to v0.1 heuristics. No dry Sprint session exists in the validation sample, so the Bahrain sprint seeding leg is built and unit-tested but unvalidated.",
+  "Live execution needs the OpenF1 Sponsor tier (EUR 9.90/month, personal use) and is unverified on a live stream until the first live test, Bahrain GP, 14 Mar 2027.",
+  "One replay race, 26 strategy calls, 500 win-probability simulations per checkpoint. Scores are evidence, not proof."
+ ]
+}
