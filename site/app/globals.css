@@ -497,8 +497,6 @@ button[aria-pressed="true"]{background:var(--ink);color:var(--canvas);border-col
 /* Hero */
 .hero-premium{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;
   align-items:center;padding:34px 0 40px;border-bottom:1px solid var(--hairline)}
-.hero-line{position:absolute;top:0;bottom:0;width:1px;background:var(--hairline);
-  transform-origin:top;animation:lineDraw 1.2s var(--ease) both;pointer-events:none}
 @keyframes lineDraw{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 .hero-copy{position:relative}
 .hero-copy .display{font-size:clamp(52px,6.4vw,86px)}

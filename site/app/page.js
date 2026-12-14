@@ -22,9 +22,6 @@ export default function Page() {
   return (
     <>
       <section className="hero-premium">
-        <span className="hero-line" style={{ left: "25%" }} />
-        <span className="hero-line" style={{ left: "50%" }} />
-        <span className="hero-line" style={{ left: "75%" }} />
         <div className="hero-copy">
           <p className="kicker reveal in">Your personal F1 race strategist · powered by PitWall AI</p>
           <h1 className="display">
