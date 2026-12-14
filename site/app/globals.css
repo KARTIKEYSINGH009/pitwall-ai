@@ -463,14 +463,14 @@ button[aria-pressed="true"]{background:var(--ink);color:var(--canvas);border-col
 .shell.collapsed .main{margin-left:64px}
 .page{max-width:1180px;margin:0 auto;animation:pageIn .6s var(--ease)}
 @keyframes pageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.side-brand{display:flex;align-items:center;gap:12px;padding:0 22px 24px;
+.side-brand{display:block;padding:2px 22px 22px;
   text-decoration:none;border-bottom:1px solid var(--hairline);white-space:nowrap}
-.side-mark{font-family:var(--font-serif),Georgia,serif;font-size:30px;line-height:1;
-  width:40px;height:40px;flex:0 0 40px;display:flex;align-items:center;justify-content:center;
-  border:1px solid var(--ink);border-radius:3px;color:var(--vermilion)}
 .side-word{display:flex;flex-direction:column;transition:opacity .3s var(--ease)}
-.side-word strong{letter-spacing:.22em;font-size:16px}
-.side-word small{color:var(--muted);font-size:11.5px;letter-spacing:.04em}
+.side-word strong{font-family:var(--font-serif),Georgia,serif;font-weight:400;
+  font-size:38px;line-height:1.05;letter-spacing:-.01em;color:var(--ink)}
+.brand-dot{color:var(--vermilion)}
+.side-word small{font-family:var(--font-mono),monospace;color:var(--muted);
+  font-size:10px;letter-spacing:.24em;text-transform:uppercase;margin-top:7px}
 .shell.collapsed .side-word,.shell.collapsed .side-label,
 .shell.collapsed .side-foot p,.shell.collapsed .side-foot a{opacity:0;pointer-events:none}
 .side-nav{position:relative;margin-top:18px;display:flex;flex-direction:column}
@@ -682,7 +682,7 @@ pre.code{background:var(--ink);color:var(--canvas);padding:14px 18px;border-radi
     background:var(--surface);border-bottom:1px solid var(--hairline);padding:0 18px;z-index:40}
   .burger{display:flex;flex-direction:column;gap:5px;padding:9px;border:none;background:transparent}
   .burger span{display:block;width:20px;height:2px;background:var(--ink)}
-  .topbar-brand{font-weight:800;letter-spacing:.22em;text-decoration:none}
+  .topbar-brand{font-family:var(--font-serif),Georgia,serif;font-size:24px;line-height:1;text-decoration:none}
   .topbar-page{margin-left:auto;color:var(--muted);font-size:13px}
   .side{transform:translateX(-105%);width:264px;box-shadow:0 0 60px rgba(20,20,19,.16)}
   .shell.drawer-open .side{transform:none}

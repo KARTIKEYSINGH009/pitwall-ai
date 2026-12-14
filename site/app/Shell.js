@@ -26,15 +26,14 @@ export default function Shell({ children }) {
         <button className="burger" aria-label="Open navigation" onClick={() => setOpen(true)}>
           <span /><span /><span />
         </button>
-        <Link href="/" className="topbar-brand">CURSIRA</Link>
+        <Link href="/" className="topbar-brand">Cursira<span className="brand-dot">.</span></Link>
         <span className="topbar-page">{NAV[active].label}</span>
       </div>
       <div className="scrim" onClick={() => setOpen(false)} aria-hidden="true" />
       <aside className="side" aria-label="Site navigation">
         <Link href="/" className="side-brand">
-          <span className="side-mark">C</span>
           <span className="side-word">
-            <strong>CURSIRA</strong>
+            <strong>Cursira<span className="brand-dot">.</span></strong>
             <small>Personal race strategist</small>
           </span>
         </Link>
