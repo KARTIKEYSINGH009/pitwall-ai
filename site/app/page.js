@@ -60,6 +60,7 @@ export default function Page() {
           <nav>
             <a href="https://github.com/KARTIKEYSINGH009/pitwall-ai">GitHub</a>
             <a href="#proof">Proof</a>
+            <a href="/playground">Playground</a>
             <a href="#contact">Contact</a>
           </nav>
         </div>
@@ -202,6 +203,34 @@ export default function Page() {
             {summary.limits.map((l) => <li key={l.slice(0, 40)}>{l}</li>)}
           </ul>
         </div>
+      </section>
+
+      <section id="playground">
+        <h2>Playground: you vs the strategist</h2>
+        <p className="sub">
+          Pick any of 40 real F1 circuits and a driver, build your pit
+          strategy before lights out, then race it live against Cursira.
+          Its plan is shown before the start and live on the pit wall:
+          Race Engineer radio, strategist head-to-head, timing tower,
+          safety cars, undercuts. Beat it if you can.
+        </p>
+        <div className="auto">
+          <div>
+            <h3>YOUR CALL</h3>
+            <div className="big">3 stops</div>
+            <p>Plan up to three stops, lap and compound, then override
+              live with BOX and pace calls from the command dock.</p>
+          </div>
+          <div>
+            <h3>CURSIRA</h3>
+            <div className="big">40 circuits</div>
+            <p>Every current F1 track plus historic layouts, real outlines,
+              broadcast timing tower, sector colours and DRS.</p>
+          </div>
+        </div>
+        <p style={{ marginTop: 18 }}>
+          <a className="cta" href="/playground">Open the Playground</a>
+        </p>
       </section>
 
       <section id="contact">
