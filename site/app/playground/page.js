@@ -11,12 +11,12 @@ export default function PlaygroundPage() {
     <div className="wrap">
       <header className="top">
         <div className="brand">
-          <h1>CURSIRA</h1>
+          <h1><a href="/" style={{ color: "inherit", textDecoration: "none" }}>CURSIRA</a></h1>
           <span className="desc">Playground · you are the race strategist.</span>
         </div>
         <div className="meta">
           <nav>
-            <a href="/">Console</a>
+            <a href="/">← Home</a>
             <a href="https://github.com/KARTIKEYSINGH009/pitwall-ai">GitHub</a>
           </nav>
         </div>
