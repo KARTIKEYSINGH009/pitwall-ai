@@ -3,7 +3,7 @@ import replay from "../public/data/abu_dhabi_2026.json";
 import { Counter, MiniReplay, Reveal } from "./Widgets";
 
 const KPIS = [
-  { to: 17, suffix: "/26", label: "Abu Dhabi strategy score", ctx: "Causal replay. Frozen v0.1: 15/26." },
+  { to: 74, suffix: "/126", label: "Five-race strategy score", ctx: "Seeded shrinkage default. Frozen v0.1: 78/126. Gap inside noise." },
   { to: 0.3065, decimals: 4, prefix: "+", suffix: " s", label: "Soft pace RMSE gain", ctx: "5 dry races, causal protocol." },
   { to: 22, label: "Cars simulated", ctx: "Full grid, traffic, dirty air, safety cars." },
   { to: 40, label: "Playground circuits", ctx: "Real F1 outlines, current and historic." },

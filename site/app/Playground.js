@@ -10,32 +10,32 @@ import { CIRCUITS } from "./circuits";
 
 const GRID = [
   ["VER", "Max Verstappen", "Red Bull Racing", 0.0],
-  ["PIA", "Oscar Piastri", "McLaren", 0.06],
-  ["NOR", "Lando Norris", "McLaren", 0.1],
-  ["ANT", "Kimi Antonelli", "Mercedes", 0.16],
-  ["RUS", "George Russell", "Mercedes", 0.2],
-  ["LEC", "Charles Leclerc", "Ferrari", 0.28],
-  ["HAM", "Lewis Hamilton", "Ferrari", 0.34],
-  ["HAD", "Isack Hadjar", "Red Bull Racing", 0.48],
-  ["GAS", "Pierre Gasly", "Alpine", 0.62],
-  ["ALO", "Fernando Alonso", "Aston Martin", 0.68],
-  ["SAI", "Carlos Sainz", "Williams", 0.74],
-  ["ALB", "Alexander Albon", "Williams", 0.8],
-  ["HUL", "Nico Hulkenberg", "Audi", 0.86],
-  ["BEA", "Oliver Bearman", "Haas F1 Team", 0.92],
-  ["LAW", "Liam Lawson", "Racing Bulls", 0.98],
-  ["COL", "Franco Colapinto", "Alpine", 1.04],
-  ["STR", "Lance Stroll", "Aston Martin", 1.1],
-  ["BOR", "Gabriel Bortoleto", "Audi", 1.16],
-  ["CAM", "Rafael Camara", "Haas F1 Team", 1.22],
-  ["LIN", "Arvid Lindblad", "Racing Bulls", 1.28],
-  ["PER", "Sergio Perez", "Cadillac", 1.4],
-  ["BOT", "Valtteri Bottas", "Cadillac", 1.46],
+  ["PIA", "Oscar Piastri", "McLaren", 0.07],
+  ["NOR", "Lando Norris", "McLaren", 0.12],
+  ["ANT", "Kimi Antonelli", "Mercedes", 0.19],
+  ["RUS", "George Russell", "Mercedes", 0.24],
+  ["LEC", "Charles Leclerc", "Ferrari", 0.33],
+  ["HAM", "Lewis Hamilton", "Ferrari", 0.42],
+  ["HAD", "Isack Hadjar", "Red Bull Racing", 0.58],
+  ["GAS", "Pierre Gasly", "Alpine", 0.72],
+  ["ALO", "Fernando Alonso", "Aston Martin", 0.78],
+  ["SAI", "Carlos Sainz", "Williams", 0.84],
+  ["ALB", "Alexander Albon", "Williams", 0.9],
+  ["HUL", "Nico Hulkenberg", "Audi", 0.96],
+  ["BEA", "Oliver Bearman", "Haas F1 Team", 1.02],
+  ["LAW", "Liam Lawson", "Racing Bulls", 1.08],
+  ["COL", "Franco Colapinto", "Alpine", 1.14],
+  ["STR", "Lance Stroll", "Aston Martin", 1.2],
+  ["BOR", "Gabriel Bortoleto", "Audi", 1.26],
+  ["CAM", "Rafael Camara", "Haas F1 Team", 1.32],
+  ["LIN", "Arvid Lindblad", "Racing Bulls", 1.38],
+  ["PER", "Sergio Perez", "Cadillac", 1.5],
+  ["BOT", "Valtteri Bottas", "Cadillac", 1.56],
 ];
 const TYRE = {
-  S: { offset: -0.9, deg: 0.085, cliff: 16, cliffLoss: 0.55 },
-  M: { offset: -0.45, deg: 0.055, cliff: 24, cliffLoss: 0.45 },
-  H: { offset: 0.0, deg: 0.035, cliff: 34, cliffLoss: 0.35 },
+  S: { offset: -0.9, deg: 0.095, cliff: 15, cliffLoss: 0.65 },
+  M: { offset: -0.45, deg: 0.062, cliff: 23, cliffLoss: 0.5 },
+  H: { offset: 0.0, deg: 0.04, cliff: 33, cliffLoss: 0.4 },
 };
 // Race parameters come from the selected circuit.
 const POINTS = [25, 18, 15, 12, 10, 8, 6, 4, 2, 1];
@@ -48,26 +48,37 @@ const TEAM_COLORS = {
 };
 const TYRE_COLORS = { S: "#C83E2B", M: "#A65E08", H: "#141413" };
 const PACE = {
-  push: { delta: -0.38, degMult: 1.65, label: "PUSH" },
+  push: { delta: -0.34, degMult: 1.85, label: "PUSH" },
   balanced: { delta: 0, degMult: 1.0, label: "BALANCED" },
-  conserve: { delta: 0.34, degMult: 0.52, label: "CONSERVE" },
+  conserve: { delta: 0.28, degMult: 0.6, label: "CONSERVE" },
 };
+// Pit lane crawl is 0.22x race speed, so lane time = loss / (1 - 0.22)
+// for the full pit loss to actually be lost. Small stop-time variance.
+function pitLaneTime(pitLoss, underSC) {
+  return ((pitLoss + (Math.random() - 0.5) * 3) / 0.78) * (underSC ? 0.55 : 1);
+}
 
-function freshCars(userDriver, aiDriver, userCompound) {
+function freshCars(userDriver, aiDriver, userCompound, raceLaps) {
   return GRID.map(([code, name, team, pace], i) => {
     const isUser = code === userDriver;
     const isAI = code === aiDriver;
     const startCompound = isUser
       ? userCompound
-      : isAI
+      : isAI || i < 8
         ? "M"
         : i % 5 === 3
           ? "H"
           : i % 3 === 2
             ? "S"
             : "M";
+    const fieldPlan = startCompound === "S"
+      ? [[Math.round(raceLaps * 0.26) + (i % 3), "M"], [Math.round(raceLaps * 0.66) + (i % 3), "H"]]
+      : startCompound === "H"
+        ? [[Math.round(raceLaps * 0.5) + (i % 4), "M"]]
+        : [[Math.round(raceLaps * 0.42) + (i % 4), "H"]];
     return {
-      code, name, team, pace,
+      code, name, team,
+      pace: pace + ((Math.random() + Math.random() + Math.random()) / 3 - 0.5) * 0.36, // race form
       grid: i + 1,
       dist: -i * 0.012, // laps, staggered grid
       compound: startCompound,
@@ -84,7 +95,8 @@ function freshCars(userDriver, aiDriver, userCompound) {
       lapStartTime: 0,
       lapCounted: 0,
       isUser, isAI,
-      plan: isAI ? [17, 36] : [16 + (i % 7), 34 + (i % 9)],
+      plan: fieldPlan.map((x) => x[0]),
+      planCompounds: Object.fromEntries(fieldPlan),
     };
   });
 }
@@ -119,17 +131,11 @@ export default function Playground() {
     const deg = circuit.degFactor;
     if (deg > 1.1 || laps > 66) {
       return [
-        { lap: Math.round(laps * 0.3), compound: "M" },
-        { lap: Math.round(laps * 0.62), compound: "S" },
+        { lap: Math.round(laps * 0.28), compound: "M" },
+        { lap: Math.round(laps * 0.58), compound: "H" },
       ];
     }
-    if (circuit.overtake < 0.3) {
-      return [{ lap: Math.round(laps * 0.45), compound: "H" }];
-    }
-    return [
-      { lap: Math.round(laps * 0.34), compound: "H" },
-      { lap: Math.round(laps * 0.68), compound: "S" },
-    ];
+    return [{ lap: Math.round(laps * 0.43), compound: "H" }];
   }, [circuit]);
 
   const leaderLap = cars.length
@@ -137,7 +143,7 @@ export default function Playground() {
     : 0;
 
   function startRace() {
-    const fresh = freshCars(userDriver, aiDriver, startCompound);
+    const fresh = freshCars(userDriver, aiDriver, startCompound, circuit.laps);
     const aiCar = fresh.find((c) => c.isAI);
     aiCar.plan = aiPlan.map((p) => p.lap);
     aiCar.planCompounds = Object.fromEntries(aiPlan.map((p) => [p.lap, p.compound]));
@@ -175,7 +181,7 @@ export default function Playground() {
     const me = st.cars.find((c) => c.isUser);
     if (me.pitTimer > 0 || me.finished) return;
     me.pendingCompound = compound;
-    me.pitTimer = PIT_LOSS;
+    me.pitTimer = pitLaneTime(PIT_LOSS, sc > 0);
     addLog(`Lap ${Math.floor(me.dist) + 1}: YOU call BOX, ${compound === "S" ? "Soft" : compound === "M" ? "Medium" : "Hard"} tyres ready.`);
   }
 
@@ -201,7 +207,7 @@ export default function Playground() {
       if (st.sc > 0) st.sc = Math.max(0, st.sc - dt);
       else if (lapNow > 4 && lapNow < 52 && !st.scChecked.has(lapNow)) {
         st.scChecked.add(lapNow);
-        if (Math.random() < 0.035) {
+        if (Math.random() < 0.012) {
           st.sc = 150 + Math.random() * 90;
           addLog(`Lap ${lapNow}: SAFETY CAR. Field bunches up. Pit loss is cheaper now.`);
         }
@@ -210,8 +216,10 @@ export default function Playground() {
 
       const sorted = [...st.cars].sort((a, b) => b.dist - a.dist);
       const gapAhead = new Map();
+      const gapBehind = new Map();
       sorted.forEach((c, i) => {
         gapAhead.set(c.code, i === 0 ? 99 : (sorted[i - 1].dist - c.dist) * BASE_LAP);
+        gapBehind.set(c.code, i === sorted.length - 1 ? 99 : (c.dist - sorted[i + 1].dist) * BASE_LAP);
       });
 
       for (const car of st.cars) {
@@ -223,34 +231,43 @@ export default function Playground() {
           if (plannedStop) {
             st.userPlanDone.add(plannedStop.lap);
             car.pendingCompound = plannedStop.compound;
-            car.pitTimer = PIT_LOSS * (underSC ? 0.55 : 1);
+            car.pitTimer = pitLaneTime(PIT_LOSS, underSC);
             addLog(`Lap ${lap}: your planned stop executes. BOX, ${plannedStop.compound === "S" ? "Soft" : plannedStop.compound === "M" ? "Medium" : "Hard"}.`);
           }
         }
-        // AI strategist and field strategy
-        if (!car.isUser && car.pitTimer <= 0 && !underSC) {
+        // AI strategist and field strategy: pit on plan, or before the
+        // wear cliff, and take cheap safety-car stops on worn tyres.
+        if (!car.isUser && car.pitTimer <= 0 && car.lapCounted < lap) {
           const tyre = TYRE[car.compound];
-          const wornOut = car.tyreAge > tyre.cliff + 4;
-          const planned = car.plan.includes(lap) && car.lapCounted < lap;
-          if ((planned || wornOut) && lap < RACE_LAPS - 6) {
-            const remaining = RACE_LAPS - lap;
-            const next = (car.planCompounds && car.planCompounds[lap]) || (remaining > 26 ? "M" : "S");
-            car.pendingCompound = next;
-            car.pitTimer = PIT_LOSS * (underSC ? 0.55 : 1);
+          const wornOut = car.isAI
+            ? car.wear >= tyre.cliff - 0.5
+            : car.wear > tyre.cliff + 1;
+          const planned = car.plan.includes(lap);
+          if (underSC && car.wear > 12 && lap < RACE_LAPS - 10 && car.stops < 2) {
+            car.pendingCompound = RACE_LAPS - lap > 18 ? "H" : "S";
+            car.pitTimer = pitLaneTime(PIT_LOSS, true);
             car.lapCounted = lap;
-            if (car.isAI) addLog(`Lap ${lap}: Cursira strategist calls ${car.code} BOX for ${next === "S" ? "Soft" : "Medium"}.`);
+            car.plan = car.plan.filter((x) => x > lap + 8);
+            if (car.isAI) addLog(`Lap ${lap}: Cursira strategist takes the cheap stop under safety car. ${car.code} BOX.`);
+          } else if (!underSC && (planned || wornOut) && lap < RACE_LAPS - 6) {
+            const remaining = RACE_LAPS - lap;
+            const next = (car.planCompounds && car.planCompounds[lap])
+              || (remaining > 26 ? "M" : remaining > 16 ? "H" : "S");
+            car.pendingCompound = next;
+            car.pitTimer = pitLaneTime(PIT_LOSS, false);
+            car.lapCounted = lap;
+            if (car.isAI) addLog(`Lap ${lap}: Cursira strategist calls ${car.code} BOX for ${next === "S" ? "Soft" : next === "M" ? "Medium" : "Hard"}.`);
           }
         }
-        if (underSC && car.isAI && car.pitTimer <= 0 && car.tyreAge > 14 && lap < RACE_LAPS - 10 && car.lapCounted < lap) {
-          car.pendingCompound = "S";
-          car.pitTimer = PIT_LOSS * 0.55;
-          car.lapCounted = lap;
-          addLog(`Lap ${lap}: Cursira strategist takes the cheap stop under safety car. ${car.code} BOX, Soft.`);
-        }
-        // AI pace management
-        if (car.isAI) {
+        // Pace management, same rules for rival and field: conserve
+        // early and near the cliff, push only in DRS or defence range.
+        if (!car.isUser) {
           const tyre = TYRE[car.compound];
-          car.paceMode = car.tyreAge > tyre.cliff - 3 ? "conserve" : gapAhead.get(car.code) < 1.6 ? "push" : "balanced";
+          const close = gapAhead.get(car.code) < 1.2 || gapBehind.get(car.code) < 0.8;
+          car.paceMode = close && car.wear < tyre.cliff - 6 ? "push"
+            : lap <= 10 ? "conserve"
+            : car.wear > tyre.cliff - 6 && lap < RACE_LAPS - 8 ? "conserve"
+            : "balanced";
         }
 
         if (car.pitTimer > 0) {
@@ -271,8 +288,8 @@ export default function Playground() {
         const tyre = TYRE[car.compound];
         const paceMode = PACE[car.paceMode] || PACE.balanced;
         const fuelGain = -0.055 * Math.max(0, lap - 1); // car gets lighter
-        const cliffExtra = car.tyreAge > tyre.cliff
-          ? tyre.cliffLoss * (car.tyreAge - tyre.cliff) * 0.35
+        const cliffExtra = car.wear > tyre.cliff
+          ? tyre.cliffLoss * (car.wear - tyre.cliff) * 0.15
           : 0;
         const gap = gapAhead.get(car.code);
         const dirtyAir = (gap < 1.2 ? 0.42 : gap < 2.0 ? 0.18 : 0) * (1.25 - circuit.overtake);
@@ -301,8 +318,8 @@ export default function Playground() {
         const lead = Math.max(...st.cars.map((c) => c.dist));
         for (const car of st.cars) {
           if (car.finished || car.pitTimer > 0) continue;
-          const target = lead - (sorted.indexOf(car)) * 0.008;
-          if (car.dist < target) car.dist += Math.min(target - car.dist, dt / BASE_LAP * 0.6);
+          const target = lead - (sorted.indexOf(car)) * 0.012;
+          if (car.dist < target) car.dist += Math.min(target - car.dist, dt / BASE_LAP * 0.08);
         }
       }
 
@@ -370,7 +387,7 @@ export default function Playground() {
   const airTemp = 27 + Math.sin(leaderLap / 6) * 1.6;
   const trkTemp = 41 + Math.sin(leaderLap / 5 + 1) * 3.2;
   const tyrePct = me ? Math.max(4, Math.round(100 - (me.wear / TYRE[me.compound].cliff) * 72)) : 0;
-  const cliffLap = me ? Math.min(RACE_LAPS, leaderLap + Math.max(0, TYRE[me.compound].cliff - me.tyreAge)) : 0;
+  const cliffLap = me ? Math.min(RACE_LAPS, leaderLap + Math.max(0, Math.round((TYRE[me.compound].cliff - me.wear) / (PACE[me.paceMode] || PACE.balanced).degMult))) : 0;
   const fuelKg = Math.max(0, 110 - leaderLap * (110 / Math.max(1, RACE_LAPS)) * 0.96);
   const ersPct = Math.round(62 + Math.sin(clock / 17) * 26);
   const radio = log.slice(0, 4).map((m) => {
@@ -620,11 +637,9 @@ export default function Playground() {
                 </div>
               ))}
               <p className="note">
-                Why: {circuit.degFactor > 1.1
-                  ? "high tyre degradation here, so Cursira splits the race into three stints and attacks late on Softs."
-                  : circuit.overtake < 0.3
-                    ? "overtaking is near impossible here, so Cursira protects track position with one stop."
-                    : "balanced degradation, so Cursira runs long on Hards and finishes fast on Softs."}
+                Why: {circuit.degFactor > 1.1 || circuit.laps > 66
+                  ? "high tyre degradation here, so Cursira splits the race into three stints and finishes on Hards before the cliff."
+                  : "one stop is fastest here. Cursira conserves early, runs long on Hards, and only pushes in DRS range."}
               </p>
             </div>
           </div>

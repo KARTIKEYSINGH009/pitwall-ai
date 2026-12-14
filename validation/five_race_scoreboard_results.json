@@ -1,0 +1,4305 @@
+{
+ "protocol": {
+  "arms": "default = 1d_filter+alpha_shrinkage+seeded (live-loop default); v01 = frozen v0.1 tyres, empirical alpha; paired checkpoints/egos/seeds",
+  "checkpoints": "every 5 laps, 5..largest multiple of 5 <= n_laps-3",
+  "egos": "leader, P2, Verstappen; distinct and running",
+  "sims_replan": 1500,
+  "sims_win": 500,
+  "grid_step": 4,
+  "finalists": 12,
+  "seed_base": 20261206,
+  "strategy_score": "recommended first stop within +/-2 laps of actual next stop"
+ },
+ "totals": {
+  "default": {
+   "strategy_hits": 74,
+   "strategy_calls": 126,
+   "timing_hits": 24,
+   "timing_calls": 70,
+   "nostop_hits": 50,
+   "nostop_calls": 56,
+   "verstappen_hits": 32,
+   "verstappen_calls": 51,
+   "winner_favourite_checkpoints": 28,
+   "checkpoints": 51,
+   "mean_brier": 0.5947,
+   "mean_winner_logloss": 1.2405,
+   "max_checkpoint_seconds": 28.8,
+   "win_prob_sum_range": [
+    1.0,
+    1.0
+   ]
+  },
+  "v01": {
+   "strategy_hits": 78,
+   "strategy_calls": 126,
+   "timing_hits": 26,
+   "timing_calls": 70,
+   "nostop_hits": 52,
+   "nostop_calls": 56,
+   "verstappen_hits": 32,
+   "verstappen_calls": 51,
+   "winner_favourite_checkpoints": 30,
+   "checkpoints": 51,
+   "mean_brier": 0.4992,
+   "mean_winner_logloss": 0.8604,
+   "max_checkpoint_seconds": 27.9,
+   "win_prob_sum_range": [
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "paired_discordant": {
+  "both_hit": 68,
+  "both_miss": 42,
+  "default_only": 6,
+  "v01_only": 10
+ },
+ "races": [
+  {
+   "arm": "default",
+   "race": "Singapore",
+   "session_key": 11388,
+   "circuit": "Singapore (Marina Bay)",
+   "n_laps": 62,
+   "winner": 3,
+   "winner_short": "VER",
+   "final_top5": [
+    "VER",
+    "LEC",
+    "ANT",
+    "NOR",
+    "PIA"
+   ],
+   "seeding_sessions": [
+    [
+     "FP1",
+     11378,
+     273
+    ]
+   ],
+   "lap_repairs": [
+    "BOR lap 8: final lap NaN duration, row dropped (retired/finished)",
+    "STR lap 37: final lap NaN duration, row dropped (retired/finished)",
+    "ALB lap 60: final lap NaN duration, row dropped (retired/finished)",
+    "COL lap 30: final lap NaN duration, row dropped (retired/finished)"
+   ],
+   "checkpoints": [
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50,
+    55
+   ],
+   "strategy_hits": 10,
+   "strategy_calls": 22,
+   "timing_hits": 4,
+   "timing_calls": 13,
+   "nostop_hits": 6,
+   "nostop_calls": 9,
+   "verstappen_hits": 5,
+   "verstappen_calls": 11,
+   "winner_favourite_checkpoints": 9,
+   "winner_first_favourite_lap": 5,
+   "winner_p_final_checkpoint": 1.0,
+   "mean_brier": 0.4177,
+   "mean_winner_logloss": 0.7853,
+   "max_checkpoint_seconds": 22.3,
+   "total_seconds": 118.5,
+   "rows": [
+    {
+     "lap": 5,
+     "leader": 3,
+     "egos": [
+      3,
+      16
+     ],
+     "plans": {
+      "3": "1-stop S-H @ L22",
+      "16": "1-stop S-H @ L18"
+     },
+     "strategy_scores": {
+      "3": {
+       "recommended_first_stop": 22,
+       "actual_next_stop": 32,
+       "hit": false,
+       "timing_call": true
+      },
+      "16": {
+       "recommended_first_stop": 18,
+       "actual_next_stop": 24,
+       "hit": false,
+       "timing_call": true
+      }
+     },
+     "favourite": 3,
+     "p_winner": 0.408,
+     "p_verstappen": 0.408,
+     "win_prob_sum": 1.0,
+     "brier": 0.4466,
+     "checkpoint_seconds": 22.3
+    },
+    {
+     "lap": 10,
+     "leader": 3,
+     "egos": [
+      3,
+      16
+     ],
+     "plans": {
+      "3": "1-stop S-H @ L27",
+      "16": "2-stop S-M-S @ L11,32"
+     },
+     "strategy_scores": {
+      "3": {
+       "recommended_first_stop": 27,
+       "actual_next_stop": 32,
+       "hit": false,
+       "timing_call": true
+      },
+      "16": {
+       "recommended_first_stop": 11,
+       "actual_next_stop": 24,
+       "hit": false,
+       "timing_call": true
+      }
+     },
+     "favourite": 3,
+     "p_winner": 0.456,
+     "p_verstappen": 0.456,
+     "win_prob_sum": 1.0,
+     "brier": 0.482,
+     "checkpoint_seconds": 18.0
+    },
+    {
+     "lap": 15,
+     "leader": 3,
+     "egos": [
+      3,
+      16
+     ],
+     "plans": {
+      "3": "1-stop S-H @ L28",
+      "16": "2-stop S-M-S @ L16,29"
+     },
+     "strategy_scores": {
+      "3": {
+       "recommended_first_stop": 28,
+       "actual_next_stop": 32,
+       "hit": false,
+       "timing_call": true
+      },
+      "16": {
+       "recommended_first_stop": 16,
+       "actual_next_stop": 24,
+       "hit": false,
+       "timing_call": true
+      }
+     },
+     "favourite": 3,
+     "p_winner": 0.766,
+     "p_verstappen": 0.766,
+     "win_prob_sum": 1.0,
+     "brier": 0.0814,
+     "checkpoint_seconds": 15.5
+    },
+    {
+     "lap": 20,
+     "leader": 3,
+     "egos": [
+      3,
+      16
+     ],
+     "plans": {
+      "3": "1-stop S-H @ L29",
+      "16": "1-stop S-H @ L29"
+     },
+     "strategy_scores": {
+      "3": {
+       "recommended_first_stop": 29,
+       "actual_next_stop": 32,
+       "hit": false,
+       "timing_call": true
+      },
+      "16": {
+       "recommended_first_stop": 29,
+       "actual_next_stop": 24,
+       "hit": false,
+       "timing_call": true
+      }
+     },
+     "favourite": 3,
+     "p_winner": 0.94,
+     "p_verstappen": 0.94,
+     "win_prob_sum": 1.0,
+     "brier": 0.0054,
+     "checkpoint_seconds": 13.1
+    },
+    {
+     "lap": 25,
+     "leader": 3,
+     "egos": [
+      3,
+      1
+     ],
+     "plans": {
+      "3": "1-stop S-M @ L34",
+      "1": "1-stop S-M @ L30"
+     },
+     "strategy_scores": {
+      "3": {
+       "recommended_first_stop": 34,
+       "actual_next_stop": 32,
+       "hit": true,
+       "timing_call": true
+      },
+      "1": {
+       "recommended_first_stop": 30,
+       "actual_next_stop": 32,
+       "hit": true,
+       "timing_call": true
+      }
+     },
+     "favourite": 3,
+     "p_winner": 0.928,
+     "p_verstappen": 0.928,
+     "win_prob_sum": 1.0,
+     "brier": 0.0101,
+     "checkpoint_seconds": 11.9
+    },
+    {
+     "lap": 30,
+     "leader": 3,
+     "egos": [
+      3,
+      1
+     ],
+     "plans": {
+      "3": "1-stop S-M @ L35",
+      "1": "1-stop S-M @ L31"
+     },
+     "strategy_scores": {
+      "3": {
+       "recommended_first_stop": 35,
+       "actual_next_stop": 32,
+       "hit": false,
+       "timing_call": true
+      },
+      "1": {
+       "recommended_first_stop": 31,
+       "actual_next_stop": 32,
+       "hit": true,
+       "timing_call": true
+      }
+     },
+     "favourite": 3,
+     "p_winner": 1.0,
+     "p_verstappen": 1.0,
+     "win_prob_sum": 1.0,
+     "brier": 0.0,
+     "checkpoint_seconds": 10.3
+    },
+    {
+     "lap": 35,
+     "leader": 3,
+     "egos": [
+      3,
+      16
+     ],
+     "plans": {
+      "3": "1-stop M-S @ L40",
+      "16": "1-stop M-S @ L40"
+     },
+     "strategy_scores": {
+      "3": {
+       "recommended_first_stop": 40,
+       "actual_next_stop": null,
+       "hit": false,
+       "timing_call": false
+      },
+      "16": {
+       "recommended_first_stop": 40,
+       "actual_next_stop": 39,
+       "hit": true,
+       "timing_call": true
+      }
+     },
+     "favourite": 3,
+     "p_winner": 0.99,
+     "p_verstappen": 0.99,
+     "win_prob_sum": 1.0,
+     "brier": 0.0002,
+     "checkpoint_seconds": 9.0
+    },
+    {
+     "lap": 40,
+     "leader": 3,
+     "egos": [
+      3,
+      44
+     ],
+     "plans": {
+      "3": "0-stop M",
+      "44": "1-stop S-S @ L41"
+     },
+     "strategy_scores": {
+      "3": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      },
+      "44": {
+       "recommended_first_stop": 41,
+       "actual_next_stop": null,
+       "hit": false,
+       "timing_call": false
+      }
+     },
+     "favourite": 16,
+     "p_winner": 0.018,
+     "p_verstappen": 0.018,
+     "win_prob_sum": 1.0,
+     "brier": 1.9131,
+     "checkpoint_seconds": 7.1
+    },
+    {
+     "lap": 45,
+     "leader": 3,
+     "egos": [
+      3,
+      44
+     ],
+     "plans": {
+      "3": "0-stop M",
+      "44": "1-stop S-S @ L46"
+     },
+     "strategy_scores": {
+      "3": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      },
+      "44": {
+       "recommended_first_stop": 46,
+       "actual_next_stop": null,
+       "hit": false,
+       "timing_call": false
+      }
+     },
+     "favourite": 16,
+     "p_winner": 0.086,
+     "p_verstappen": 0.086,
+     "win_prob_sum": 1.0,
+     "brier": 1.6456,
+     "checkpoint_seconds": 5.8
+    },
+    {
+     "lap": 50,
+     "leader": 3,
+     "egos": [
+      3,
+      16
+     ],
+     "plans": {
+      "3": "0-stop M",
+      "16": "0-stop S"
+     },
+     "strategy_scores": {
+      "3": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      },
+      "16": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      }
+     },
+     "favourite": 3,
+     "p_winner": 0.93,
+     "p_verstappen": 0.93,
+     "win_prob_sum": 1.0,
+     "brier": 0.0098,
+     "checkpoint_seconds": 4.0
+    },
+    {
+     "lap": 55,
+     "leader": 3,
+     "egos": [
+      3,
+      16
+     ],
+     "plans": {
+      "3": "0-stop M",
+      "16": "0-stop S"
+     },
+     "strategy_scores": {
+      "3": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      },
+      "16": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      }
+     },
+     "favourite": 3,
+     "p_winner": 1.0,
+     "p_verstappen": 1.0,
+     "win_prob_sum": 1.0,
+     "brier": 0.0,
+     "checkpoint_seconds": 1.5
+    }
+   ]
+  },
+  {
+   "arm": "v01",
+   "race": "Singapore",
+   "session_key": 11388,
+   "circuit": "Singapore (Marina Bay)",
+   "n_laps": 62,
+   "winner": 3,
+   "winner_short": "VER",
+   "final_top5": [
+    "VER",
+    "LEC",
+    "ANT",
+    "NOR",
+    "PIA"
+   ],
+   "seeding_sessions": [
+    [
+     "FP1",
+     11378,
+     273
+    ]
+   ],
+   "lap_repairs": [
+    "BOR lap 8: final lap NaN duration, row dropped (retired/finished)",
+    "STR lap 37: final lap NaN duration, row dropped (retired/finished)",
+    "ALB lap 60: final lap NaN duration, row dropped (retired/finished)",
+    "COL lap 30: final lap NaN duration, row dropped (retired/finished)"
+   ],
+   "checkpoints": [
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50,
+    55
+   ],
+   "strategy_hits": 12,
+   "strategy_calls": 22,
+   "timing_hits": 6,
+   "timing_calls": 13,
+   "nostop_hits": 6,
+   "nostop_calls": 9,
+   "verstappen_hits": 5,
+   "verstappen_calls": 11,
+   "winner_favourite_checkpoints": 9,
+   "winner_first_favourite_lap": 5,
+   "winner_p_final_checkpoint": 1.0,
+   "mean_brier": 0.3104,
+   "mean_winner_logloss": 0.4904,
+   "max_checkpoint_seconds": 20.7,
+   "total_seconds": 109.5,
+   "rows": [
+    {
+     "lap": 5,
+     "leader": 3,
+     "egos": [
+      3,
+      16
+     ],
+     "plans": {
+      "3": "1-stop S-H @ L22",
+      "16": "1-stop S-H @ L22"
+     },
+     "strategy_scores": {
+      "3": {
+       "recommended_first_stop": 22,
+       "actual_next_stop": 32,
+       "hit": false,
+       "timing_call": true
+      },
+      "16": {
+       "recommended_first_stop": 22,
+       "actual_next_stop": 24,
+       "hit": true,
+       "timing_call": true
+      }
+     },
+     "favourite": 3,
+     "p_winner": 0.548,
+     "p_verstappen": 0.548,
+     "win_prob_sum": 1.0,
+     "brier": 0.2821,
+     "checkpoint_seconds": 20.7
+    },
+    {
+     "lap": 10,
+     "leader": 3,
+     "egos": [
+      3,
+      16
+     ],
+     "plans": {
+      "3": "1-stop S-H @ L23",
+      "16": "1-stop S-H @ L23"
+     },
+     "strategy_scores": {
+      "3": {
+       "recommended_first_stop": 23,
+       "actual_next_stop": 32,
+       "hit": false,
+       "timing_call": true
+      },
+      "16": {
+       "recommended_first_stop": 23,
+       "actual_next_stop": 24,
+       "hit": true,
+       "timing_call": true
+      }
+     },
+     "favourite": 3,
+     "p_winner": 0.638,
+     "p_verstappen": 0.638,
+     "win_prob_sum": 1.0,
+     "brier": 0.1956,
+     "checkpoint_seconds": 17.4
+    },
+    {
+     "lap": 15,
+     "leader": 3,
+     "egos": [
+      3,
+      16
+     ],
+     "plans": {
+      "3": "1-stop S-H @ L20",
+      "16": "1-stop S-H @ L20"
+     },
+     "strategy_scores": {
+      "3": {
+       "recommended_first_stop": 20,
+       "actual_next_stop": 32,
+       "hit": false,
+       "timing_call": true
+      },
+      "16": {
+       "recommended_first_stop": 20,
+       "actual_next_stop": 24,
+       "hit": false,
+       "timing_call": true
+      }
+     },
+     "favourite": 3,
+     "p_winner": 0.832,
+     "p_verstappen": 0.832,
+     "win_prob_sum": 1.0,
+     "brier": 0.0418,
+     "checkpoint_seconds": 15.2
+    },
+    {
+     "lap": 20,
+     "leader": 3,
+     "egos": [
+      3,
+      16
+     ],
+     "plans": {
+      "3": "1-stop S-H @ L25",
+      "16": "1-stop S-H @ L25"
+     },
+     "strategy_scores": {
+      "3": {
+       "recommended_first_stop": 25,
+       "actual_next_stop": 32,
+       "hit": false,
+       "timing_call": true
+      },
+      "16": {
+       "recommended_first_stop": 25,
+       "actual_next_stop": 24,
+       "hit": true,
+       "timing_call": true
+      }
+     },
+     "favourite": 3,
+     "p_winner": 0.912,
+     "p_verstappen": 0.912,
+     "win_prob_sum": 1.0,
+     "brier": 0.0148,
+     "checkpoint_seconds": 12.0
+    },
+    {
+     "lap": 25,
+     "leader": 3,
+     "egos": [
+      3,
+      1
+     ],
+     "plans": {
+      "3": "1-stop S-H @ L30",
+      "1": "1-stop S-H @ L26"
+     },
+     "strategy_scores": {
+      "3": {
+       "recommended_first_stop": 30,
+       "actual_next_stop": 32,
+       "hit": true,
+       "timing_call": true
+      },
+      "1": {
+       "recommended_first_stop": 26,
+       "actual_next_stop": 32,
+       "hit": false,
+       "timing_call": true
+      }
+     },
+     "favourite": 3,
+     "p_winner": 0.482,
+     "p_verstappen": 0.482,
+     "win_prob_sum": 1.0,
+     "brier": 0.4904,
+     "checkpoint_seconds": 10.9
+    },
+    {
+     "lap": 30,
+     "leader": 3,
+     "egos": [
+      3,
+      1
+     ],
+     "plans": {
+      "3": "1-stop S-M @ L35",
+      "1": "1-stop S-M @ L31"
+     },
+     "strategy_scores": {
+      "3": {
+       "recommended_first_stop": 35,
+       "actual_next_stop": 32,
+       "hit": false,
+       "timing_call": true
+      },
+      "1": {
+       "recommended_first_stop": 31,
+       "actual_next_stop": 32,
+       "hit": true,
+       "timing_call": true
+      }
+     },
+     "favourite": 3,
+     "p_winner": 0.782,
+     "p_verstappen": 0.782,
+     "win_prob_sum": 1.0,
+     "brier": 0.0821,
+     "checkpoint_seconds": 9.5
+    },
+    {
+     "lap": 35,
+     "leader": 3,
+     "egos": [
+      3,
+      16
+     ],
+     "plans": {
+      "3": "1-stop M-S @ L40",
+      "16": "1-stop M-S @ L40"
+     },
+     "strategy_scores": {
+      "3": {
+       "recommended_first_stop": 40,
+       "actual_next_stop": null,
+       "hit": false,
+       "timing_call": false
+      },
+      "16": {
+       "recommended_first_stop": 40,
+       "actual_next_stop": 39,
+       "hit": true,
+       "timing_call": true
+      }
+     },
+     "favourite": 3,
+     "p_winner": 0.99,
+     "p_verstappen": 0.99,
+     "win_prob_sum": 1.0,
+     "brier": 0.0002,
+     "checkpoint_seconds": 8.3
+    },
+    {
+     "lap": 40,
+     "leader": 3,
+     "egos": [
+      3,
+      44
+     ],
+     "plans": {
+      "3": "0-stop M",
+      "44": "1-stop S-S @ L41"
+     },
+     "strategy_scores": {
+      "3": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      },
+      "44": {
+       "recommended_first_stop": 41,
+       "actual_next_stop": null,
+       "hit": false,
+       "timing_call": false
+      }
+     },
+     "favourite": 16,
+     "p_winner": 0.23,
+     "p_verstappen": 0.23,
+     "win_prob_sum": 1.0,
+     "brier": 1.1192,
+     "checkpoint_seconds": 6.1
+    },
+    {
+     "lap": 45,
+     "leader": 3,
+     "egos": [
+      3,
+      44
+     ],
+     "plans": {
+      "3": "0-stop M",
+      "44": "1-stop S-S @ L46"
+     },
+     "strategy_scores": {
+      "3": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      },
+      "44": {
+       "recommended_first_stop": 46,
+       "actual_next_stop": null,
+       "hit": false,
+       "timing_call": false
+      }
+     },
+     "favourite": 16,
+     "p_winner": 0.202,
+     "p_verstappen": 0.202,
+     "win_prob_sum": 1.0,
+     "brier": 1.1878,
+     "checkpoint_seconds": 4.9
+    },
+    {
+     "lap": 50,
+     "leader": 3,
+     "egos": [
+      3,
+      16
+     ],
+     "plans": {
+      "3": "0-stop M",
+      "16": "0-stop S"
+     },
+     "strategy_scores": {
+      "3": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      },
+      "16": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      }
+     },
+     "favourite": 3,
+     "p_winner": 0.988,
+     "p_verstappen": 0.988,
+     "win_prob_sum": 1.0,
+     "brier": 0.0003,
+     "checkpoint_seconds": 3.4
+    },
+    {
+     "lap": 55,
+     "leader": 3,
+     "egos": [
+      3,
+      16
+     ],
+     "plans": {
+      "3": "0-stop M",
+      "16": "0-stop S"
+     },
+     "strategy_scores": {
+      "3": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      },
+      "16": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      }
+     },
+     "favourite": 3,
+     "p_winner": 1.0,
+     "p_verstappen": 1.0,
+     "win_prob_sum": 1.0,
+     "brier": 0.0,
+     "checkpoint_seconds": 0.9
+    }
+   ]
+  },
+  {
+   "arm": "default",
+   "race": "COTA",
+   "session_key": 11396,
+   "circuit": "Austin (COTA)",
+   "n_laps": 56,
+   "winner": 12,
+   "winner_short": "ANT",
+   "final_top5": [
+    "ANT",
+    "LEC",
+    "VER",
+    "HAM",
+    "NOR"
+   ],
+   "seeding_sessions": [
+    [
+     "FP2",
+     11390,
+     300
+    ]
+   ],
+   "lap_repairs": [
+    "COL lap 36: final lap NaN duration, row dropped (retired/finished)",
+    "BOT lap 49: final lap NaN duration, row dropped (retired/finished)",
+    "BEA lap 25: final lap NaN duration, row dropped (retired/finished)"
+   ],
+   "checkpoints": [
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50
+   ],
+   "strategy_hits": 18,
+   "strategy_calls": 26,
+   "timing_hits": 8,
+   "timing_calls": 15,
+   "nostop_hits": 10,
+   "nostop_calls": 11,
+   "verstappen_hits": 8,
+   "verstappen_calls": 10,
+   "winner_favourite_checkpoints": 8,
+   "winner_first_favourite_lap": 5,
+   "winner_p_final_checkpoint": 1.0,
+   "mean_brier": 0.2233,
+   "mean_winner_logloss": 0.4065,
+   "max_checkpoint_seconds": 19.9,
+   "total_seconds": 112.6,
+   "rows": [
+    {
+     "lap": 5,
+     "leader": 12,
+     "egos": [
+      12,
+      3
+     ],
+     "plans": {
+      "12": "1-stop M-H @ L26",
+      "3": "1-stop S-H @ L22"
+     },
+     "strategy_scores": {
+      "12": {
+       "recommended_first_stop": 26,
+       "actual_next_stop": 24,
+       "hit": true,
+       "timing_call": true
+      },
+      "3": {
+       "recommended_first_stop": 22,
+       "actual_next_stop": 13,
+       "hit": false,
+       "timing_call": true
+      }
+     },
+     "favourite": 12,
+     "p_winner": 0.53,
+     "p_verstappen": 0.22,
+     "win_prob_sum": 1.0,
+     "brier": 0.3,
+     "checkpoint_seconds": 19.9
+    },
+    {
+     "lap": 10,
+     "leader": 12,
+     "egos": [
+      12,
+      3
+     ],
+     "plans": {
+      "12": "1-stop M-H @ L23",
+      "3": "1-stop S-H @ L19"
+     },
+     "strategy_scores": {
+      "12": {
+       "recommended_first_stop": 23,
+       "actual_next_stop": 24,
+       "hit": true,
+       "timing_call": true
+      },
+      "3": {
+       "recommended_first_stop": 19,
+       "actual_next_stop": 13,
+       "hit": false,
+       "timing_call": true
+      }
+     },
+     "favourite": 12,
+     "p_winner": 0.76,
+     "p_verstappen": 0.148,
+     "win_prob_sum": 1.0,
+     "brier": 0.0863,
+     "checkpoint_seconds": 14.1
+    },
+    {
+     "lap": 15,
+     "leader": 12,
+     "egos": [
+      12,
+      6,
+      3
+     ],
+     "plans": {
+      "12": "1-stop M-H @ L24",
+      "6": "1-stop S-H @ L20",
+      "3": "1-stop S-M @ L32"
+     },
+     "strategy_scores": {
+      "12": {
+       "recommended_first_stop": 24,
+       "actual_next_stop": 24,
+       "hit": true,
+       "timing_call": true
+      },
+      "6": {
+       "recommended_first_stop": 20,
+       "actual_next_stop": 25,
+       "hit": false,
+       "timing_call": true
+      },
+      "3": {
+       "recommended_first_stop": 32,
+       "actual_next_stop": 31,
+       "hit": true,
+       "timing_call": true
+      }
+     },
+     "favourite": 12,
+     "p_winner": 0.786,
+     "p_verstappen": 0.098,
+     "win_prob_sum": 1.0,
+     "brier": 0.06,
+     "checkpoint_seconds": 19.4
+    },
+    {
+     "lap": 20,
+     "leader": 12,
+     "egos": [
+      12,
+      6,
+      3
+     ],
+     "plans": {
+      "12": "2-stop M-S-S @ L25,38",
+      "6": "1-stop S-M @ L29",
+      "3": "1-stop S-M @ L29"
+     },
+     "strategy_scores": {
+      "12": {
+       "recommended_first_stop": 25,
+       "actual_next_stop": 24,
+       "hit": true,
+       "timing_call": true
+      },
+      "6": {
+       "recommended_first_stop": 29,
+       "actual_next_stop": 25,
+       "hit": false,
+       "timing_call": true
+      },
+      "3": {
+       "recommended_first_stop": 29,
+       "actual_next_stop": 31,
+       "hit": true,
+       "timing_call": true
+      }
+     },
+     "favourite": 3,
+     "p_winner": 0.278,
+     "p_verstappen": 0.632,
+     "win_prob_sum": 1.0,
+     "brier": 0.9266,
+     "checkpoint_seconds": 17.0
+    },
+    {
+     "lap": 25,
+     "leader": 3,
+     "egos": [
+      3,
+      16
+     ],
+     "plans": {
+      "3": "1-stop S-H @ L30",
+      "16": "1-stop M-H @ L30"
+     },
+     "strategy_scores": {
+      "3": {
+       "recommended_first_stop": 30,
+       "actual_next_stop": 31,
+       "hit": true,
+       "timing_call": true
+      },
+      "16": {
+       "recommended_first_stop": 30,
+       "actual_next_stop": 39,
+       "hit": false,
+       "timing_call": true
+      }
+     },
+     "favourite": 3,
+     "p_winner": 0.342,
+     "p_verstappen": 0.428,
+     "win_prob_sum": 1.0,
+     "brier": 0.659,
+     "checkpoint_seconds": 10.7
+    },
+    {
+     "lap": 30,
+     "leader": 3,
+     "egos": [
+      3,
+      16
+     ],
+     "plans": {
+      "3": "1-stop S-H @ L31",
+      "16": "1-stop M-S @ L35"
+     },
+     "strategy_scores": {
+      "3": {
+       "recommended_first_stop": 31,
+       "actual_next_stop": 31,
+       "hit": true,
+       "timing_call": true
+      },
+      "16": {
+       "recommended_first_stop": 35,
+       "actual_next_stop": 39,
+       "hit": false,
+       "timing_call": true
+      }
+     },
+     "favourite": 12,
+     "p_winner": 0.908,
+     "p_verstappen": 0.062,
+     "win_prob_sum": 1.0,
+     "brier": 0.0132,
+     "checkpoint_seconds": 7.6
+    },
+    {
+     "lap": 35,
+     "leader": 12,
+     "egos": [
+      12,
+      16,
+      3
+     ],
+     "plans": {
+      "12": "0-stop H",
+      "16": "1-stop M-S @ L36",
+      "3": "0-stop M"
+     },
+     "strategy_scores": {
+      "12": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      },
+      "16": {
+       "recommended_first_stop": 36,
+       "actual_next_stop": 39,
+       "hit": false,
+       "timing_call": true
+      },
+      "3": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      }
+     },
+     "favourite": 12,
+     "p_winner": 0.954,
+     "p_verstappen": 0.04,
+     "win_prob_sum": 1.0,
+     "brier": 0.0038,
+     "checkpoint_seconds": 9.7
+    },
+    {
+     "lap": 40,
+     "leader": 12,
+     "egos": [
+      12,
+      1,
+      3
+     ],
+     "plans": {
+      "12": "0-stop H",
+      "1": "1-stop H-S @ L41",
+      "3": "0-stop M"
+     },
+     "strategy_scores": {
+      "12": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      },
+      "1": {
+       "recommended_first_stop": 41,
+       "actual_next_stop": null,
+       "hit": false,
+       "timing_call": false
+      },
+      "3": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      }
+     },
+     "favourite": 12,
+     "p_winner": 0.658,
+     "p_verstappen": 0.104,
+     "win_prob_sum": 1.0,
+     "brier": 0.1844,
+     "checkpoint_seconds": 7.4
+    },
+    {
+     "lap": 45,
+     "leader": 12,
+     "egos": [
+      12,
+      1,
+      3
+     ],
+     "plans": {
+      "12": "0-stop H",
+      "1": "0-stop H",
+      "3": "0-stop M"
+     },
+     "strategy_scores": {
+      "12": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      },
+      "1": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      },
+      "3": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      }
+     },
+     "favourite": 12,
+     "p_winner": 1.0,
+     "p_verstappen": 0.0,
+     "win_prob_sum": 1.0,
+     "brier": 0.0,
+     "checkpoint_seconds": 5.2
+    },
+    {
+     "lap": 50,
+     "leader": 12,
+     "egos": [
+      12,
+      16,
+      3
+     ],
+     "plans": {
+      "12": "0-stop H",
+      "16": "0-stop H",
+      "3": "0-stop M"
+     },
+     "strategy_scores": {
+      "12": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      },
+      "16": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      },
+      "3": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      }
+     },
+     "favourite": 12,
+     "p_winner": 1.0,
+     "p_verstappen": 0.0,
+     "win_prob_sum": 1.0,
+     "brier": 0.0,
+     "checkpoint_seconds": 1.5
+    }
+   ]
+  },
+  {
+   "arm": "v01",
+   "race": "COTA",
+   "session_key": 11396,
+   "circuit": "Austin (COTA)",
+   "n_laps": 56,
+   "winner": 12,
+   "winner_short": "ANT",
+   "final_top5": [
+    "ANT",
+    "LEC",
+    "VER",
+    "HAM",
+    "NOR"
+   ],
+   "seeding_sessions": [
+    [
+     "FP2",
+     11390,
+     300
+    ]
+   ],
+   "lap_repairs": [
+    "COL lap 36: final lap NaN duration, row dropped (retired/finished)",
+    "BOT lap 49: final lap NaN duration, row dropped (retired/finished)",
+    "BEA lap 25: final lap NaN duration, row dropped (retired/finished)"
+   ],
+   "checkpoints": [
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50
+   ],
+   "strategy_hits": 17,
+   "strategy_calls": 26,
+   "timing_hits": 7,
+   "timing_calls": 15,
+   "nostop_hits": 10,
+   "nostop_calls": 11,
+   "verstappen_hits": 7,
+   "verstappen_calls": 10,
+   "winner_favourite_checkpoints": 8,
+   "winner_first_favourite_lap": 5,
+   "winner_p_final_checkpoint": 1.0,
+   "mean_brier": 0.2463,
+   "mean_winner_logloss": 0.4134,
+   "max_checkpoint_seconds": 19.8,
+   "total_seconds": 106.8,
+   "rows": [
+    {
+     "lap": 5,
+     "leader": 12,
+     "egos": [
+      12,
+      3
+     ],
+     "plans": {
+      "12": "1-stop M-H @ L26",
+      "3": "1-stop S-H @ L18"
+     },
+     "strategy_scores": {
+      "12": {
+       "recommended_first_stop": 26,
+       "actual_next_stop": 24,
+       "hit": true,
+       "timing_call": true
+      },
+      "3": {
+       "recommended_first_stop": 18,
+       "actual_next_stop": 13,
+       "hit": false,
+       "timing_call": true
+      }
+     },
+     "favourite": 12,
+     "p_winner": 0.706,
+     "p_verstappen": 0.216,
+     "win_prob_sum": 1.0,
+     "brier": 0.1392,
+     "checkpoint_seconds": 17.7
+    },
+    {
+     "lap": 10,
+     "leader": 12,
+     "egos": [
+      12,
+      3
+     ],
+     "plans": {
+      "12": "1-stop M-H @ L23",
+      "3": "1-stop S-H @ L19"
+     },
+     "strategy_scores": {
+      "12": {
+       "recommended_first_stop": 23,
+       "actual_next_stop": 24,
+       "hit": true,
+       "timing_call": true
+      },
+      "3": {
+       "recommended_first_stop": 19,
+       "actual_next_stop": 13,
+       "hit": false,
+       "timing_call": true
+      }
+     },
+     "favourite": 12,
+     "p_winner": 0.818,
+     "p_verstappen": 0.14,
+     "win_prob_sum": 1.0,
+     "brier": 0.0543,
+     "checkpoint_seconds": 14.0
+    },
+    {
+     "lap": 15,
+     "leader": 12,
+     "egos": [
+      12,
+      6,
+      3
+     ],
+     "plans": {
+      "12": "1-stop M-H @ L24",
+      "6": "1-stop S-H @ L20",
+      "3": "1-stop S-M @ L28"
+     },
+     "strategy_scores": {
+      "12": {
+       "recommended_first_stop": 24,
+       "actual_next_stop": 24,
+       "hit": true,
+       "timing_call": true
+      },
+      "6": {
+       "recommended_first_stop": 20,
+       "actual_next_stop": 25,
+       "hit": false,
+       "timing_call": true
+      },
+      "3": {
+       "recommended_first_stop": 28,
+       "actual_next_stop": 31,
+       "hit": false,
+       "timing_call": true
+      }
+     },
+     "favourite": 12,
+     "p_winner": 0.896,
+     "p_verstappen": 0.086,
+     "win_prob_sum": 1.0,
+     "brier": 0.0183,
+     "checkpoint_seconds": 19.8
+    },
+    {
+     "lap": 20,
+     "leader": 12,
+     "egos": [
+      12,
+      6,
+      3
+     ],
+     "plans": {
+      "12": "1-stop M-H @ L25",
+      "6": "1-stop S-H @ L21",
+      "3": "1-stop S-M @ L29"
+     },
+     "strategy_scores": {
+      "12": {
+       "recommended_first_stop": 25,
+       "actual_next_stop": 24,
+       "hit": true,
+       "timing_call": true
+      },
+      "6": {
+       "recommended_first_stop": 21,
+       "actual_next_stop": 25,
+       "hit": false,
+       "timing_call": true
+      },
+      "3": {
+       "recommended_first_stop": 29,
+       "actual_next_stop": 31,
+       "hit": true,
+       "timing_call": true
+      }
+     },
+     "favourite": 3,
+     "p_winner": 0.34,
+     "p_verstappen": 0.568,
+     "win_prob_sum": 1.0,
+     "brier": 0.766,
+     "checkpoint_seconds": 15.5
+    },
+    {
+     "lap": 25,
+     "leader": 3,
+     "egos": [
+      3,
+      16
+     ],
+     "plans": {
+      "3": "1-stop S-M @ L30",
+      "16": "1-stop M-M @ L30"
+     },
+     "strategy_scores": {
+      "3": {
+       "recommended_first_stop": 30,
+       "actual_next_stop": 31,
+       "hit": true,
+       "timing_call": true
+      },
+      "16": {
+       "recommended_first_stop": 30,
+       "actual_next_stop": 39,
+       "hit": false,
+       "timing_call": true
+      }
+     },
+     "favourite": 3,
+     "p_winner": 0.182,
+     "p_verstappen": 0.714,
+     "win_prob_sum": 1.0,
+     "brier": 1.1893,
+     "checkpoint_seconds": 9.9
+    },
+    {
+     "lap": 30,
+     "leader": 3,
+     "egos": [
+      3,
+      16
+     ],
+     "plans": {
+      "3": "1-stop S-M @ L31",
+      "16": "1-stop M-S @ L35"
+     },
+     "strategy_scores": {
+      "3": {
+       "recommended_first_stop": 31,
+       "actual_next_stop": 31,
+       "hit": true,
+       "timing_call": true
+      },
+      "16": {
+       "recommended_first_stop": 35,
+       "actual_next_stop": 39,
+       "hit": false,
+       "timing_call": true
+      }
+     },
+     "favourite": 12,
+     "p_winner": 0.9,
+     "p_verstappen": 0.058,
+     "win_prob_sum": 1.0,
+     "brier": 0.0147,
+     "checkpoint_seconds": 7.2
+    },
+    {
+     "lap": 35,
+     "leader": 12,
+     "egos": [
+      12,
+      16,
+      3
+     ],
+     "plans": {
+      "12": "0-stop H",
+      "16": "1-stop M-S @ L36",
+      "3": "0-stop M"
+     },
+     "strategy_scores": {
+      "12": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      },
+      "16": {
+       "recommended_first_stop": 36,
+       "actual_next_stop": 39,
+       "hit": false,
+       "timing_call": true
+      },
+      "3": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      }
+     },
+     "favourite": 12,
+     "p_winner": 0.888,
+     "p_verstappen": 0.11,
+     "win_prob_sum": 1.0,
+     "brier": 0.0246,
+     "checkpoint_seconds": 9.0
+    },
+    {
+     "lap": 40,
+     "leader": 12,
+     "egos": [
+      12,
+      1,
+      3
+     ],
+     "plans": {
+      "12": "0-stop H",
+      "1": "1-stop H-S @ L41",
+      "3": "0-stop M"
+     },
+     "strategy_scores": {
+      "12": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      },
+      "1": {
+       "recommended_first_stop": 41,
+       "actual_next_stop": null,
+       "hit": false,
+       "timing_call": false
+      },
+      "3": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      }
+     },
+     "favourite": 12,
+     "p_winner": 0.626,
+     "p_verstappen": 0.34,
+     "win_prob_sum": 1.0,
+     "brier": 0.2566,
+     "checkpoint_seconds": 6.8
+    },
+    {
+     "lap": 45,
+     "leader": 12,
+     "egos": [
+      12,
+      1,
+      3
+     ],
+     "plans": {
+      "12": "0-stop H",
+      "1": "0-stop H",
+      "3": "0-stop M"
+     },
+     "strategy_scores": {
+      "12": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      },
+      "1": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      },
+      "3": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      }
+     },
+     "favourite": 12,
+     "p_winner": 1.0,
+     "p_verstappen": 0.0,
+     "win_prob_sum": 1.0,
+     "brier": 0.0,
+     "checkpoint_seconds": 5.7
+    },
+    {
+     "lap": 50,
+     "leader": 12,
+     "egos": [
+      12,
+      16,
+      3
+     ],
+     "plans": {
+      "12": "0-stop H",
+      "16": "0-stop H",
+      "3": "0-stop M"
+     },
+     "strategy_scores": {
+      "12": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      },
+      "16": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      },
+      "3": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      }
+     },
+     "favourite": 12,
+     "p_winner": 1.0,
+     "p_verstappen": 0.0,
+     "win_prob_sum": 1.0,
+     "brier": 0.0,
+     "checkpoint_seconds": 1.4
+    }
+   ]
+  },
+  {
+   "arm": "default",
+   "race": "Las Vegas",
+   "session_key": 11420,
+   "circuit": "Las Vegas (Strip Circuit)",
+   "n_laps": 50,
+   "winner": 3,
+   "winner_short": "VER",
+   "final_top5": [
+    "VER",
+    "NOR",
+    "PIA",
+    "ANT",
+    "GAS"
+   ],
+   "seeding_sessions": [
+    [
+     "FP3",
+     11415,
+     352
+    ]
+   ],
+   "lap_repairs": [
+    "PER lap 18: final lap NaN duration, row dropped (retired/finished)",
+    "ALO lap 50: final lap NaN duration, row dropped (retired/finished)",
+    "ALB lap 1: only lap, NaN duration, row kept (retired lap 1)",
+    "LAW lap 1: NaN duration set to 258.343s from timestamps",
+    "LIN lap 20: final lap NaN duration, row dropped (retired/finished)"
+   ],
+   "checkpoints": [
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45
+   ],
+   "strategy_hits": 11,
+   "strategy_calls": 18,
+   "timing_hits": 1,
+   "timing_calls": 6,
+   "nostop_hits": 10,
+   "nostop_calls": 12,
+   "verstappen_hits": 5,
+   "verstappen_calls": 9,
+   "winner_favourite_checkpoints": 3,
+   "winner_first_favourite_lap": 35,
+   "winner_p_final_checkpoint": 0.78,
+   "mean_brier": 1.1008,
+   "mean_winner_logloss": 2.5723,
+   "max_checkpoint_seconds": 16.5,
+   "total_seconds": 88.3,
+   "rows": [
+    {
+     "lap": 5,
+     "leader": 3,
+     "egos": [
+      3,
+      6
+     ],
+     "plans": {
+      "3": "2-stop S-S-M @ L14,27",
+      "6": "2-stop S-S-M @ L14,27"
+     },
+     "strategy_scores": {
+      "3": {
+       "recommended_first_stop": 14,
+       "actual_next_stop": 19,
+       "hit": false,
+       "timing_call": true
+      },
+      "6": {
+       "recommended_first_stop": 14,
+       "actual_next_stop": 19,
+       "hit": false,
+       "timing_call": true
+      }
+     },
+     "favourite": 12,
+     "p_winner": 0.006,
+     "p_verstappen": 0.006,
+     "win_prob_sum": 1.0,
+     "brier": 1.6024,
+     "checkpoint_seconds": 16.5
+    },
+    {
+     "lap": 10,
+     "leader": 3,
+     "egos": [
+      3,
+      63
+     ],
+     "plans": {
+      "3": "1-stop S-M @ L23",
+      "63": "1-stop S-M @ L19"
+     },
+     "strategy_scores": {
+      "3": {
+       "recommended_first_stop": 23,
+       "actual_next_stop": 19,
+       "hit": false,
+       "timing_call": true
+      },
+      "63": {
+       "recommended_first_stop": 19,
+       "actual_next_stop": 19,
+       "hit": true,
+       "timing_call": true
+      }
+     },
+     "favourite": 12,
+     "p_winner": 0.014,
+     "p_verstappen": 0.014,
+     "win_prob_sum": 1.0,
+     "brier": 1.5844,
+     "checkpoint_seconds": 14.1
+    },
+    {
+     "lap": 15,
+     "leader": 3,
+     "egos": [
+      3,
+      63
+     ],
+     "plans": {
+      "3": "1-stop S-M @ L24",
+      "63": "1-stop S-M @ L24"
+     },
+     "strategy_scores": {
+      "3": {
+       "recommended_first_stop": 24,
+       "actual_next_stop": 19,
+       "hit": false,
+       "timing_call": true
+      },
+      "63": {
+       "recommended_first_stop": 24,
+       "actual_next_stop": 19,
+       "hit": false,
+       "timing_call": true
+      }
+     },
+     "favourite": 12,
+     "p_winner": 0.058,
+     "p_verstappen": 0.058,
+     "win_prob_sum": 1.0,
+     "brier": 1.4792,
+     "checkpoint_seconds": 14.7
+    },
+    {
+     "lap": 20,
+     "leader": 3,
+     "egos": [
+      3,
+      63
+     ],
+     "plans": {
+      "3": "1-stop M-S @ L21",
+      "63": "1-stop M-S @ L21"
+     },
+     "strategy_scores": {
+      "3": {
+       "recommended_first_stop": 21,
+       "actual_next_stop": null,
+       "hit": false,
+       "timing_call": false
+      },
+      "63": {
+       "recommended_first_stop": 21,
+       "actual_next_stop": null,
+       "hit": false,
+       "timing_call": false
+      }
+     },
+     "favourite": 12,
+     "p_winner": 0.046,
+     "p_verstappen": 0.046,
+     "win_prob_sum": 1.0,
+     "brier": 1.5194,
+     "checkpoint_seconds": 9.9
+    },
+    {
+     "lap": 25,
+     "leader": 3,
+     "egos": [
+      3,
+      63
+     ],
+     "plans": {
+      "3": "0-stop M",
+      "63": "0-stop M"
+     },
+     "strategy_scores": {
+      "3": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      },
+      "63": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      }
+     },
+     "favourite": 12,
+     "p_winner": 0.034,
+     "p_verstappen": 0.034,
+     "win_prob_sum": 1.0,
+     "brier": 1.4451,
+     "checkpoint_seconds": 13.6
+    },
+    {
+     "lap": 30,
+     "leader": 3,
+     "egos": [
+      3,
+      63
+     ],
+     "plans": {
+      "3": "0-stop M",
+      "63": "0-stop M"
+     },
+     "strategy_scores": {
+      "3": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      },
+      "63": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      }
+     },
+     "favourite": 12,
+     "p_winner": 0.082,
+     "p_verstappen": 0.082,
+     "win_prob_sum": 1.0,
+     "brier": 1.3272,
+     "checkpoint_seconds": 8.7
+    },
+    {
+     "lap": 35,
+     "leader": 3,
+     "egos": [
+      3,
+      63
+     ],
+     "plans": {
+      "3": "0-stop M",
+      "63": "0-stop M"
+     },
+     "strategy_scores": {
+      "3": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      },
+      "63": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      }
+     },
+     "favourite": 3,
+     "p_winner": 0.334,
+     "p_verstappen": 0.334,
+     "win_prob_sum": 1.0,
+     "brier": 0.5653,
+     "checkpoint_seconds": 6.2
+    },
+    {
+     "lap": 40,
+     "leader": 3,
+     "egos": [
+      3,
+      12
+     ],
+     "plans": {
+      "3": "0-stop M",
+      "12": "0-stop S"
+     },
+     "strategy_scores": {
+      "3": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      },
+      "12": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      }
+     },
+     "favourite": 3,
+     "p_winner": 0.542,
+     "p_verstappen": 0.542,
+     "win_prob_sum": 1.0,
+     "brier": 0.3159,
+     "checkpoint_seconds": 3.1
+    },
+    {
+     "lap": 45,
+     "leader": 3,
+     "egos": [
+      3,
+      12
+     ],
+     "plans": {
+      "3": "0-stop M",
+      "12": "0-stop S"
+     },
+     "strategy_scores": {
+      "3": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      },
+      "12": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      }
+     },
+     "favourite": 3,
+     "p_winner": 0.78,
+     "p_verstappen": 0.78,
+     "win_prob_sum": 1.0,
+     "brier": 0.0687,
+     "checkpoint_seconds": 1.5
+    }
+   ]
+  },
+  {
+   "arm": "v01",
+   "race": "Las Vegas",
+   "session_key": 11420,
+   "circuit": "Las Vegas (Strip Circuit)",
+   "n_laps": 50,
+   "winner": 3,
+   "winner_short": "VER",
+   "final_top5": [
+    "VER",
+    "NOR",
+    "PIA",
+    "ANT",
+    "GAS"
+   ],
+   "seeding_sessions": [
+    [
+     "FP3",
+     11415,
+     352
+    ]
+   ],
+   "lap_repairs": [
+    "PER lap 18: final lap NaN duration, row dropped (retired/finished)",
+    "ALO lap 50: final lap NaN duration, row dropped (retired/finished)",
+    "ALB lap 1: only lap, NaN duration, row kept (retired lap 1)",
+    "LAW lap 1: NaN duration set to 258.343s from timestamps",
+    "LIN lap 20: final lap NaN duration, row dropped (retired/finished)"
+   ],
+   "checkpoints": [
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45
+   ],
+   "strategy_hits": 16,
+   "strategy_calls": 18,
+   "timing_hits": 4,
+   "timing_calls": 6,
+   "nostop_hits": 12,
+   "nostop_calls": 12,
+   "verstappen_hits": 8,
+   "verstappen_calls": 9,
+   "winner_favourite_checkpoints": 5,
+   "winner_first_favourite_lap": 20,
+   "winner_p_final_checkpoint": 0.66,
+   "mean_brier": 0.64,
+   "mean_winner_logloss": 1.5974,
+   "max_checkpoint_seconds": 17.2,
+   "total_seconds": 92.8,
+   "rows": [
+    {
+     "lap": 5,
+     "leader": 3,
+     "egos": [
+      3,
+      6
+     ],
+     "plans": {
+      "3": "1-stop S-H @ L14",
+      "6": "1-stop S-H @ L14"
+     },
+     "strategy_scores": {
+      "3": {
+       "recommended_first_stop": 14,
+       "actual_next_stop": 19,
+       "hit": false,
+       "timing_call": true
+      },
+      "6": {
+       "recommended_first_stop": 14,
+       "actual_next_stop": 19,
+       "hit": false,
+       "timing_call": true
+      }
+     },
+     "favourite": 12,
+     "p_winner": 0.104,
+     "p_verstappen": 0.104,
+     "win_prob_sum": 1.0,
+     "brier": 0.9948,
+     "checkpoint_seconds": 16.8
+    },
+    {
+     "lap": 10,
+     "leader": 3,
+     "egos": [
+      3,
+      63
+     ],
+     "plans": {
+      "3": "1-stop S-M @ L19",
+      "63": "1-stop S-M @ L19"
+     },
+     "strategy_scores": {
+      "3": {
+       "recommended_first_stop": 19,
+       "actual_next_stop": 19,
+       "hit": true,
+       "timing_call": true
+      },
+      "63": {
+       "recommended_first_stop": 19,
+       "actual_next_stop": 19,
+       "hit": true,
+       "timing_call": true
+      }
+     },
+     "favourite": 12,
+     "p_winner": 0.01,
+     "p_verstappen": 0.01,
+     "win_prob_sum": 1.0,
+     "brier": 1.2377,
+     "checkpoint_seconds": 17.2
+    },
+    {
+     "lap": 15,
+     "leader": 3,
+     "egos": [
+      3,
+      63
+     ],
+     "plans": {
+      "3": "1-stop S-M @ L20",
+      "63": "1-stop S-M @ L20"
+     },
+     "strategy_scores": {
+      "3": {
+       "recommended_first_stop": 20,
+       "actual_next_stop": 19,
+       "hit": true,
+       "timing_call": true
+      },
+      "63": {
+       "recommended_first_stop": 20,
+       "actual_next_stop": 19,
+       "hit": true,
+       "timing_call": true
+      }
+     },
+     "favourite": 12,
+     "p_winner": 0.046,
+     "p_verstappen": 0.046,
+     "win_prob_sum": 1.0,
+     "brier": 1.4256,
+     "checkpoint_seconds": 13.5
+    },
+    {
+     "lap": 20,
+     "leader": 3,
+     "egos": [
+      3,
+      63
+     ],
+     "plans": {
+      "3": "0-stop M",
+      "63": "0-stop M"
+     },
+     "strategy_scores": {
+      "3": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      },
+      "63": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      }
+     },
+     "favourite": 3,
+     "p_winner": 0.448,
+     "p_verstappen": 0.448,
+     "win_prob_sum": 1.0,
+     "brier": 0.4414,
+     "checkpoint_seconds": 14.1
+    },
+    {
+     "lap": 25,
+     "leader": 3,
+     "egos": [
+      3,
+      63
+     ],
+     "plans": {
+      "3": "0-stop M",
+      "63": "0-stop M"
+     },
+     "strategy_scores": {
+      "3": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      },
+      "63": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      }
+     },
+     "favourite": 12,
+     "p_winner": 0.224,
+     "p_verstappen": 0.224,
+     "win_prob_sum": 1.0,
+     "brier": 0.7709,
+     "checkpoint_seconds": 12.2
+    },
+    {
+     "lap": 30,
+     "leader": 3,
+     "egos": [
+      3,
+      63
+     ],
+     "plans": {
+      "3": "0-stop M",
+      "63": "0-stop M"
+     },
+     "strategy_scores": {
+      "3": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      },
+      "63": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      }
+     },
+     "favourite": 3,
+     "p_winner": 0.48,
+     "p_verstappen": 0.48,
+     "win_prob_sum": 1.0,
+     "brier": 0.3217,
+     "checkpoint_seconds": 9.0
+    },
+    {
+     "lap": 35,
+     "leader": 3,
+     "egos": [
+      3,
+      63
+     ],
+     "plans": {
+      "3": "0-stop M",
+      "63": "0-stop M"
+     },
+     "strategy_scores": {
+      "3": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      },
+      "63": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      }
+     },
+     "favourite": 3,
+     "p_winner": 0.57,
+     "p_verstappen": 0.57,
+     "win_prob_sum": 1.0,
+     "brier": 0.251,
+     "checkpoint_seconds": 6.3
+    },
+    {
+     "lap": 40,
+     "leader": 3,
+     "egos": [
+      3,
+      12
+     ],
+     "plans": {
+      "3": "0-stop M",
+      "12": "0-stop S"
+     },
+     "strategy_scores": {
+      "3": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      },
+      "12": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      }
+     },
+     "favourite": 3,
+     "p_winner": 0.658,
+     "p_verstappen": 0.658,
+     "win_prob_sum": 1.0,
+     "brier": 0.1587,
+     "checkpoint_seconds": 2.7
+    },
+    {
+     "lap": 45,
+     "leader": 3,
+     "egos": [
+      3,
+      12
+     ],
+     "plans": {
+      "3": "0-stop M",
+      "12": "0-stop S"
+     },
+     "strategy_scores": {
+      "3": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      },
+      "12": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      }
+     },
+     "favourite": 3,
+     "p_winner": 0.66,
+     "p_verstappen": 0.66,
+     "win_prob_sum": 1.0,
+     "brier": 0.1582,
+     "checkpoint_seconds": 0.9
+    }
+   ]
+  },
+  {
+   "arm": "default",
+   "race": "Qatar",
+   "session_key": 11428,
+   "circuit": "Lusail (Qatar)",
+   "n_laps": 57,
+   "winner": 12,
+   "winner_short": "ANT",
+   "final_top5": [
+    "ANT",
+    "RUS",
+    "PIA",
+    "VER",
+    "NOR"
+   ],
+   "seeding_sessions": [
+    [
+     "FP2",
+     11422,
+     312
+    ]
+   ],
+   "lap_repairs": [
+    "BOR lap 22: row missing, inserted duration 89.606s from timestamps",
+    "HAD lap 22: row missing, inserted duration 88.534s from timestamps",
+    "ANT lap 58: final lap NaN duration, row dropped (retired/finished)",
+    "ALO lap 35: final lap NaN duration, row dropped (retired/finished)",
+    "LEC lap 22: row missing, inserted duration 87.942s from timestamps",
+    "STR lap 26: final lap NaN duration, row dropped (retired/finished)",
+    "HUL lap 22: row missing, inserted duration 89.497s from timestamps",
+    "LAW lap 22: row missing, inserted duration 89.335s from timestamps",
+    "LIN lap 13: final lap NaN duration, row dropped (retired/finished)",
+    "COL lap 22: row missing, inserted duration 89.297s from timestamps",
+    "HAM lap 22: row missing, inserted duration 88.013s from timestamps",
+    "BEA lap 22: row missing, inserted duration 89.430s from timestamps"
+   ],
+   "checkpoints": [
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50
+   ],
+   "strategy_hits": 15,
+   "strategy_calls": 30,
+   "timing_hits": 4,
+   "timing_calls": 19,
+   "nostop_hits": 11,
+   "nostop_calls": 11,
+   "verstappen_hits": 5,
+   "verstappen_calls": 10,
+   "winner_favourite_checkpoints": 5,
+   "winner_first_favourite_lap": 30,
+   "winner_p_final_checkpoint": 1.0,
+   "mean_brier": 0.4071,
+   "mean_winner_logloss": 0.6696,
+   "max_checkpoint_seconds": 28.8,
+   "total_seconds": 149.9,
+   "rows": [
+    {
+     "lap": 5,
+     "leader": 63,
+     "egos": [
+      63,
+      12,
+      3
+     ],
+     "plans": {
+      "63": "1-stop M-H @ L22",
+      "12": "1-stop M-H @ L22",
+      "3": "1-stop M-H @ L18"
+     },
+     "strategy_scores": {
+      "63": {
+       "recommended_first_stop": 22,
+       "actual_next_stop": 11,
+       "hit": false,
+       "timing_call": true
+      },
+      "12": {
+       "recommended_first_stop": 22,
+       "actual_next_stop": 11,
+       "hit": false,
+       "timing_call": true
+      },
+      "3": {
+       "recommended_first_stop": 18,
+       "actual_next_stop": 11,
+       "hit": false,
+       "timing_call": true
+      }
+     },
+     "favourite": 63,
+     "p_winner": 0.33,
+     "p_verstappen": 0.008,
+     "win_prob_sum": 1.0,
+     "brier": 0.6802,
+     "checkpoint_seconds": 28.8
+    },
+    {
+     "lap": 10,
+     "leader": 63,
+     "egos": [
+      63,
+      12,
+      3
+     ],
+     "plans": {
+      "63": "1-stop M-H @ L23",
+      "12": "1-stop M-H @ L23",
+      "3": "1-stop M-H @ L19"
+     },
+     "strategy_scores": {
+      "63": {
+       "recommended_first_stop": 23,
+       "actual_next_stop": 11,
+       "hit": false,
+       "timing_call": true
+      },
+      "12": {
+       "recommended_first_stop": 23,
+       "actual_next_stop": 11,
+       "hit": false,
+       "timing_call": true
+      },
+      "3": {
+       "recommended_first_stop": 19,
+       "actual_next_stop": 11,
+       "hit": false,
+       "timing_call": true
+      }
+     },
+     "favourite": 63,
+     "p_winner": 0.394,
+     "p_verstappen": 0.058,
+     "win_prob_sum": 1.0,
+     "brier": 0.5856,
+     "checkpoint_seconds": 25.4
+    },
+    {
+     "lap": 15,
+     "leader": 63,
+     "egos": [
+      63,
+      44,
+      3
+     ],
+     "plans": {
+      "63": "0-stop H",
+      "44": "1-stop M-H @ L20",
+      "3": "1-stop H-S @ L40"
+     },
+     "strategy_scores": {
+      "63": {
+       "recommended_first_stop": null,
+       "actual_next_stop": 34,
+       "hit": false,
+       "timing_call": true
+      },
+      "44": {
+       "recommended_first_stop": 20,
+       "actual_next_stop": 16,
+       "hit": false,
+       "timing_call": true
+      },
+      "3": {
+       "recommended_first_stop": 40,
+       "actual_next_stop": 31,
+       "hit": false,
+       "timing_call": true
+      }
+     },
+     "favourite": 63,
+     "p_winner": 0.21,
+     "p_verstappen": 0.154,
+     "win_prob_sum": 1.0,
+     "brier": 0.8351,
+     "checkpoint_seconds": 22.3
+    },
+    {
+     "lap": 20,
+     "leader": 63,
+     "egos": [
+      63,
+      12,
+      3
+     ],
+     "plans": {
+      "63": "1-stop H-H @ L29",
+      "12": "1-stop H-H @ L29",
+      "3": "0-stop H"
+     },
+     "strategy_scores": {
+      "63": {
+       "recommended_first_stop": 29,
+       "actual_next_stop": 34,
+       "hit": false,
+       "timing_call": true
+      },
+      "12": {
+       "recommended_first_stop": 29,
+       "actual_next_stop": 35,
+       "hit": false,
+       "timing_call": true
+      },
+      "3": {
+       "recommended_first_stop": null,
+       "actual_next_stop": 31,
+       "hit": false,
+       "timing_call": true
+      }
+     },
+     "favourite": 63,
+     "p_winner": 0.256,
+     "p_verstappen": 0.062,
+     "win_prob_sum": 1.0,
+     "brier": 0.8117,
+     "checkpoint_seconds": 18.7
+    },
+    {
+     "lap": 25,
+     "leader": 63,
+     "egos": [
+      63,
+      12,
+      3
+     ],
+     "plans": {
+      "63": "1-stop H-S @ L30",
+      "12": "1-stop H-S @ L30",
+      "3": "1-stop H-S @ L30"
+     },
+     "strategy_scores": {
+      "63": {
+       "recommended_first_stop": 30,
+       "actual_next_stop": 34,
+       "hit": false,
+       "timing_call": true
+      },
+      "12": {
+       "recommended_first_stop": 30,
+       "actual_next_stop": 35,
+       "hit": false,
+       "timing_call": true
+      },
+      "3": {
+       "recommended_first_stop": 30,
+       "actual_next_stop": 31,
+       "hit": true,
+       "timing_call": true
+      }
+     },
+     "favourite": 63,
+     "p_winner": 0.342,
+     "p_verstappen": 0.006,
+     "win_prob_sum": 1.0,
+     "brier": 0.7744,
+     "checkpoint_seconds": 16.0
+    },
+    {
+     "lap": 30,
+     "leader": 63,
+     "egos": [
+      63,
+      12,
+      3
+     ],
+     "plans": {
+      "63": "1-stop H-S @ L35",
+      "12": "1-stop H-S @ L35",
+      "3": "1-stop H-S @ L35"
+     },
+     "strategy_scores": {
+      "63": {
+       "recommended_first_stop": 35,
+       "actual_next_stop": 34,
+       "hit": true,
+       "timing_call": true
+      },
+      "12": {
+       "recommended_first_stop": 35,
+       "actual_next_stop": 35,
+       "hit": true,
+       "timing_call": true
+      },
+      "3": {
+       "recommended_first_stop": 35,
+       "actual_next_stop": 31,
+       "hit": false,
+       "timing_call": true
+      }
+     },
+     "favourite": 12,
+     "p_winner": 0.544,
+     "p_verstappen": 0.0,
+     "win_prob_sum": 1.0,
+     "brier": 0.3796,
+     "checkpoint_seconds": 12.9
+    },
+    {
+     "lap": 35,
+     "leader": 1,
+     "egos": [
+      1,
+      12,
+      3
+     ],
+     "plans": {
+      "1": "1-stop H-S @ L36",
+      "12": "0-stop H",
+      "3": "0-stop H"
+     },
+     "strategy_scores": {
+      "1": {
+       "recommended_first_stop": 36,
+       "actual_next_stop": 38,
+       "hit": true,
+       "timing_call": true
+      },
+      "12": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      },
+      "3": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      }
+     },
+     "favourite": 12,
+     "p_winner": 0.95,
+     "p_verstappen": 0.0,
+     "win_prob_sum": 1.0,
+     "brier": 0.0048,
+     "checkpoint_seconds": 10.6
+    },
+    {
+     "lap": 40,
+     "leader": 12,
+     "egos": [
+      12,
+      63,
+      3
+     ],
+     "plans": {
+      "12": "0-stop H",
+      "63": "0-stop H",
+      "3": "0-stop H"
+     },
+     "strategy_scores": {
+      "12": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      },
+      "63": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      },
+      "3": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      }
+     },
+     "favourite": 12,
+     "p_winner": 1.0,
+     "p_verstappen": 0.0,
+     "win_prob_sum": 1.0,
+     "brier": 0.0,
+     "checkpoint_seconds": 7.6
+    },
+    {
+     "lap": 45,
+     "leader": 12,
+     "egos": [
+      12,
+      63,
+      3
+     ],
+     "plans": {
+      "12": "0-stop H",
+      "63": "0-stop H",
+      "3": "0-stop H"
+     },
+     "strategy_scores": {
+      "12": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      },
+      "63": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      },
+      "3": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      }
+     },
+     "favourite": 12,
+     "p_winner": 1.0,
+     "p_verstappen": 0.0,
+     "win_prob_sum": 1.0,
+     "brier": 0.0,
+     "checkpoint_seconds": 5.8
+    },
+    {
+     "lap": 50,
+     "leader": 12,
+     "egos": [
+      12,
+      63,
+      3
+     ],
+     "plans": {
+      "12": "0-stop H",
+      "63": "0-stop H",
+      "3": "0-stop H"
+     },
+     "strategy_scores": {
+      "12": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      },
+      "63": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      },
+      "3": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      }
+     },
+     "favourite": 12,
+     "p_winner": 1.0,
+     "p_verstappen": 0.0,
+     "win_prob_sum": 1.0,
+     "brier": 0.0,
+     "checkpoint_seconds": 1.7
+    }
+   ]
+  },
+  {
+   "arm": "v01",
+   "race": "Qatar",
+   "session_key": 11428,
+   "circuit": "Lusail (Qatar)",
+   "n_laps": 57,
+   "winner": 12,
+   "winner_short": "ANT",
+   "final_top5": [
+    "ANT",
+    "RUS",
+    "PIA",
+    "VER",
+    "NOR"
+   ],
+   "seeding_sessions": [
+    [
+     "FP2",
+     11422,
+     312
+    ]
+   ],
+   "lap_repairs": [
+    "BOR lap 22: row missing, inserted duration 89.606s from timestamps",
+    "HAD lap 22: row missing, inserted duration 88.534s from timestamps",
+    "ANT lap 58: final lap NaN duration, row dropped (retired/finished)",
+    "ALO lap 35: final lap NaN duration, row dropped (retired/finished)",
+    "LEC lap 22: row missing, inserted duration 87.942s from timestamps",
+    "STR lap 26: final lap NaN duration, row dropped (retired/finished)",
+    "HUL lap 22: row missing, inserted duration 89.497s from timestamps",
+    "LAW lap 22: row missing, inserted duration 89.335s from timestamps",
+    "LIN lap 13: final lap NaN duration, row dropped (retired/finished)",
+    "COL lap 22: row missing, inserted duration 89.297s from timestamps",
+    "HAM lap 22: row missing, inserted duration 88.013s from timestamps",
+    "BEA lap 22: row missing, inserted duration 89.430s from timestamps"
+   ],
+   "checkpoints": [
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50
+   ],
+   "strategy_hits": 15,
+   "strategy_calls": 30,
+   "timing_hits": 4,
+   "timing_calls": 19,
+   "nostop_hits": 11,
+   "nostop_calls": 11,
+   "verstappen_hits": 5,
+   "verstappen_calls": 10,
+   "winner_favourite_checkpoints": 4,
+   "winner_first_favourite_lap": 35,
+   "winner_p_final_checkpoint": 1.0,
+   "mean_brier": 0.6384,
+   "mean_winner_logloss": 0.8859,
+   "max_checkpoint_seconds": 27.9,
+   "total_seconds": 141.4,
+   "rows": [
+    {
+     "lap": 5,
+     "leader": 63,
+     "egos": [
+      63,
+      12,
+      3
+     ],
+     "plans": {
+      "63": "1-stop M-H @ L26",
+      "12": "1-stop M-H @ L26",
+      "3": "1-stop M-S @ L30"
+     },
+     "strategy_scores": {
+      "63": {
+       "recommended_first_stop": 26,
+       "actual_next_stop": 11,
+       "hit": false,
+       "timing_call": true
+      },
+      "12": {
+       "recommended_first_stop": 26,
+       "actual_next_stop": 11,
+       "hit": false,
+       "timing_call": true
+      },
+      "3": {
+       "recommended_first_stop": 30,
+       "actual_next_stop": 11,
+       "hit": false,
+       "timing_call": true
+      }
+     },
+     "favourite": 63,
+     "p_winner": 0.352,
+     "p_verstappen": 0.0,
+     "win_prob_sum": 1.0,
+     "brier": 0.7298,
+     "checkpoint_seconds": 27.9
+    },
+    {
+     "lap": 10,
+     "leader": 63,
+     "egos": [
+      63,
+      12,
+      3
+     ],
+     "plans": {
+      "63": "1-stop M-H @ L27",
+      "12": "1-stop M-H @ L27",
+      "3": "1-stop M-S @ L35"
+     },
+     "strategy_scores": {
+      "63": {
+       "recommended_first_stop": 27,
+       "actual_next_stop": 11,
+       "hit": false,
+       "timing_call": true
+      },
+      "12": {
+       "recommended_first_stop": 27,
+       "actual_next_stop": 11,
+       "hit": false,
+       "timing_call": true
+      },
+      "3": {
+       "recommended_first_stop": 35,
+       "actual_next_stop": 11,
+       "hit": false,
+       "timing_call": true
+      }
+     },
+     "favourite": 63,
+     "p_winner": 0.426,
+     "p_verstappen": 0.012,
+     "win_prob_sum": 1.0,
+     "brier": 0.6135,
+     "checkpoint_seconds": 24.8
+    },
+    {
+     "lap": 15,
+     "leader": 63,
+     "egos": [
+      63,
+      44,
+      3
+     ],
+     "plans": {
+      "63": "0-stop H",
+      "44": "1-stop M-H @ L20",
+      "3": "0-stop H"
+     },
+     "strategy_scores": {
+      "63": {
+       "recommended_first_stop": null,
+       "actual_next_stop": 34,
+       "hit": false,
+       "timing_call": true
+      },
+      "44": {
+       "recommended_first_stop": 20,
+       "actual_next_stop": 16,
+       "hit": false,
+       "timing_call": true
+      },
+      "3": {
+       "recommended_first_stop": null,
+       "actual_next_stop": 31,
+       "hit": false,
+       "timing_call": true
+      }
+     },
+     "favourite": 63,
+     "p_winner": 0.1,
+     "p_verstappen": 0.02,
+     "win_prob_sum": 1.0,
+     "brier": 1.5437,
+     "checkpoint_seconds": 20.2
+    },
+    {
+     "lap": 20,
+     "leader": 63,
+     "egos": [
+      63,
+      12,
+      3
+     ],
+     "plans": {
+      "63": "1-stop H-M @ L25",
+      "12": "0-stop H",
+      "3": "0-stop H"
+     },
+     "strategy_scores": {
+      "63": {
+       "recommended_first_stop": 25,
+       "actual_next_stop": 34,
+       "hit": false,
+       "timing_call": true
+      },
+      "12": {
+       "recommended_first_stop": null,
+       "actual_next_stop": 35,
+       "hit": false,
+       "timing_call": true
+      },
+      "3": {
+       "recommended_first_stop": null,
+       "actual_next_stop": 31,
+       "hit": false,
+       "timing_call": true
+      }
+     },
+     "favourite": 63,
+     "p_winner": 0.122,
+     "p_verstappen": 0.0,
+     "win_prob_sum": 1.0,
+     "brier": 1.5176,
+     "checkpoint_seconds": 17.6
+    },
+    {
+     "lap": 25,
+     "leader": 63,
+     "egos": [
+      63,
+      12,
+      3
+     ],
+     "plans": {
+      "63": "1-stop H-S @ L30",
+      "12": "1-stop H-S @ L30",
+      "3": "1-stop H-S @ L30"
+     },
+     "strategy_scores": {
+      "63": {
+       "recommended_first_stop": 30,
+       "actual_next_stop": 34,
+       "hit": false,
+       "timing_call": true
+      },
+      "12": {
+       "recommended_first_stop": 30,
+       "actual_next_stop": 35,
+       "hit": false,
+       "timing_call": true
+      },
+      "3": {
+       "recommended_first_stop": 30,
+       "actual_next_stop": 31,
+       "hit": true,
+       "timing_call": true
+      }
+     },
+     "favourite": 63,
+     "p_winner": 0.178,
+     "p_verstappen": 0.0,
+     "win_prob_sum": 1.0,
+     "brier": 1.3481,
+     "checkpoint_seconds": 15.2
+    },
+    {
+     "lap": 30,
+     "leader": 63,
+     "egos": [
+      63,
+      12,
+      3
+     ],
+     "plans": {
+      "63": "1-stop H-S @ L35",
+      "12": "1-stop H-S @ L35",
+      "3": "1-stop H-S @ L35"
+     },
+     "strategy_scores": {
+      "63": {
+       "recommended_first_stop": 35,
+       "actual_next_stop": 34,
+       "hit": true,
+       "timing_call": true
+      },
+      "12": {
+       "recommended_first_stop": 35,
+       "actual_next_stop": 35,
+       "hit": true,
+       "timing_call": true
+      },
+      "3": {
+       "recommended_first_stop": 35,
+       "actual_next_stop": 31,
+       "hit": false,
+       "timing_call": true
+      }
+     },
+     "favourite": 63,
+     "p_winner": 0.438,
+     "p_verstappen": 0.0,
+     "win_prob_sum": 1.0,
+     "brier": 0.6317,
+     "checkpoint_seconds": 12.5
+    },
+    {
+     "lap": 35,
+     "leader": 1,
+     "egos": [
+      1,
+      12,
+      3
+     ],
+     "plans": {
+      "1": "1-stop H-S @ L36",
+      "12": "0-stop H",
+      "3": "0-stop H"
+     },
+     "strategy_scores": {
+      "1": {
+       "recommended_first_stop": 36,
+       "actual_next_stop": 38,
+       "hit": true,
+       "timing_call": true
+      },
+      "12": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      },
+      "3": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      }
+     },
+     "favourite": 12,
+     "p_winner": 0.996,
+     "p_verstappen": 0.0,
+     "win_prob_sum": 1.0,
+     "brier": 0.0,
+     "checkpoint_seconds": 9.9
+    },
+    {
+     "lap": 40,
+     "leader": 12,
+     "egos": [
+      12,
+      63,
+      3
+     ],
+     "plans": {
+      "12": "0-stop H",
+      "63": "0-stop H",
+      "3": "0-stop H"
+     },
+     "strategy_scores": {
+      "12": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      },
+      "63": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      },
+      "3": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      }
+     },
+     "favourite": 12,
+     "p_winner": 1.0,
+     "p_verstappen": 0.0,
+     "win_prob_sum": 1.0,
+     "brier": 0.0,
+     "checkpoint_seconds": 7.1
+    },
+    {
+     "lap": 45,
+     "leader": 12,
+     "egos": [
+      12,
+      63,
+      3
+     ],
+     "plans": {
+      "12": "0-stop H",
+      "63": "0-stop H",
+      "3": "0-stop H"
+     },
+     "strategy_scores": {
+      "12": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      },
+      "63": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      },
+      "3": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      }
+     },
+     "favourite": 12,
+     "p_winner": 1.0,
+     "p_verstappen": 0.0,
+     "win_prob_sum": 1.0,
+     "brier": 0.0,
+     "checkpoint_seconds": 5.1
+    },
+    {
+     "lap": 50,
+     "leader": 12,
+     "egos": [
+      12,
+      63,
+      3
+     ],
+     "plans": {
+      "12": "0-stop H",
+      "63": "0-stop H",
+      "3": "0-stop H"
+     },
+     "strategy_scores": {
+      "12": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      },
+      "63": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      },
+      "3": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      }
+     },
+     "favourite": 12,
+     "p_winner": 1.0,
+     "p_verstappen": 0.0,
+     "win_prob_sum": 1.0,
+     "brier": 0.0,
+     "checkpoint_seconds": 1.1
+    }
+   ]
+  },
+  {
+   "arm": "default",
+   "race": "Abu Dhabi",
+   "session_key": 11436,
+   "circuit": "Abu Dhabi (Yas Marina)",
+   "n_laps": 58,
+   "winner": 3,
+   "winner_short": "VER",
+   "final_top5": [
+    "VER",
+    "PIA",
+    "ANT",
+    "NOR",
+    "RUS"
+   ],
+   "seeding_sessions": [
+    [
+     "FP2",
+     11430,
+     343
+    ]
+   ],
+   "lap_repairs": [
+    "BOR lap 37: final lap NaN duration, row dropped (retired/finished)",
+    "LIN lap 1: only lap, NaN duration, row kept (retired lap 1)",
+    "BOT lap 24: final lap NaN duration, row dropped (retired/finished)"
+   ],
+   "checkpoints": [
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50,
+    55
+   ],
+   "strategy_hits": 20,
+   "strategy_calls": 30,
+   "timing_hits": 7,
+   "timing_calls": 17,
+   "nostop_hits": 13,
+   "nostop_calls": 13,
+   "verstappen_hits": 9,
+   "verstappen_calls": 11,
+   "winner_favourite_checkpoints": 3,
+   "winner_first_favourite_lap": 35,
+   "winner_p_final_checkpoint": 0.12,
+   "mean_brier": 0.8658,
+   "mean_winner_logloss": 1.8833,
+   "max_checkpoint_seconds": 21.5,
+   "total_seconds": 136.0,
+   "rows": [
+    {
+     "lap": 5,
+     "leader": 12,
+     "egos": [
+      12,
+      3
+     ],
+     "plans": {
+      "12": "2-stop S-M-M @ L10,27",
+      "3": "2-stop S-S-M @ L14,27"
+     },
+     "strategy_scores": {
+      "12": {
+       "recommended_first_stop": 10,
+       "actual_next_stop": 15,
+       "hit": false,
+       "timing_call": true
+      },
+      "3": {
+       "recommended_first_stop": 14,
+       "actual_next_stop": 14,
+       "hit": true,
+       "timing_call": true
+      }
+     },
+     "favourite": 12,
+     "p_winner": 0.428,
+     "p_verstappen": 0.428,
+     "win_prob_sum": 1.0,
+     "brier": 0.6277,
+     "checkpoint_seconds": 18.9
+    },
+    {
+     "lap": 10,
+     "leader": 12,
+     "egos": [
+      12,
+      3
+     ],
+     "plans": {
+      "12": "2-stop S-S-H @ L11,28",
+      "3": "2-stop S-S-M @ L15,32"
+     },
+     "strategy_scores": {
+      "12": {
+       "recommended_first_stop": 11,
+       "actual_next_stop": 15,
+       "hit": false,
+       "timing_call": true
+      },
+      "3": {
+       "recommended_first_stop": 15,
+       "actual_next_stop": 14,
+       "hit": true,
+       "timing_call": true
+      }
+     },
+     "favourite": 12,
+     "p_winner": 0.238,
+     "p_verstappen": 0.238,
+     "win_prob_sum": 1.0,
+     "brier": 0.9202,
+     "checkpoint_seconds": 17.9
+    },
+    {
+     "lap": 15,
+     "leader": 63,
+     "egos": [
+      63,
+      81,
+      3
+     ],
+     "plans": {
+      "63": "2-stop S-S-M @ L16,33",
+      "81": "2-stop S-S-H @ L16,29",
+      "3": "1-stop M-S @ L32"
+     },
+     "strategy_scores": {
+      "63": {
+       "recommended_first_stop": 16,
+       "actual_next_stop": 19,
+       "hit": false,
+       "timing_call": true
+      },
+      "81": {
+       "recommended_first_stop": 16,
+       "actual_next_stop": 34,
+       "hit": false,
+       "timing_call": true
+      },
+      "3": {
+       "recommended_first_stop": 32,
+       "actual_next_stop": 34,
+       "hit": true,
+       "timing_call": true
+      }
+     },
+     "favourite": 63,
+     "p_winner": 0.126,
+     "p_verstappen": 0.126,
+     "win_prob_sum": 1.0,
+     "brier": 0.9894,
+     "checkpoint_seconds": 21.5
+    },
+    {
+     "lap": 20,
+     "leader": 81,
+     "egos": [
+      81,
+      1,
+      3
+     ],
+     "plans": {
+      "81": "1-stop S-H @ L25",
+      "1": "1-stop S-H @ L25",
+      "3": "2-stop M-S-S @ L25,46"
+     },
+     "strategy_scores": {
+      "81": {
+       "recommended_first_stop": 25,
+       "actual_next_stop": 34,
+       "hit": false,
+       "timing_call": true
+      },
+      "1": {
+       "recommended_first_stop": 25,
+       "actual_next_stop": 31,
+       "hit": false,
+       "timing_call": true
+      },
+      "3": {
+       "recommended_first_stop": 25,
+       "actual_next_stop": 34,
+       "hit": false,
+       "timing_call": true
+      }
+     },
+     "favourite": 12,
+     "p_winner": 0.18,
+     "p_verstappen": 0.18,
+     "win_prob_sum": 1.0,
+     "brier": 0.9139,
+     "checkpoint_seconds": 21.4
+    },
+    {
+     "lap": 25,
+     "leader": 81,
+     "egos": [
+      81,
+      1,
+      3
+     ],
+     "plans": {
+      "81": "1-stop S-M @ L30",
+      "1": "1-stop S-M @ L30",
+      "3": "1-stop M-S @ L30"
+     },
+     "strategy_scores": {
+      "81": {
+       "recommended_first_stop": 30,
+       "actual_next_stop": 34,
+       "hit": false,
+       "timing_call": true
+      },
+      "1": {
+       "recommended_first_stop": 30,
+       "actual_next_stop": 31,
+       "hit": true,
+       "timing_call": true
+      },
+      "3": {
+       "recommended_first_stop": 30,
+       "actual_next_stop": 34,
+       "hit": false,
+       "timing_call": true
+      }
+     },
+     "favourite": 81,
+     "p_winner": 0.06,
+     "p_verstappen": 0.06,
+     "win_prob_sum": 1.0,
+     "brier": 1.1802,
+     "checkpoint_seconds": 15.3
+    },
+    {
+     "lap": 30,
+     "leader": 81,
+     "egos": [
+      81,
+      1,
+      3
+     ],
+     "plans": {
+      "81": "1-stop S-M @ L35",
+      "1": "1-stop S-M @ L35",
+      "3": "1-stop M-S @ L35"
+     },
+     "strategy_scores": {
+      "81": {
+       "recommended_first_stop": 35,
+       "actual_next_stop": 34,
+       "hit": true,
+       "timing_call": true
+      },
+      "1": {
+       "recommended_first_stop": 35,
+       "actual_next_stop": 31,
+       "hit": false,
+       "timing_call": true
+      },
+      "3": {
+       "recommended_first_stop": 35,
+       "actual_next_stop": 34,
+       "hit": true,
+       "timing_call": true
+      }
+     },
+     "favourite": 81,
+     "p_winner": 0.002,
+     "p_verstappen": 0.002,
+     "win_prob_sum": 1.0,
+     "brier": 1.5578,
+     "checkpoint_seconds": 12.8
+    },
+    {
+     "lap": 35,
+     "leader": 44,
+     "egos": [
+      44,
+      1,
+      3
+     ],
+     "plans": {
+      "44": "1-stop M-S @ L36",
+      "1": "0-stop M",
+      "3": "0-stop S"
+     },
+     "strategy_scores": {
+      "44": {
+       "recommended_first_stop": 36,
+       "actual_next_stop": 36,
+       "hit": true,
+       "timing_call": true
+      },
+      "1": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      },
+      "3": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      }
+     },
+     "favourite": 3,
+     "p_winner": 0.548,
+     "p_verstappen": 0.548,
+     "win_prob_sum": 1.0,
+     "brier": 0.3157,
+     "checkpoint_seconds": 10.4
+    },
+    {
+     "lap": 40,
+     "leader": 1,
+     "egos": [
+      1,
+      81,
+      3
+     ],
+     "plans": {
+      "1": "0-stop M",
+      "81": "0-stop M",
+      "3": "0-stop S"
+     },
+     "strategy_scores": {
+      "1": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      },
+      "81": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      },
+      "3": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      }
+     },
+     "favourite": 3,
+     "p_winner": 0.612,
+     "p_verstappen": 0.612,
+     "win_prob_sum": 1.0,
+     "brier": 0.2199,
+     "checkpoint_seconds": 8.5
+    },
+    {
+     "lap": 45,
+     "leader": 1,
+     "egos": [
+      1,
+      81,
+      3
+     ],
+     "plans": {
+      "1": "0-stop M",
+      "81": "0-stop M",
+      "3": "0-stop S"
+     },
+     "strategy_scores": {
+      "1": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      },
+      "81": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      },
+      "3": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      }
+     },
+     "favourite": 3,
+     "p_winner": 0.728,
+     "p_verstappen": 0.728,
+     "win_prob_sum": 1.0,
+     "brier": 0.1195,
+     "checkpoint_seconds": 6.2
+    },
+    {
+     "lap": 50,
+     "leader": 1,
+     "egos": [
+      1,
+      81,
+      3
+     ],
+     "plans": {
+      "1": "0-stop M",
+      "81": "0-stop M",
+      "3": "0-stop S"
+     },
+     "strategy_scores": {
+      "1": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      },
+      "81": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      },
+      "3": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      }
+     },
+     "favourite": 1,
+     "p_winner": 0.124,
+     "p_verstappen": 0.124,
+     "win_prob_sum": 1.0,
+     "brier": 1.1307,
+     "checkpoint_seconds": 1.9
+    },
+    {
+     "lap": 55,
+     "leader": 81,
+     "egos": [
+      81,
+      3
+     ],
+     "plans": {
+      "81": "0-stop M",
+      "3": "0-stop S"
+     },
+     "strategy_scores": {
+      "81": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      },
+      "3": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      }
+     },
+     "favourite": 81,
+     "p_winner": 0.12,
+     "p_verstappen": 0.12,
+     "win_prob_sum": 1.0,
+     "brier": 1.5488,
+     "checkpoint_seconds": 1.1
+    }
+   ]
+  },
+  {
+   "arm": "v01",
+   "race": "Abu Dhabi",
+   "session_key": 11436,
+   "circuit": "Abu Dhabi (Yas Marina)",
+   "n_laps": 58,
+   "winner": 3,
+   "winner_short": "VER",
+   "final_top5": [
+    "VER",
+    "PIA",
+    "ANT",
+    "NOR",
+    "RUS"
+   ],
+   "seeding_sessions": [
+    [
+     "FP2",
+     11430,
+     343
+    ]
+   ],
+   "lap_repairs": [
+    "BOR lap 37: final lap NaN duration, row dropped (retired/finished)",
+    "LIN lap 1: only lap, NaN duration, row kept (retired lap 1)",
+    "BOT lap 24: final lap NaN duration, row dropped (retired/finished)"
+   ],
+   "checkpoints": [
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50,
+    55
+   ],
+   "strategy_hits": 18,
+   "strategy_calls": 30,
+   "timing_hits": 5,
+   "timing_calls": 17,
+   "nostop_hits": 13,
+   "nostop_calls": 13,
+   "verstappen_hits": 7,
+   "verstappen_calls": 11,
+   "winner_favourite_checkpoints": 4,
+   "winner_first_favourite_lap": 20,
+   "winner_p_final_checkpoint": 0.188,
+   "mean_brier": 0.676,
+   "mean_winner_logloss": 1.0107,
+   "max_checkpoint_seconds": 19.9,
+   "total_seconds": 124.8,
+   "rows": [
+    {
+     "lap": 5,
+     "leader": 12,
+     "egos": [
+      12,
+      3
+     ],
+     "plans": {
+      "12": "1-stop S-H @ L22",
+      "3": "1-stop S-H @ L22"
+     },
+     "strategy_scores": {
+      "12": {
+       "recommended_first_stop": 22,
+       "actual_next_stop": 15,
+       "hit": false,
+       "timing_call": true
+      },
+      "3": {
+       "recommended_first_stop": 22,
+       "actual_next_stop": 14,
+       "hit": false,
+       "timing_call": true
+      }
+     },
+     "favourite": 12,
+     "p_winner": 0.314,
+     "p_verstappen": 0.314,
+     "win_prob_sum": 1.0,
+     "brier": 0.933,
+     "checkpoint_seconds": 18.9
+    },
+    {
+     "lap": 10,
+     "leader": 12,
+     "egos": [
+      12,
+      3
+     ],
+     "plans": {
+      "12": "1-stop S-H @ L19",
+      "3": "1-stop S-H @ L19"
+     },
+     "strategy_scores": {
+      "12": {
+       "recommended_first_stop": 19,
+       "actual_next_stop": 15,
+       "hit": false,
+       "timing_call": true
+      },
+      "3": {
+       "recommended_first_stop": 19,
+       "actual_next_stop": 14,
+       "hit": false,
+       "timing_call": true
+      }
+     },
+     "favourite": 12,
+     "p_winner": 0.192,
+     "p_verstappen": 0.192,
+     "win_prob_sum": 1.0,
+     "brier": 1.2438,
+     "checkpoint_seconds": 15.2
+    },
+    {
+     "lap": 15,
+     "leader": 63,
+     "egos": [
+      63,
+      81,
+      3
+     ],
+     "plans": {
+      "63": "1-stop S-H @ L20",
+      "81": "1-stop S-H @ L20",
+      "3": "1-stop M-H @ L36"
+     },
+     "strategy_scores": {
+      "63": {
+       "recommended_first_stop": 20,
+       "actual_next_stop": 19,
+       "hit": true,
+       "timing_call": true
+      },
+      "81": {
+       "recommended_first_stop": 20,
+       "actual_next_stop": 34,
+       "hit": false,
+       "timing_call": true
+      },
+      "3": {
+       "recommended_first_stop": 36,
+       "actual_next_stop": 34,
+       "hit": true,
+       "timing_call": true
+      }
+     },
+     "favourite": 12,
+     "p_winner": 0.294,
+     "p_verstappen": 0.294,
+     "win_prob_sum": 1.0,
+     "brier": 0.7308,
+     "checkpoint_seconds": 19.9
+    },
+    {
+     "lap": 20,
+     "leader": 81,
+     "egos": [
+      81,
+      1,
+      3
+     ],
+     "plans": {
+      "81": "1-stop S-M @ L25",
+      "1": "1-stop S-H @ L21",
+      "3": "1-stop M-M @ L29"
+     },
+     "strategy_scores": {
+      "81": {
+       "recommended_first_stop": 25,
+       "actual_next_stop": 34,
+       "hit": false,
+       "timing_call": true
+      },
+      "1": {
+       "recommended_first_stop": 21,
+       "actual_next_stop": 31,
+       "hit": false,
+       "timing_call": true
+      },
+      "3": {
+       "recommended_first_stop": 29,
+       "actual_next_stop": 34,
+       "hit": false,
+       "timing_call": true
+      }
+     },
+     "favourite": 3,
+     "p_winner": 0.388,
+     "p_verstappen": 0.388,
+     "win_prob_sum": 1.0,
+     "brier": 0.5464,
+     "checkpoint_seconds": 18.9
+    },
+    {
+     "lap": 25,
+     "leader": 81,
+     "egos": [
+      81,
+      1,
+      3
+     ],
+     "plans": {
+      "81": "1-stop S-M @ L26",
+      "1": "1-stop S-M @ L26",
+      "3": "1-stop M-M @ L30"
+     },
+     "strategy_scores": {
+      "81": {
+       "recommended_first_stop": 26,
+       "actual_next_stop": 34,
+       "hit": false,
+       "timing_call": true
+      },
+      "1": {
+       "recommended_first_stop": 26,
+       "actual_next_stop": 31,
+       "hit": false,
+       "timing_call": true
+      },
+      "3": {
+       "recommended_first_stop": 30,
+       "actual_next_stop": 34,
+       "hit": false,
+       "timing_call": true
+      }
+     },
+     "favourite": 12,
+     "p_winner": 0.468,
+     "p_verstappen": 0.468,
+     "win_prob_sum": 1.0,
+     "brier": 0.5373,
+     "checkpoint_seconds": 16.1
+    },
+    {
+     "lap": 30,
+     "leader": 81,
+     "egos": [
+      81,
+      1,
+      3
+     ],
+     "plans": {
+      "81": "1-stop S-M @ L31",
+      "1": "1-stop S-M @ L31",
+      "3": "1-stop M-S @ L35"
+     },
+     "strategy_scores": {
+      "81": {
+       "recommended_first_stop": 31,
+       "actual_next_stop": 34,
+       "hit": false,
+       "timing_call": true
+      },
+      "1": {
+       "recommended_first_stop": 31,
+       "actual_next_stop": 31,
+       "hit": true,
+       "timing_call": true
+      },
+      "3": {
+       "recommended_first_stop": 35,
+       "actual_next_stop": 34,
+       "hit": true,
+       "timing_call": true
+      }
+     },
+     "favourite": 12,
+     "p_winner": 0.302,
+     "p_verstappen": 0.302,
+     "win_prob_sum": 1.0,
+     "brier": 0.8051,
+     "checkpoint_seconds": 11.2
+    },
+    {
+     "lap": 35,
+     "leader": 44,
+     "egos": [
+      44,
+      1,
+      3
+     ],
+     "plans": {
+      "44": "1-stop M-S @ L36",
+      "1": "0-stop M",
+      "3": "0-stop S"
+     },
+     "strategy_scores": {
+      "44": {
+       "recommended_first_stop": 36,
+       "actual_next_stop": 36,
+       "hit": true,
+       "timing_call": true
+      },
+      "1": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      },
+      "3": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      }
+     },
+     "favourite": 3,
+     "p_winner": 0.718,
+     "p_verstappen": 0.718,
+     "win_prob_sum": 1.0,
+     "brier": 0.125,
+     "checkpoint_seconds": 9.7
+    },
+    {
+     "lap": 40,
+     "leader": 1,
+     "egos": [
+      1,
+      81,
+      3
+     ],
+     "plans": {
+      "1": "0-stop M",
+      "81": "0-stop M",
+      "3": "0-stop S"
+     },
+     "strategy_scores": {
+      "1": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      },
+      "81": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      },
+      "3": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      }
+     },
+     "favourite": 3,
+     "p_winner": 0.684,
+     "p_verstappen": 0.684,
+     "win_prob_sum": 1.0,
+     "brier": 0.1544,
+     "checkpoint_seconds": 7.7
+    },
+    {
+     "lap": 45,
+     "leader": 1,
+     "egos": [
+      1,
+      81,
+      3
+     ],
+     "plans": {
+      "1": "0-stop M",
+      "81": "0-stop M",
+      "3": "0-stop S"
+     },
+     "strategy_scores": {
+      "1": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      },
+      "81": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      },
+      "3": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      }
+     },
+     "favourite": 3,
+     "p_winner": 0.844,
+     "p_verstappen": 0.844,
+     "win_prob_sum": 1.0,
+     "brier": 0.0378,
+     "checkpoint_seconds": 5.6
+    },
+    {
+     "lap": 50,
+     "leader": 1,
+     "egos": [
+      1,
+      81,
+      3
+     ],
+     "plans": {
+      "1": "0-stop M",
+      "81": "0-stop M",
+      "3": "0-stop S"
+     },
+     "strategy_scores": {
+      "1": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      },
+      "81": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      },
+      "3": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      }
+     },
+     "favourite": 1,
+     "p_winner": 0.196,
+     "p_verstappen": 0.196,
+     "win_prob_sum": 1.0,
+     "brier": 1.0034,
+     "checkpoint_seconds": 1.3
+    },
+    {
+     "lap": 55,
+     "leader": 81,
+     "egos": [
+      81,
+      3
+     ],
+     "plans": {
+      "81": "0-stop M",
+      "3": "0-stop S"
+     },
+     "strategy_scores": {
+      "81": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      },
+      "3": {
+       "recommended_first_stop": null,
+       "actual_next_stop": null,
+       "hit": true,
+       "timing_call": false
+      }
+     },
+     "favourite": 81,
+     "p_winner": 0.188,
+     "p_verstappen": 0.188,
+     "win_prob_sum": 1.0,
+     "brier": 1.3187,
+     "checkpoint_seconds": 0.5
+    }
+   ]
+  }
+ ]
+}

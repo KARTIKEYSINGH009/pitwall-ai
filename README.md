@@ -69,7 +69,35 @@ FP2 / Sprint sessions. It is the default arm in
 `tests/test_default_arm.py`. The v0.1 estimates remain selectable with
 `--no-tyre-filter`.
 
-Abu Dhabi 2026 replay, 13 checkpoints, 26 strategy calls:
+**Five-race scoreboard, the headline.** Singapore, COTA, Las Vegas, Qatar
+and Abu Dhabi, 51 checkpoints, 126 paired strategy calls on identical
+checkpoints, egos and seeds. The default arm does not beat v0.1:
+
+| Race | Default | v0.1 | Brier default | Brier v0.1 |
+|---|---|---|---|---|
+| Singapore | 10/22 | 12/22 | 0.418 | 0.310 |
+| COTA | 18/26 | 17/26 | 0.223 | 0.246 |
+| Las Vegas | 11/18 | 16/18 | 1.101 | 0.640 |
+| Qatar | 15/30 | 15/30 | 0.407 | 0.638 |
+| Abu Dhabi | 20/30 | 18/30 | 0.866 | 0.676 |
+| **Total** | **74/126 (58.7%)** | **78/126 (61.9%)** | **0.595** | **0.499** |
+
+Stop timing, the hard part, is 24/70 default against 26/70 v0.1; the
+headline rate is carried by no-stop calls (50/56 and 52/56). Mean winner
+log-loss is 1.24 against 0.86, and the winner is favourite at 28/51
+checkpoints for the default against 30/51 for v0.1. Paired calls: both hit
+68, both miss 42, default only 6, v0.1 only 10. The 4-call gap is inside
+noise for a superiority claim either way, but there is no five-race
+evidence that the filter arm is better, and the probability metrics lean
+the other way. Las Vegas is the main damage: the default priced Antonelli
+favourite at 69 to 78% through lap 30 while Verstappen led and won.
+Full protocol, per-checkpoint rows and limits:
+`validation/FIVE_RACE_SCOREBOARD.md`. Keeping the filter as default is a
+judgement call against this evidence, not a measured win.
+
+Abu Dhabi 2026 single-race gate, 13 checkpoints, 26 strategy calls
+(leader and Verstappen only, a different protocol from the Abu Dhabi row
+above). Kept on record; five races say it does not generalise:
 
 | Metric | v0.1 | Seeded shrinkage (default) |
 |---|---|---|
@@ -81,9 +109,10 @@ Abu Dhabi 2026 replay, 13 checkpoints, 26 strategy calls:
 | Slowest checkpoint compute | 20.1 s | 22.0 s, inside a real lap |
 
 Other arms scored 16/26 to 19/26 depending on the alpha setting. The locked
-default is reported at 17/26. The higher arms are documented in
-`validation/EARLY_BASELINE_SHRINKAGE.md` and
-`validation/FP2_SPRINT_SEEDING.md`, not used as the headline.
+default is reported at 17/26 for that gate only. Do not quote the Abu Dhabi
+17/26 as the headline without the five-race table above next to it. The
+higher arms are documented in `validation/EARLY_BASELINE_SHRINKAGE.md` and
+`validation/FP2_SPRINT_SEEDING.md`.
 
 Causal pace benchmark, leave-one-race-out over five dry 2026 races: the
 filter improves Soft-compound pace prediction by 0.3065 s RMSE and Medium by
@@ -162,9 +191,12 @@ using FastF1.
   cars were on tyre age 21 and the advantage was compound at equal age, which
   the model under-prices. Strategy calls are stronger than late win odds.
   Treat late odds for a chasing car as a floor.
-- **One replay race.** 26 strategy calls, 500 win-probability simulations per
-  checkpoint. The scores are evidence, not proof, and a single race can
-  flatter any arm.
+- **Default arm not proven better.** Across five races and 126 paired calls
+  the seeded shrinkage default scores 74/126 against v0.1 at 78/126, with
+  worse Brier (0.595 against 0.499) and log-loss. The gap is inside noise,
+  but no five-race evidence favours the default. Stop timing is weak in both
+  arms, about one call in three, and the headline rate is carried by
+  no-stop calls. 500 win-probability simulations per checkpoint.
 - **Coverage miss.** 90% interval coverage is 82.08%, below the 83 to 95%
   bar, and Hard-compound prediction regresses slightly against v0.1.
 - **Fuel effect is an assumption.** Fixed at 0.055 s/lap in the live loop and
