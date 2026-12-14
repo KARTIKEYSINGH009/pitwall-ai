@@ -46,7 +46,7 @@ const TEAM_COLORS = {
   Williams: "#64C4FF", "Racing Bulls": "#6692FF", Audi: "#00E701",
   "Haas F1 Team": "#B6BABD", Cadillac: "#C8A96A",
 };
-const TYRE_COLORS = { S: "#E10600", M: "#FFD12E", H: "#F2F2F2" };
+const TYRE_COLORS = { S: "#C83E2B", M: "#A65E08", H: "#141413" };
 const PACE = {
   push: { delta: -0.38, degMult: 1.65, label: "PUSH" },
   balanced: { delta: 0, degMult: 1.0, label: "BALANCED" },
@@ -100,6 +100,7 @@ export default function Playground() {
   const [phase, setPhase] = useState("setup"); // setup | lights | racing | finished
   const [lights, setLights] = useState(0);
   const [speed, setSpeed] = useState(8); // sim seconds per real second
+  const [paused, setPaused] = useState(false);
   const [cars, setCars] = useState([]);
   const [clock, setClock] = useState(0);
   const [log, setLog] = useState([]);
@@ -143,6 +144,7 @@ export default function Playground() {
     stateRef.current = { cars: fresh, clock: 0, sc: 0, scChecked: new Set(),
       userPlan: [...userPlan].sort((a, b) => a.lap - b.lap), userPlanDone: new Set() };
     setCars(fresh);
+    setPaused(false);
     setClock(0);
     setSc(0);
     setLog([`Formation complete. You are on the pit wall for ${userDriver}. Cursira strategist controls ${aiDriver}.`]);
@@ -169,7 +171,7 @@ export default function Playground() {
 
   function pitNow(compound) {
     const st = stateRef.current;
-    if (!st || phase !== "racing") return;
+    if (!st || phase !== "racing" || paused) return;
     const me = st.cars.find((c) => c.isUser);
     if (me.pitTimer > 0 || me.finished) return;
     me.pendingCompound = compound;
@@ -179,7 +181,7 @@ export default function Playground() {
 
   function setPace(mode) {
     const st = stateRef.current;
-    if (!st) return;
+    if (!st || paused) return;
     const me = st.cars.find((c) => c.isUser);
     me.paceMode = mode;
     setCars([...st.cars]);
@@ -187,7 +189,7 @@ export default function Playground() {
   }
 
   useEffect(() => {
-    if (phase !== "racing") return;
+    if (phase !== "racing" || paused) return;
     const id = setInterval(() => {
       const st = stateRef.current;
       if (!st) return;
@@ -283,7 +285,7 @@ export default function Playground() {
         const prevLap = Math.floor(car.dist);
         car.dist += dt / lapTime;
         car.wear += (dt / lapTime) * paceMode.degMult;
-        if (Math.floor(car.dist) > prevLap) {
+        if (Math.floor(car.dist) > prevLap && prevLap >= 0) {
           car.tyreAge += 1;
           car.lastLap = lapTime;
           if (car.dist >= RACE_LAPS && !car.finished) {
@@ -322,7 +324,7 @@ export default function Playground() {
       }
     }, 100);
     return () => clearInterval(id);
-  }, [phase, speed]);
+  }, [phase, speed, paused]);
 
   const classification = useMemo(
     () => [...cars].sort((a, b) => b.dist - a.dist),
@@ -416,7 +418,7 @@ export default function Playground() {
     const out = {};
     classification.forEach((car, i) => {
       out[car.code] = scores[i].map((v, sec) =>
-        v <= bests[sec] + 0.001 ? "#A855F7" : v < medians[sec] ? "#22C55E" : "#EAB308");
+        v <= bests[sec] + 0.001 ? "#141413" : v < medians[sec] ? "#1E5B3A" : "#A65E08");
     });
     return out;
   })();
@@ -493,6 +495,42 @@ export default function Playground() {
     }
     addLog(`Lap ${leaderLap}: YOU queue strategy ${plan.map((x) => `L${x.lap}${x.compound}`).join(" → ")}.`);
   }
+
+  // Map labels for focus cars + leader, pushed apart when cars run close.
+  const labelPos = (() => {
+    const vb = circuit.viewBox.split(/\s+/).map(Number);
+    const [vx, vy, vw, vh] = vb.length === 4 ? vb : [0, 0, 520, 310];
+    const seen = new Set();
+    const items = [];
+    for (const car of [me, rival, classification[0]]) {
+      if (!car || seen.has(car.code)) continue;
+      seen.add(car.code);
+      const pt = pointAt(car.dist);
+      let ox = pt.x - (vx + vw / 2), oy = pt.y - (vy + vh / 2);
+      const om = Math.hypot(ox, oy) || 1;
+      items.push({ code: car.code,
+        x: pt.x + (ox / om) * 20, y: pt.y + (oy / om) * 20 });
+    }
+    for (let pass = 0; pass < 4; pass++) {
+      for (let i = 0; i < items.length; i++) {
+        for (let j = i + 1; j < items.length; j++) {
+          const a = items[i], b = items[j];
+          if (Math.abs(a.x - b.x) < 40 && Math.abs(a.y - b.y) < 18) {
+            b.y += b.y >= a.y ? 18 : -18;
+            if (Math.abs(a.x - b.x) < 20) b.x += b.x >= a.x ? 22 : -22;
+          }
+        }
+      }
+    }
+    const out = {};
+    for (const it of items) {
+      out[it.code] = {
+        x: Math.min(vx + vw - 20, Math.max(vx + 20, it.x)),
+        y: Math.min(vy + vh - 10, Math.max(vy + 10, it.y)),
+      };
+    }
+    return out;
+  })();
 
   return (
     <div className="playground">
@@ -591,7 +629,7 @@ export default function Playground() {
             </div>
           </div>
           <p className="note">
-            Rival controlled by Cursira: <strong style={{ color: "#e6eaf0" }}>{aiDriver}</strong>.
+            Rival controlled by Cursira: <strong style={{ color: "#141413" }}>{aiDriver}</strong>.
             Two compounds must be used in the race, like real F1.
           </p>
           <button className="cta pg-start" onClick={startRace}>
@@ -613,10 +651,15 @@ export default function Playground() {
               </span>
             ) : (
               <span className={sc > 0 ? "bc-flag sc" : "bc-flag green"}>
-                {sc > 0 ? "SAFETY CAR" : "GREEN FLAG"}
+                {paused ? "PAUSED" : sc > 0 ? "SAFETY CAR" : "GREEN FLAG"}
               </span>
             )}
-            <span className="bc-weather">AIR {airTemp.toFixed(1)}°C · TRK {trkTemp.toFixed(1)}°C · WIND {windKmh} km/h · HUM {humidity}%</span>
+            <span className="bc-weather" title="Estimated conditions, not live telemetry">EST · AIR {airTemp.toFixed(1)}°C · TRK {trkTemp.toFixed(1)}°C · WIND {windKmh} km/h · HUM {humidity}%</span>
+            {phase === "racing" && (
+              <button aria-pressed={paused} onClick={() => setPaused(!paused)}>
+                {paused ? "RESUME" : "PAUSE"}
+              </button>
+            )}
             <span className="pg-speed">
               {[2, 8, 20].map((v) => (
                 <button key={v} aria-pressed={speed === v} onClick={() => setSpeed(v)}>
@@ -629,7 +672,7 @@ export default function Playground() {
           <div className="bc-main">
             <section className="bc-tower" aria-label="Timing tower">
               <div className="bc-tower-head">
-                <span>TIMING</span>
+                <span>TIMING · <span title="Sector colours are estimated from pace and tyre state">SEC EST</span></span>
                 <button onClick={() => setGapMode(gapMode === "INT" ? "GAP" : "INT")}>
                   {gapMode}
                 </button>
@@ -643,9 +686,9 @@ export default function Playground() {
                     <div key={car.code}
                       className={`bc-row${car.isUser ? " you" : car.isAI ? " ai" : ""}`}>
                       <span className="bc-pos">{i + 1}</span>
-                      <span className="bc-teamstripe" style={{ background: TEAM_COLORS[car.team] || "#7d8a99" }} />
+                      <span className="bc-teamstripe" style={{ background: TEAM_COLORS[car.team] || "#848077" }} />
                       <span className="bc-code">{car.code}</span>
-                      <span className="bc-sectors" aria-label="Sector estimate">
+                      <span className="bc-sectors" aria-label="Sector estimate" title="Sector estimate">
                         {(sectorColors[car.code] || []).map((col, sec) => (
                           <i key={sec} style={{ background: col }} />
                         ))}
@@ -689,11 +732,11 @@ export default function Playground() {
                 </div>
               )}
               <svg viewBox={circuit.viewBox} width="100%" role="img" aria-label="Live circuit map">
-                <path d={circuitPath} fill="none" stroke="#e6eaf0" strokeWidth="17" strokeLinejoin="round" strokeDasharray="10 10" opacity="0.55" />
-                <path d={circuitPath} fill="none" stroke="#c8102e" strokeWidth="17" strokeLinejoin="round" strokeDasharray="10 10" strokeDashoffset="10" opacity="0.75" />
-                <path d={circuitPath} fill="none" stroke="#1a2029" strokeWidth="13" strokeLinejoin="round" />
-                <path d={circuitPath} fill="none" stroke="#12161c" strokeWidth="11" strokeLinejoin="round" />
-                <path ref={pathRef} d={circuitPath} fill="none" stroke="#46536a" strokeWidth="1.6" strokeDasharray="7 6" />
+                <path d={circuitPath} fill="none" stroke="#DCD9CE" strokeWidth="17" strokeLinejoin="round" strokeDasharray="10 10" opacity="0.55" />
+                <path d={circuitPath} fill="none" stroke="#C83E2B" strokeWidth="17" strokeLinejoin="round" strokeDasharray="10 10" strokeDashoffset="10" opacity="0.75" />
+                <path d={circuitPath} fill="none" stroke="#B8B3A4" strokeWidth="13" strokeLinejoin="round" />
+                <path d={circuitPath} fill="none" stroke="#ECEAE2" strokeWidth="11" strokeLinejoin="round" />
+                <path ref={pathRef} d={circuitPath} fill="none" stroke="#848077" strokeWidth="1.6" strokeDasharray="7 6" />
                 {(() => { const p = pointAt(0); const q = pointAt(0.004);
                   const dx = q.x - p.x, dy = q.y - p.y; const m = Math.hypot(dx, dy) || 1;
                   const nx = -dy / m, ny = dx / m;
@@ -703,10 +746,10 @@ export default function Playground() {
                   const g = pointAt(me.dist - PIT_LOSS / BASE_LAP);
                   return (
                     <g>
-                      <circle cx={g.x} cy={g.y} r="9" fill="none" stroke="#2ee06f"
+                      <circle cx={g.x} cy={g.y} r="9" fill="none" stroke="#1E5B3A"
                         strokeWidth="1.6" strokeDasharray="3 3" opacity="0.85" />
                       <text x={g.x} y={g.y - 14} fontSize="9" fontWeight="800"
-                        textAnchor="middle" fill="#2ee06f">REJOIN</text>
+                        textAnchor="middle" fill="#1E5B3A">REJOIN</text>
                     </g>
                   );
                 })()}
@@ -716,11 +759,10 @@ export default function Playground() {
                   const angle = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI;
                   const isFocus = car.isUser || car.isAI;
                   const isLeader = classification[0] && car.code === classification[0].code;
-                  const color = car.isUser ? "#2ee06f" : car.isAI ? "#ff8000" : "#c6d0dc";
-                  let ox = p.x - 260, oy = p.y - 155;
-                  const om = Math.hypot(ox, oy) || 1;
-                  const lx = p.x + (ox / om) * 20;
-                  const ly = p.y + (oy / om) * 20;
+                  const color = car.isUser ? "#1E5B3A" : car.isAI ? "#C83E2B" : "#525049";
+                  const lp = labelPos[car.code] || { x: p.x, y: p.y - 20 };
+                  const lx = lp.x;
+                  const ly = lp.y;
                   return (
                     <g key={car.code}>
                       {(isFocus || isLeader) && (
@@ -729,14 +771,14 @@ export default function Playground() {
                       )}
                       <g transform={`translate(${p.x},${p.y}) rotate(${angle})`}>
                         <rect x="-7" y="-3" width="14" height="6" rx="2.5"
-                          fill={color} stroke="#0b0d10" strokeWidth="1.2" />
+                          fill={color} stroke="#FFFFFF" strokeWidth="1.2" />
                         <rect x="-2" y="-4.6" width="3.4" height="9.2" rx="1"
-                          fill={color} stroke="#0b0d10" strokeWidth="0.8" opacity="0.9" />
+                          fill={color} stroke="#FFFFFF" strokeWidth="0.8" opacity="0.9" />
                       </g>
                       {(isFocus || isLeader) && (
                         <>
                           <rect x={lx - 18} y={ly - 8} width="36" height="15" rx="3"
-                            fill="#0b0d10" opacity="0.88" />
+                            fill="#FFFFFF" opacity="0.88" />
                           <text x={lx} y={ly + 3.5} fontSize="11.5"
                             fontWeight="800" textAnchor="middle" fill={color}>
                             {car.code}
@@ -764,12 +806,12 @@ export default function Playground() {
                     <span>{carBehind ? `${carBehind.code} -${gapBehindSec.toFixed(1)}` : "no car behind"}</span>
                   </div>
                   <div>
-                    <small>TYRE {me ? me.compound : ""}</small>
+                    <small>TYRE {me ? me.compound : ""} · EST</small>
                     <strong>{tyrePct}%</strong>
-                    <span>cliff lap {cliffLap}</span>
+                    <span>cliff lap {cliffLap} est</span>
                   </div>
                   <div>
-                    <small>FUEL / ERS</small>
+                    <small>FUEL / ERS · EST</small>
                     <strong>{fuelKg.toFixed(1)} kg</strong>
                     <span>ERS {ersPct}%</span>
                   </div>
@@ -855,10 +897,15 @@ export default function Playground() {
               <span>{me ? `${me.compound} · ${me.tyreAge}L · ${me.stops} stop${me.stops === 1 ? "" : "s"}` : ""}</span>
               {me && me.pitTimer > 0 && <span className="bc-inpit">IN PIT LANE</span>}
             </span>
+            {phase === "racing" && (
+              <button aria-pressed={paused} onClick={() => setPaused(!paused)}>
+                {paused ? "RESUME" : "PAUSE"}
+              </button>
+            )}
             <span className="bc-dock-group" aria-label="Pace mode">
               {["conserve", "balanced", "push"].map((mode) => (
                 <button key={mode} aria-pressed={me && me.paceMode === mode}
-                  disabled={phase !== "racing"} onClick={() => setPace(mode)}>
+                  disabled={phase !== "racing" || paused} onClick={() => setPace(mode)}>
                   {PACE[mode].label}
                 </button>
               ))}
@@ -866,7 +913,7 @@ export default function Playground() {
             <span className="bc-dock-group" aria-label="Pit stop">
               {["S", "M", "H"].map((c) => (
                 <button key={c} className="pg-box"
-                  disabled={phase !== "racing" || (me && me.pitTimer > 0)}
+                  disabled={phase !== "racing" || paused || (me && me.pitTimer > 0)}
                   onClick={() => pitNow(c)}>
                   BOX {c === "S" ? "Soft" : c === "M" ? "Medium" : "Hard"}
                 </button>

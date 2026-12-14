@@ -4,11 +4,11 @@ import { useEffect, useMemo, useRef, useState } from "react";
 const pct = (p) => `${Math.round(p * 100)}%`;
 const SERIES = ["ANT", "PIA", "VER", "NOR", "RUS"];
 const STYLE = {
-  ANT: { color: "#27d3c4", dash: "" },
-  RUS: { color: "#27d3c4", dash: "5 4" },
-  PIA: { color: "#ff8000", dash: "" },
-  NOR: { color: "#ff8000", dash: "5 4" },
-  VER: { color: "#ffd60a", dash: "" },
+  ANT: { color: "#1E5B3A", dash: "" },
+  RUS: { color: "#525049", dash: "5 4" },
+  PIA: { color: "#C83E2B", dash: "" },
+  NOR: { color: "#A65E08", dash: "5 4" },
+  VER: { color: "#A65E08", dash: "" },
 };
 const PRESETS = [
   { lap: 30, label: "both calls hit" },
@@ -161,7 +161,7 @@ export default function Scrubber({ data }) {
         <span className="note" style={{ alignSelf: "center" }}>
           {data.arms[arm].label}. Strategy {data.arms[arm].strategy_hits}/
           {data.arms[arm].strategy_calls} in this arm. Favourite now:{" "}
-          <strong style={{ color: "#e6eaf0" }}>{liveOdds[0]?.driver}</strong>{" "}
+          <strong style={{ color: "#141413" }}>{liveOdds[0]?.driver}</strong>{" "}
           {liveOdds[0] ? pct(liveOdds[0].p_win) : ""}.
         </span>
       </div>
@@ -204,19 +204,19 @@ export default function Scrubber({ data }) {
             aria-label="Win probability evolution chart">
             {[0, 0.25, 0.5, 0.75, 1].map((p) => (
               <g key={p}>
-                <line x1={L} x2={W - R} y1={y(p)} y2={y(p)} stroke="#232a34" />
-                <text x={L - 6} y={y(p) + 4} fontSize="11" textAnchor="end" fill="#7d8a99">
+                <line x1={L} x2={W - R} y1={y(p)} y2={y(p)} stroke="#DCD9CE" />
+                <text x={L - 6} y={y(p) + 4} fontSize="11" textAnchor="end" fill="#848077">
                   {Math.round(p * 100)}%
                 </text>
               </g>
             ))}
             <line x1={x(t)} x2={x(t)} y1={T} y2={H - B}
-              stroke="#3a4452" strokeDasharray="2 3" />
+              stroke="#B8B3A4" strokeDasharray="2 3" />
             {t >= 55 && (
               <g>
                 <line x1={x(55)} x2={x(55)} y1={T} y2={H - B}
-                  stroke="#ffb340" strokeDasharray="3 3" />
-                <text x={x(55) - 5} y={T + 10} fontSize="10.5" textAnchor="end" fill="#ffb340">
+                  stroke="#A65E08" strokeDasharray="3 3" />
+                <text x={x(55) - 5} y={T + 10} fontSize="10.5" textAnchor="end" fill="#A65E08">
                   L55 known limit
                 </text>
               </g>
@@ -229,7 +229,7 @@ export default function Scrubber({ data }) {
                   strokeWidth={s.drv === "VER" ? 2.6 : 1.7}
                   d={smoothPath(s.pts)} />
                 <circle cx={x(t)} cy={y(s.pts[s.pts.length - 1].p)} r="3.4"
-                  fill={STYLE[s.drv].color} stroke="#0b0d10" strokeWidth="1.2" />
+                  fill={STYLE[s.drv].color} stroke="#FFFFFF" strokeWidth="1.2" />
                 {labelY[s.drv] !== undefined && (
                   <text x={x(t) + 8} y={labelY[s.drv]}
                     fontSize="11.5" fontWeight="700" fill={STYLE[s.drv].color}>
@@ -238,8 +238,8 @@ export default function Scrubber({ data }) {
                 )}
               </g>
             ))}
-            <text x={L} y={H - 6} fontSize="11" fill="#7d8a99">lap 3</text>
-            <text x={W - R} y={H - 6} fontSize="11" textAnchor="end" fill="#7d8a99">lap 55</text>
+            <text x={L} y={H - 6} fontSize="11" fill="#848077">lap 3</text>
+            <text x={W - R} y={H - 6} fontSize="11" textAnchor="end" fill="#848077">lap 55</text>
           </svg>
           {liveOdds.slice(0, 5).map((o) => (
             <div className="oddsbar" key={o.driver}>
@@ -247,7 +247,7 @@ export default function Scrubber({ data }) {
               <div className="track">
                 <div className="fill" style={{
                   width: `${o.p_win * 100}%`,
-                  background: (STYLE[o.driver] || {}).color || "#e6eaf0",
+                  background: (STYLE[o.driver] || {}).color || "#141413",
                   transition: "none",
                 }} />
               </div>
