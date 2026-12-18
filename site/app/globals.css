@@ -1276,3 +1276,16 @@ body.loom-racing .playground{padding:0}
   .loom-ambient{display:none}
 }
 @media(max-width:767px){.loom-rail .loom-board{z-index:60}.loom-controls{position:relative;z-index:1}}
+@media(max-width:767px){
+  .loom-rail{grid-template-columns:92px minmax(0,1fr) auto}
+  .loom-rail .loom-title{max-width:48px}
+  .loom-controls{flex-wrap:nowrap;white-space:nowrap}
+  .loom-controls>button:nth-child(2),.loom-controls>button:nth-child(4){display:none}
+  .loom-timelens{max-width:calc(100vw - 28px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+@media(max-width:767px){
+  .loom-rail-left{grid-column:1;grid-row:1}
+  .loom-rail-well{grid-column:2;grid-row:1}
+  .loom-controls{grid-column:3;grid-row:1;align-self:center;height:48px}
+}
+@media(max-width:767px){.loom-controls{top:auto;right:auto}}
