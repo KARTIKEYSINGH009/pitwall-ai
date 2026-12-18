@@ -17,8 +17,10 @@ export default function Shell({ children }) {
   const path = usePathname();
   const [collapsed, setCollapsed] = useState(false);
   const [open, setOpen] = useState(false);
-  const active = Math.max(0, NAV.findIndex((n) => n.href === path));
+  const cleanPath = (path || "/").replace(/\.html$/, "").replace(/\/$/, "") || "/";
+  const active = Math.max(0, NAV.findIndex((n) => n.href === cleanPath));
   useEffect(() => { setOpen(false); }, [path]);
+  useEffect(() => { if (cleanPath === "/playground") setCollapsed(true); }, [cleanPath]);
 
   return (
     <div className={`shell${collapsed ? " collapsed" : ""}${open ? " drawer-open" : ""}`}>
